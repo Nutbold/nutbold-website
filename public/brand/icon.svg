@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="NutBold">
+  <rect width="1024" height="1024" rx="229" fill="#FE5E20"/>
+  <g transform="translate(162 148) scale(7.0)">
+    <path d="M50 5L89 27.5V72.5L50 95L11 72.5V27.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M59 20L65.5 -6L72 20Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M30 72V28H39L61 56V38L65.5 26L70 38V72H61L39 44V72Z" fill="#FE5E20"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1A110E"/>
+  <circle cx="1040" cy="80" r="260" fill="#FE5E20" opacity="0.38"/>
+  <circle cx="180" cy="560" r="200" fill="#FF8A4C" opacity="0.16"/>
+  <g transform="translate(72 92)">
+    <rect width="88" height="88" rx="20" fill="#FE5E20"/>
+    <g transform="translate(10 8) scale(0.68)">
+      <path d="M50 5L89 27.5V72.5L50 95L11 72.5V27.5Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M59 20L65.5 -6L72 20Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M30 72V28H39L61 56V38L65.5 26L70 38V72H61L39 44V72Z" fill="#FE5E20"/>
+    </g>
+  </g>
+  <text x="184" y="152" fill="#F4B8A8" font-family="Georgia, serif" font-size="22" letter-spacing="6">NUTBOLD � ANDROID</text>
+  <text x="72" y="300" fill="#F7F4EE" font-family="Georgia, serif" font-size="64">Run the shop from the site.</text>
+  <text x="72" y="378" fill="#C9D2E3" font-family="system-ui, sans-serif" font-size="28">Field service software for Indian trades.</text>
+  <text x="72" y="530" fill="#F7F4EE" font-family="system-ui, sans-serif" font-size="22">Quotes � Jobs � GST invoices � WhatsApp</text>
+</svg>

@@ -1,0 +1,81 @@
+import { Seo } from '@/components/Seo'
+import { LoginButton, SignupButton } from '@/components/ui/Buttons'
+import { playStoreConfigured, site } from '@/config/site'
+
+export function Pricing() {
+  return (
+    <>
+      <Seo path="/pricing" />
+      <div className="mx-auto max-w-3xl px-5 pb-16 pt-28 lg:px-8">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Pricing</p>
+        <h1 className="mt-3 font-serif text-5xl">Fourteen days to run the shop from the site.</h1>
+        <p className="mt-4 text-lg leading-8 text-muted">
+          Create the shop in the browser, then use the same account on Android. The Upgrade button
+          in Profile is not a checkout yet.
+        </p>
+      </div>
+
+      <section id="trial" className="scroll-mt-24 border-y border-line bg-paper">
+        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-14 md:grid-cols-2 lg:px-8">
+          <article className="surface-card p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Now</p>
+            <h2 className="mt-2 font-serif text-3xl">14-day trial</h2>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              No credit card. Sign up at {site.appUrl.replace('https://', '')}. Jobs, quotes, GST
+              invoices, WhatsApp send and team invites are available for the trial window.
+            </p>
+            <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm leading-6">
+              <li>Sign up and create the shop in the browser.</li>
+              <li>Invite the team when you are ready.</li>
+              <li>
+                {playStoreConfigured()
+                  ? 'Install the Android app from Google Play and log in with the same email.'
+                  : 'On Android, log in with the same email when the Play listing is published.'}
+              </li>
+            </ol>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <SignupButton label="Sign up free" location="pricing-trial" />
+              <LoginButton kind="ink" location="pricing-trial" />
+            </div>
+            {playStoreConfigured() ? (
+              <p className="mt-3 text-xs text-muted">
+                Sign up opens the NutBold app. Android package {site.androidPackage} is on Google Play.
+              </p>
+            ) : (
+              <p className="mt-3 text-xs leading-5 text-muted">
+                Sign up opens the NutBold app. The Play Store listing is not public yet.
+              </p>
+            )}
+          </article>
+          <article className="rounded-3xl border border-line bg-white/70 p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Next</p>
+            <h2 className="mt-2 font-serif text-3xl">Paid plans</h2>
+            <p className="mt-3 text-sm leading-6 text-muted">
+              Coming soon. Shop pricing will be published here when in-app upgrade is live. There is
+              no Razorpay settlement in NutBold today. We will not invent prices on this page.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="join" className="scroll-mt-24 mx-auto max-w-3xl px-5 py-16 lg:px-8">
+        <h2 className="font-serif text-4xl">Join a team</h2>
+        <p className="mt-4 leading-7 text-muted">
+          If the shop owner invited you, do not create a second shop. Open the invite they sent, or
+          log in at the app with that email.
+        </p>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          On a phone, invites can also open with{' '}
+          <code className="rounded bg-paper px-1">{site.joinDeepLink}</code>.
+        </p>
+        <div className="mt-6">
+          <LoginButton kind="ink" label="Log in to your team" location="pricing-join" />
+        </div>
+        <p className="mt-10 text-sm text-muted">
+          Distribution: Google Play (coming soon unless a listing URL is configured). Android first.
+          iOS is not the launch store.
+        </p>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,80 @@
+const trimSlash = (value: string) => value.replace(/\/+$/, '')
+
+const env = (key: keyof ImportMetaEnv) => (import.meta.env[key] || '').trim()
+
+export const SITE_URL = trimSlash(env('VITE_SITE_URL') || 'https://nutbold.com')
+export const APP_URL = trimSlash(env('VITE_APP_URL') || 'https://app.nutbold.com')
+export const PLAY_STORE_URL = env('VITE_PLAY_STORE_URL')
+export const CONTACT_EMAIL = env('VITE_CONTACT_EMAIL')
+export const FORMSPREE_ID = env('VITE_FORMSPREE_ID')
+
+export const ANDROID_PACKAGE = 'com.nutbold.app'
+export const DEEP_LINK_SCHEME = 'nutbold'
+
+export const site = {
+  name: 'NutBold',
+  operator: 'Nextgen Datalabs (NutBold)',
+  version: '1.1.0',
+  legalUpdated: '13 October 2026',
+  tagline: 'Field Service Management for Indian Businesses.',
+  oneLiner:
+    'Field service management for Indian trades — quotes, visits, invoices, WhatsApp, and a voice assistant.',
+  url: SITE_URL,
+  appUrl: APP_URL,
+  playStoreUrl: PLAY_STORE_URL,
+  contactEmail: CONTACT_EMAIL,
+  formspreeId: FORMSPREE_ID,
+  androidPackage: ANDROID_PACKAGE,
+  deepLinkScheme: DEEP_LINK_SCHEME,
+  joinDeepLink: `${DEEP_LINK_SCHEME}://invite`,
+} as const
+
+export const routes = {
+  home: '/',
+  features: '/features',
+  pricing: '/pricing',
+  privacy: '/privacy',
+  terms: '/terms',
+  deleteAccount: '/delete-account',
+  contact: '/contact',
+  trial: '/pricing#trial',
+  join: '/pricing#join',
+  guides: '/guides',
+  forElectricians: '/for/electricians',
+  forPlumbers: '/for/plumbers',
+  forAc: '/for/ac-technicians',
+} as const
+
+/** Primary conversion. Play listing when configured; otherwise in-app trial instructions. */
+export function trialHref() {
+  return PLAY_STORE_URL || routes.trial
+}
+
+export function trialIsExternal() {
+  return Boolean(PLAY_STORE_URL)
+}
+
+export function joinHref() {
+  return routes.join
+}
+
+export function appLoginHref() {
+  return `${APP_URL}/login`
+}
+
+export function appSignupHref() {
+  return `${APP_URL}/register`
+}
+
+export function absoluteUrl(pathname: string) {
+  if (pathname.startsWith('http')) return pathname
+  return `${SITE_URL}${pathname.startsWith('/') ? pathname : `/${pathname}`}`
+}
+
+export function playStoreConfigured() {
+  return Boolean(PLAY_STORE_URL)
+}
+
+export function contactConfigured() {
+  return Boolean(CONTACT_EMAIL)
+}
