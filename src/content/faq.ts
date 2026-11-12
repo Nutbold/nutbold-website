@@ -25,7 +25,7 @@ export const faqs = [
   },
   {
     q: 'How do I start the 14-day trial?',
-    a: 'Sign up at app.nutbold.com. No credit card is required. Paid subscription plans will be published here when in-app upgrade is live.',
+    a: 'Sign up at app.nutbold.com. The launch offer is 14 days free with no credit card. Paid rupee prices will be published on the pricing page before anyone is billed in the app.',
   },
   {
     q: 'How do I join a shop as a technician?',

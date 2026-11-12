@@ -6,17 +6,9 @@ import { HomeScreen, QuoteScreen } from '@/components/device/screens'
 import { LoginButton, SignupButton } from '@/components/ui/Buttons'
 import { Reveal } from '@/components/ui/Reveal'
 import { routes } from '@/config/site'
+import { industries } from '@/content/industries'
 import { faqs } from '@/content/faq'
 import { Link } from 'react-router'
-
-const industries = [
-  { label: 'Electricians', to: routes.forElectricians },
-  { label: 'Plumbing', to: routes.forPlumbers },
-  { label: 'AC & HVAC', to: routes.forAc },
-  { label: 'Appliance repair', to: null },
-  { label: 'Interior fit-out', to: null },
-  { label: 'On-site installation', to: null },
-]
 
 const facts = [
   ['Payments', 'NutBold records UPI, cash and bank. It does not collect or settle money.'],
@@ -81,24 +73,15 @@ export function Home() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Built for</p>
-              {industries.map((item) =>
-                item.to ? (
-                  <Link
-                    key={item.label}
-                    to={item.to}
-                    className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-ink ring-1 ring-line hover:bg-paper"
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <span
-                    key={item.label}
-                    className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-ink ring-1 ring-line"
-                  >
-                    {item.label}
-                  </span>
-                ),
-              )}
+              {industries.map((item) => (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-ink ring-1 ring-line hover:bg-paper"
+                >
+                  {item.label}
+                </Link>
+              ))}
             </div>
           </div>
           <HeroCollage />

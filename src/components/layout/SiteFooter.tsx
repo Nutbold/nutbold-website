@@ -54,6 +54,9 @@ export function SiteFooter() {
             <li>
               <Link to={routes.forAc}>AC technicians</Link>
             </li>
+            <li>
+              <Link to={routes.industries}>All industries</Link>
+            </li>
           </ul>
         </div>
         <div>

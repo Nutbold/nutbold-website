@@ -4,6 +4,7 @@ import { Contact } from '@/pages/Contact'
 import { Features } from '@/pages/Features'
 import { GuidesIndex } from '@/pages/GuidesIndex'
 import { Home } from '@/pages/Home'
+import { Industries } from '@/pages/Industries'
 import { DeleteAccount, Privacy, Terms } from '@/pages/Legal'
 import { NotFound } from '@/pages/NotFound'
 import { Pricing } from '@/pages/Pricing'
@@ -52,6 +53,7 @@ const router = createBrowserRouter([
       { index: true, Component: Home },
       { path: 'features', Component: Features },
       { path: 'pricing', Component: Pricing },
+      { path: 'industries', Component: Industries },
       { path: 'privacy', Component: Privacy },
       { path: 'terms', Component: Terms },
       { path: 'delete-account', Component: DeleteAccount },

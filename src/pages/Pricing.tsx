@@ -1,33 +1,47 @@
 import { Seo } from '@/components/Seo'
 import { LoginButton, SignupButton } from '@/components/ui/Buttons'
-import { playStoreConfigured, site } from '@/config/site'
+import { playStoreConfigured, routes, site } from '@/config/site'
+import { Link } from 'react-router'
 
 export function Pricing() {
   return (
     <>
       <Seo path="/pricing" />
       <div className="page-hero">
-        <div className="mx-auto max-w-3xl px-5 pb-16 pt-28 lg:px-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Pricing</p>
-          <h1 className="mt-3 font-serif text-5xl">Fourteen days to run the shop from the site.</h1>
+        <div className="mx-auto max-w-3xl px-5 pb-12 pt-28 lg:px-8">
+          <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
+            Launch offer
+          </p>
+          <h1 className="mt-4 font-serif text-5xl">14 days free. No credit card.</h1>
           <p className="mt-4 text-lg leading-8 text-muted">
-            Create the shop in the browser, then use the same account on Android. Paid plans will be
-            published here when in-app upgrade is live. We will not invent prices.
+            Use the full shop loop — quotes, jobs, GST invoices, WhatsApp send and team invites —
+            for fourteen days. You will not be charged in the app today. Paid rupee prices will be
+            published here before anyone is billed.
           </p>
         </div>
       </div>
 
-      <section id="trial" className="scroll-mt-24 border-y border-line bg-white">
-        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-14 md:grid-cols-2 lg:px-8">
-          <article className="surface-card p-8 ring-2 ring-brand/20">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Now</p>
+      <section id="offer" className="scroll-mt-24 border-y border-line bg-brand text-white">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-6 lg:px-8">
+          <p className="font-serif text-2xl">Launch offer: 14-day trial · ₹0 · no card</p>
+          <SignupButton kind="light" label="Claim the trial" location="pricing-offer" />
+        </div>
+      </section>
+
+      <section id="trial" className="scroll-mt-24 bg-white">
+        <div className="mx-auto grid max-w-5xl gap-6 px-5 py-14 md:grid-cols-2 lg:px-8">
+          <article className="surface-card p-8 ring-2 ring-brand/25">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Launch offer</p>
             <h2 className="mt-2 font-serif text-3xl">14-day trial</h2>
-            <p className="mt-3 text-4xl font-serif">Free</p>
-            <p className="mt-3 text-sm leading-6 text-muted">
-              No credit card. Sign up at {site.appUrl.replace('https://', '')}. Jobs, quotes, GST
-              invoices, WhatsApp send and team invites are available for the trial window.
-            </p>
-            <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm leading-6">
+            <p className="mt-3 font-serif text-5xl">₹0</p>
+            <p className="mt-1 text-sm text-muted">Fourteen days. No credit card.</p>
+            <ul className="mt-6 space-y-2 text-sm leading-6">
+              <li>Quotes, jobs, visits and GST invoices</li>
+              <li>WhatsApp send from the phone</li>
+              <li>Team invites — owner, admin, supervisor, technician</li>
+              <li>Same account on the web and Android</li>
+            </ul>
+            <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm leading-6 text-muted">
               <li>Sign up and create the shop in the browser.</li>
               <li>Invite the team when you are ready.</li>
               <li>
@@ -50,13 +64,20 @@ export function Pricing() {
               </p>
             )}
           </article>
-          <article className="rounded-3xl border border-line bg-paper/60 p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Next</p>
-            <h2 className="mt-2 font-serif text-3xl">Paid plans</h2>
+          <article className="rounded-3xl bg-cream p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">After the trial</p>
+            <h2 className="mt-2 font-serif text-3xl">Shop plan</h2>
+            <p className="mt-3 font-serif text-5xl">Soon</p>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Coming soon. Shop pricing will be published here when in-app upgrade is live. There is
+              Paid shop pricing will be listed here in rupees when in-app upgrade is live. There is
               no Razorpay settlement in NutBold today. The Upgrade button in Profile is not a
               checkout yet.
+            </p>
+            <p className="mt-4 text-sm leading-6 text-muted">
+              We will not invent a monthly price. When the plan is ready, this card will show it.
+            </p>
+            <p className="mt-8 text-sm">
+              Questions? <Link className="font-semibold text-brand-dark" to={routes.contact}>Contact</Link>
             </p>
           </article>
         </div>

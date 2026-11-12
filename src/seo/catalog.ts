@@ -54,9 +54,9 @@ export const pages: SeoPage[] = [
   },
   {
     path: '/pricing',
-    title: 'NutBold Pricing — 14-Day Free Trial, No Credit Card',
+    title: 'NutBold Pricing — Launch Offer: 14-Day Free Trial',
     description:
-      'Start a 14-day NutBold trial on Android. No credit card. Paid plans will be published here when in-app upgrade is live. Join a team if you were invited.',
+      'Launch offer: 14 days free, no credit card. Quotes, jobs, GST invoices and WhatsApp during the trial. Paid rupee prices will be published here before anyone is billed.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Pricing', path: '/pricing' },
@@ -65,6 +65,26 @@ export const pages: SeoPage[] = [
     secondaryKeywords: ['job card app trial', 'GST invoice app Android'],
     intent: 'transactional',
     cluster: 'product',
+    index: true,
+    modified: DAY,
+  },
+  {
+    path: '/industries',
+    title: 'Industries — Field Service Software for Indian Trades | NutBold',
+    description:
+      'NutBold for electricians, plumbers, AC, appliance repair, interiors, solar, CCTV, painters and more. Quotes, jobs, GST invoices and WhatsApp. 14-day free trial.',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Industries', path: '/industries' },
+    ],
+    primaryKeyword: 'field service software for trades India',
+    secondaryKeywords: [
+      'electrician job card app',
+      'AC AMC software',
+      'plumber GST invoice app',
+    ],
+    intent: 'commercial',
+    cluster: 'trades',
     index: true,
     modified: DAY,
   },

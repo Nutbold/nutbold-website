@@ -40,6 +40,7 @@ export const routes = {
   trial: '/pricing#trial',
   join: '/pricing#join',
   guides: '/guides',
+  industries: '/industries',
   forElectricians: '/for/electricians',
   forPlumbers: '/for/plumbers',
   forAc: '/for/ac-technicians',

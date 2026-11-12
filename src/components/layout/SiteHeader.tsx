@@ -1,6 +1,7 @@
 import { NutBoldMark } from '@/components/brand/NutBoldMark'
 import { SignupButton } from '@/components/ui/Buttons'
 import { appLoginHref, routes } from '@/config/site'
+import { industries } from '@/content/industries'
 import { trackAppAuthCta } from '@/lib/analytics'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -10,12 +11,6 @@ const links = [
   { to: routes.features, label: 'Features' },
   { to: routes.guides, label: 'Guides' },
   { to: routes.pricing, label: 'Pricing' },
-]
-
-const trades = [
-  { to: routes.forElectricians, label: 'Electricians' },
-  { to: routes.forPlumbers, label: 'Plumbers' },
-  { to: routes.forAc, label: 'AC technicians' },
 ]
 
 export function SiteHeader() {
@@ -68,17 +63,23 @@ export function SiteHeader() {
               Industries
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
-            <div className="invisible absolute left-1/2 top-full z-20 w-52 -translate-x-1/2 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <div className="rounded-2xl border border-line bg-white p-2 shadow-[0_18px_40px_-28px_rgba(26,17,14,0.45)]">
-                {trades.map((t) => (
+            <div className="invisible absolute right-0 top-full z-20 w-[340px] pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="grid grid-cols-2 gap-0.5 rounded-2xl border border-line bg-white p-2 shadow-[0_18px_40px_-28px_rgba(26,17,14,0.45)]">
+                {industries.map((t) => (
                   <Link
-                    key={t.to}
+                    key={t.id}
                     to={t.to}
-                    className="block rounded-xl px-3 py-2 text-sm text-ink hover:bg-paper"
+                    className="rounded-xl px-3 py-2 text-sm text-ink hover:bg-paper"
                   >
                     {t.label}
                   </Link>
                 ))}
+                <Link
+                  to={routes.industries}
+                  className="col-span-2 rounded-xl px-3 py-2 text-sm font-semibold text-brand-dark hover:bg-paper"
+                >
+                  All industries →
+                </Link>
               </div>
             </div>
           </div>
@@ -110,8 +111,11 @@ export function SiteHeader() {
                 {l.label}
               </NavLink>
             ))}
-            {trades.map((t) => (
-              <NavLink key={t.to} to={t.to} className="py-1 text-ink">
+            <p className="pt-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+              Industries
+            </p>
+            {industries.map((t) => (
+              <NavLink key={t.id} to={t.to} className="py-1 text-ink">
                 {t.label}
               </NavLink>
             ))}
