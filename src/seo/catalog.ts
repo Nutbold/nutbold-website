@@ -22,8 +22,8 @@ export const pages: SeoPage[] = [
     path: '/',
     title: 'NutBold — Field Service Management Software for Indian Trades',
     description:
-      'Android field service software for Indian shops. Voice quotations, WhatsApp follow-up, job cards, GST invoices and UPI payment records. 14-day free trial.',
-    ogTitle: 'Run the shop from the site — NutBold',
+      'Field service software for Indian trades. Voice quotations, WhatsApp follow-up, job cards, GST invoices and UPI payment records. 14-day free trial at app.nutbold.com.',
+    ogTitle: 'From first quote to GST invoice — NutBold',
     breadcrumbs: [{ name: 'Home', path: '/' }],
     primaryKeyword: 'field service management software India',
     secondaryKeywords: [

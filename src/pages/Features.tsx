@@ -1,5 +1,6 @@
 import { GstPapers } from '@/components/GstPapers'
 import { Seo } from '@/components/Seo'
+import { Workflow } from '@/components/Workflow'
 import {
   InvoiceScreen,
   JobsScreen,
@@ -48,20 +49,32 @@ export function Features() {
   return (
     <>
       <Seo path="/features" />
-      <header className="mesh-hero border-b border-line px-5 pb-16 pt-28 text-white lg:px-8">
+      <header className="page-hero border-b border-line px-5 pb-16 pt-28 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-soft">
-            NutBold 1.1.0
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">
+            Product · NutBold 1.1.0
           </p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
             Nine connected tools. One shop loop.
           </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-white/75">
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
             Features are not a menu of apps. They are the path from a customer enquiry to a signed
             visit, a GST invoice and a payment record.
           </p>
         </div>
       </header>
+
+      <section className="border-b border-line bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">
+            With you from start to end
+          </p>
+          <h2 className="mt-3 font-serif text-4xl">Enquiry to receipt, on one account.</h2>
+          <div className="mt-10">
+            <Workflow />
+          </div>
+        </div>
+      </section>
 
       <Feature kicker="01 · Voice" title="Prepare quotations by voice." screen={<VoiceScreen />}>
         <p>
@@ -156,10 +169,10 @@ export function Features() {
         <div className="cta-band mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 rounded-[28px] px-8 py-10 text-white">
           <div>
             <h2 className="font-serif text-3xl">Open the shop in the browser.</h2>
-            <p className="mt-2 text-sm text-white/70">Sign up free, or log in. 14-day trial. No credit card.</p>
+            <p className="mt-2 text-sm text-white/70">Start the 14-day trial, or log in. No credit card.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <SignupButton kind="light" label="Sign up free" location="features-footer" />
+            <SignupButton kind="light" label="Start free trial" location="features-footer" />
             <LoginButton location="features-footer" />
           </div>
         </div>

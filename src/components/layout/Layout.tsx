@@ -1,10 +1,8 @@
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
-import { Outlet, useLocation } from 'react-router'
+import { Outlet } from 'react-router'
 
 export function Layout() {
-  const { pathname } = useLocation()
-  const inverted = pathname === '/'
   return (
     <div className="min-h-dvh">
       <a
@@ -13,7 +11,7 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <SiteHeader inverted={inverted} />
+      <SiteHeader />
       <main id="content">
         <Outlet />
       </main>

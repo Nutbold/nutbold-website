@@ -16,9 +16,9 @@ export const site = {
   operator: 'Nextgen Datalabs (NutBold)',
   version: '1.1.0',
   legalUpdated: '13 October 2026',
-  tagline: 'Field Service Management for Indian Businesses.',
+  tagline: 'From first quote to GST invoice.',
   oneLiner:
-    'Field service management for Indian trades — quotes, visits, invoices, WhatsApp, and a voice assistant.',
+    'Field service software for Indian trades — quotes, visits, GST invoices, WhatsApp, and a voice assistant.',
   url: SITE_URL,
   appUrl: APP_URL,
   playStoreUrl: PLAY_STORE_URL,

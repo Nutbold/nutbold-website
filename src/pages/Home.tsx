@@ -1,20 +1,20 @@
 import { GstPapers } from '@/components/GstPapers'
 import { Seo } from '@/components/Seo'
-import { Workflow } from '@/components/Workflow'
-import { HomeScreen, VoiceScreen, WelcomeScreen } from '@/components/device/screens'
+import { HomeScreen, JobsScreen, QuoteScreen, VoiceScreen } from '@/components/device/screens'
 import { LoginButton, SignupButton } from '@/components/ui/Buttons'
 import { Reveal } from '@/components/ui/Reveal'
 import { routes } from '@/config/site'
 import { faqs } from '@/content/faq'
+import { useState } from 'react'
 import { Link } from 'react-router'
 
-const trades = [
-  'Electricians and electrical shops',
-  'AC installation, repair and AMC',
-  'Plumbers and plumbing contractors',
-  'Interior fit-out teams',
-  'Appliance repair',
-  'On-site installation and technical service',
+const industries = [
+  { label: 'Electricians', to: routes.forElectricians },
+  { label: 'Plumbing', to: routes.forPlumbers },
+  { label: 'AC & HVAC', to: routes.forAc },
+  { label: 'Appliance repair', to: null },
+  { label: 'Interior fit-out', to: null },
+  { label: 'On-site installation', to: null },
 ]
 
 const facts = [
@@ -23,109 +23,214 @@ const facts = [
   ['ITR', 'Working-paper PDF for your CA. Not electronic filing.'],
   ['WhatsApp', 'Opens on the device. PDFs are shared separately.'],
   ['Voice', 'Assistant information leaves the device and is processed by Groq.'],
-  ['Platform', 'Sign up in the browser at app.nutbold.com. Android is the field app. iOS is not the launch store.'],
+  ['Platform', 'Sign up at app.nutbold.com. Android is the field app. iOS is not the launch store.'],
+]
+
+const pillars = [
+  {
+    id: 'quote',
+    tab: 'Win the job',
+    title: 'Close the enquiry before it dies in WhatsApp.',
+    body: 'Capture the customer and site, draft a GST quotation by voice, and open WhatsApp with a Namaste message. Share the PDF from the phone. Convert an approved quote into a job or invoice.',
+    points: ['Voice draft in Indian languages', 'Catalog rates fill line items', 'Validity, follow-up, decline or expire'],
+  },
+  {
+    id: 'visit',
+    tab: 'Run the visit',
+    title: 'See who is on which site — without standing in the office.',
+    body: 'Assign a technician, put the visit on the calendar, keep photographs, and finish with a customer signature. Recurring AMC visits are in the 1.1.0 app.',
+    points: ['Job cards and calendar', 'Visit photographs', 'Customer sign-off on the phone'],
+  },
+  {
+    id: 'gst',
+    tab: 'Bill in GST',
+    title: 'Tax invoices that look like they belong to a serious shop.',
+    body: 'GSTIN, PAN, HSN, CGST, SGST or IGST, amount in words, in-app preview. Classic GST, Navy and Saffron layouts. Files named like Quote-42-Shop.pdf.',
+    points: ['Three GST layouts', 'Shop logo in Business Settings', 'You remain responsible for GST you issue'],
+  },
+  {
+    id: 'books',
+    tab: 'Keep the books',
+    title: 'Record the money. Do not pretend to collect it.',
+    body: 'UPI, cash or bank stays in GPay, PhonePe or your account. NutBold records the payment, writes a receipt PDF, and marks overdue after the due date.',
+    points: ['UPI / cash / bank records', 'Receipt is not a tax invoice', 'ITR working paper for the CA'],
+  },
+] as const
+
+const journey = [
+  {
+    n: '01',
+    title: 'Someone asks for a price',
+    body: 'Capture the client and the site. Speak the work in Indian languages. NutBold drafts a quotation; catalog rates fill the lines.',
+  },
+  {
+    n: '02',
+    title: 'Send it on WhatsApp',
+    body: 'The customer chat opens with a Namaste message and the quote number. You share the PDF from the phone. A WhatsApp link cannot attach a file.',
+  },
+  {
+    n: '03',
+    title: 'Dispatch the visit',
+    body: 'Convert the quote to a job. Assign a technician, schedule the visit, keep photographs, and collect a signature on site.',
+  },
+  {
+    n: '04',
+    title: 'Invoice, then record UPI',
+    body: 'Issue a GST tax invoice. Record UPI, cash or bank. The money still moves outside NutBold. Overdue marks itself after the due date.',
+  },
 ]
 
 export function Home() {
+  const [pillar, setPillar] = useState<(typeof pillars)[number]['id']>('quote')
+  const active = pillars.find((p) => p.id === pillar) ?? pillars[0]
+
   return (
     <>
       <Seo path="/" />
 
-      <section className="grain relative overflow-hidden text-white mesh-hero">
-        <div className="relative mx-auto grid max-w-6xl items-end gap-12 px-5 pb-20 pt-24 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:pt-28">
+      <section className="hero-wash relative overflow-hidden">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pb-24 lg:pt-32">
           <div>
-            <p className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.22em] text-brand-soft ring-1 ring-white/15">
-              NutBold 1.1.0 · Android
+            <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
+              Field service for Indian trades
             </p>
-            <h1 className="mt-4 font-serif text-[clamp(2.4rem,5.4vw,4.6rem)] leading-[1.05] tracking-tight">
-              Run the shop from the site. Quotes, jobs, GST invoices, WhatsApp.
+            <h1 className="mt-5 font-serif text-[clamp(2.5rem,5.2vw,4.4rem)] leading-[1.04] tracking-tight text-ink">
+              From first quote to GST invoice. One shop account.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-white/80">
-              NutBold is field service software for Indian trades. Draft a quote by voice, send it on
-              WhatsApp, convert it to a job, invoice with GSTIN, and record UPI or cash.
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+              NutBold is field service software for electricians, plumbers, AC shops and on-site
+              crews. Draft a quote by voice, send it on WhatsApp, dispatch the visit, invoice with
+              GSTIN, and record UPI or cash.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <SignupButton kind="light" label="Sign up free" location="home-hero" />
-              <LoginButton location="home-hero" />
+              <SignupButton label="Start free trial" location="home-hero" />
+              <LoginButton kind="ink" location="home-hero" />
             </div>
-            <p className="mt-4 text-sm text-white/65">
-              14-day trial. No credit card. The same account opens on Android.{' '}
-              <Link to={routes.join} className="font-semibold text-white underline-offset-4 hover:underline">
+            <p className="mt-4 text-sm text-muted">
+              14 days. No credit card. Same account on the web and Android.{' '}
+              <Link to={routes.join} className="font-semibold text-brand-dark underline-offset-4 hover:underline">
                 Joining a team?
               </Link>
             </p>
+            <ul className="mt-8 flex flex-wrap gap-2">
+              {['Voice quotations', 'WhatsApp follow-up', 'GST invoices', 'UPI records', 'Team roles'].map(
+                (item) => (
+                  <li
+                    key={item}
+                    className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-line"
+                  >
+                    {item}
+                  </li>
+                ),
+              )}
+            </ul>
           </div>
           <div className="relative">
-            <div className="pointer-events-none absolute -left-6 top-8 hidden opacity-80 lg:block">
-              <div className="origin-top scale-[0.62]">
-                <WelcomeScreen />
+            <div className="pointer-events-none absolute -left-4 top-10 hidden opacity-90 lg:block">
+              <div className="origin-top scale-[0.58]">
+                <QuoteScreen />
               </div>
             </div>
-            <div className="relative z-10 lg:ml-20">
+            <div className="relative z-10 lg:ml-16">
               <HomeScreen />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-12 lg:px-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">
-            What NutBold is
-          </p>
-          <p className="mt-3 max-w-3xl font-serif text-3xl leading-snug md:text-4xl">
-            A field-service shop for Indian trades. Sign in on the web, and take the same account
-            to the site on Android. Not an ERP, and not a marketplace.
-          </p>
-          <p className="mt-4 max-w-2xl leading-7 text-muted">
-            Built for shop owners who send technicians to customer locations: electricians, AC
-            businesses, plumbers, interior fit-out and appliance repair.
-          </p>
+      <section className="border-y border-line bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-5 py-5 lg:px-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Built for</p>
+          {industries.map((item) =>
+            item.to ? (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="rounded-full bg-paper px-3.5 py-1.5 text-sm font-medium text-ink hover:bg-paper-2"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <span
+                key={item.label}
+                className="rounded-full bg-paper px-3.5 py-1.5 text-sm font-medium text-ink"
+              >
+                {item.label}
+              </span>
+            ),
+          )}
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8">
         <Reveal>
-          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">The problem</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">
-            The shop is on the site. The books are in the office.
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">The shop loop</p>
+          <h2 className="mt-3 max-w-3xl font-serif text-4xl md:text-5xl">
+            How a job moves through NutBold
           </h2>
           <p className="mt-4 max-w-2xl text-[16px] leading-7 text-muted">
-            Indian field-service businesses still run on WhatsApp, paper registers, Excel and memory.
-            Quotes look unprofessional. Follow-ups vanish. Technicians are hard to assign. GST
-            documents take too long. Payments live in a notebook.
+            US field-service products sell dispatch boards and card payments. Indian shops still live
+            in WhatsApp, GST and UPI. NutBold is built around that day.
           </p>
         </Reveal>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {[
-            ['WhatsApp chaos', 'Requirements, photos and prices scattered across chats.'],
-            ['Paper GST', 'Invoices written by hand or in Word, then printed late.'],
-            ['No visit record', 'Who went, who signed, what was paid — reconstructed later.'],
-          ].map(([t, b]) => (
-            <Reveal key={t}>
+        <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {journey.map((step) => (
+            <Reveal key={step.n}>
               <article className="surface-card h-full p-6">
-                <div className="mb-4 h-1 w-10 rounded-full bg-brand" />
-                <h3 className="font-serif text-2xl">{t}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{b}</p>
+                <p className="text-[12px] font-semibold tracking-[0.16em] text-brand">{step.n}</p>
+                <h3 className="mt-3 font-serif text-2xl leading-snug">{step.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">{step.body}</p>
               </article>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="mesh-hero py-20 text-white">
+      <section className="bg-paper py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-soft">
-            The connected loop
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">
+            One platform, four jobs
           </p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">From enquiry to receipt, on one phone.</h2>
-          <p className="mt-4 max-w-2xl leading-7 text-white/70">
-            Client → quote → WhatsApp → job → visit → customer sign-off → GST invoice → payment
-            record → receipt.
-          </p>
-          <div className="mt-12 text-ink">
-            <div className="rounded-[28px] bg-cream/95 p-6 ring-1 ring-white/20 md:p-10">
-              <Workflow />
+          <h2 className="mt-3 max-w-3xl font-serif text-4xl md:text-5xl">
+            The all-in-one system for an Indian service shop — without pretending to be a bank or a GST portal.
+          </h2>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {pillars.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setPillar(p.id)}
+                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                  pillar === p.id
+                    ? 'bg-brand text-white shadow-[0_10px_24px_-14px_rgba(254,94,32,0.9)]'
+                    : 'bg-white text-ink ring-1 ring-line hover:bg-cream'
+                }`}
+              >
+                {p.tab}
+              </button>
+            ))}
+          </div>
+          <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+            <div>
+              <h3 className="font-serif text-3xl leading-snug">{active.title}</h3>
+              <p className="mt-4 leading-7 text-muted">{active.body}</p>
+              <ul className="mt-6 space-y-2">
+                {active.points.map((point) => (
+                  <li key={point} className="flex gap-2 text-sm text-ink">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to={routes.features}
+                className="mt-6 inline-block text-sm font-semibold text-brand-dark"
+              >
+                See every tool in the loop →
+              </Link>
+            </div>
+            <div className="flex justify-center">
+              {pillar === 'visit' ? <JobsScreen /> : pillar === 'gst' ? <HomeScreen /> : <QuoteScreen />}
             </div>
           </div>
         </div>
@@ -137,18 +242,16 @@ export function Home() {
             <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">
               Voice assistant
             </p>
-            <h2 className="mt-3 font-serif text-4xl">Prepare quotations by voice.</h2>
+            <h2 className="mt-3 font-serif text-4xl">Talk through the job. Get a quotation back.</h2>
             <p className="mt-4 leading-7 text-muted">
               Speak requirements in Indian languages. Groq processes the information off-device and
-              NutBold drafts a structured quotation. Catalog rates populate the lines.
+              NutBold drafts a structured quotation. Catalog rates populate the lines so they are not
+              ₹0.
             </p>
             <p className="mt-4 text-sm leading-6 text-muted">
               The assistant helps you write faster. It does not independently decide accurate
               business prices.
             </p>
-            <Link to={routes.features} className="mt-6 inline-block text-sm font-semibold text-electric-dark">
-              See how features work together →
-            </Link>
           </Reveal>
           <div className="flex justify-center">
             <VoiceScreen />
@@ -163,12 +266,11 @@ export function Home() {
               GST documents
             </p>
             <h2 className="mt-3 max-w-3xl font-serif text-4xl md:text-5xl">
-              Tax invoices that look like they belong to a serious shop.
+              Invoices a customer can take to accounts.
             </h2>
             <p className="mt-4 max-w-2xl leading-7 text-muted">
-              GSTIN, PAN, HSN, CGST, SGST or IGST, amount in words, in-app preview. Classic GST,
-              Navy and Saffron layouts. Files named like Quote-42-Shop.pdf — not a generic
-              NutBold.pdf. You remain responsible for GST you issue.
+              GSTIN, PAN, HSN, CGST, SGST or IGST, amount in words, in-app preview. You remain
+              responsible for GST you issue. NutBold does not file GSTR or generate IRN.
             </p>
           </Reveal>
           <GstPapers />
@@ -176,7 +278,7 @@ export function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Roles</p>
             <h2 className="mt-3 font-serif text-4xl">One shop. Four ways of working.</h2>
@@ -187,7 +289,7 @@ export function Home() {
                 ['Supervisor', 'Quotations and field work. No invoice access.'],
                 ['Technician', 'Assigned jobs, visits and customer sign-off.'],
               ].map(([r, b]) => (
-                <li key={r} className="grid grid-cols-[140px_1fr] gap-4 py-4">
+                <li key={r} className="grid grid-cols-[120px_1fr] gap-4 py-4 sm:grid-cols-[140px_1fr]">
                   <p className="font-semibold">{r}</p>
                   <p className="text-sm leading-6 text-muted">{b}</p>
                 </li>
@@ -195,59 +297,68 @@ export function Home() {
             </ul>
           </div>
           <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Trades</p>
-            <h2 className="mt-3 font-serif text-4xl">Built for people who go to the site.</h2>
-            <ul className="mt-8">
-              <li className="border-b border-line py-3 font-serif text-2xl">
-                <Link to={routes.forElectricians}>Electricians and electrical shops</Link>
-              </li>
-              <li className="border-b border-line py-3 font-serif text-2xl">
-                <Link to={routes.forAc}>AC installation, repair and AMC</Link>
-              </li>
-              <li className="border-b border-line py-3 font-serif text-2xl">
-                <Link to={routes.forPlumbers}>Plumbers and plumbing contractors</Link>
-              </li>
-              {trades.slice(3).map((t) => (
-                <li key={t} className="border-b border-line py-3 font-serif text-2xl">
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm">
-              <Link className="text-electric-dark" to={routes.guides}>
-                Read the shop guides →
-              </Link>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">
+              Built for India
             </p>
+            <h2 className="mt-3 font-serif text-4xl">What imported FSM software skips.</h2>
+            <dl className="mt-8 divide-y divide-line">
+              {[
+                ['WhatsApp, not email-first', 'Quotes leave the shop the way Indian customers already talk.'],
+                ['GSTIN and HSN on the document', 'Not a US-style invoice with a tax line added later.'],
+                ['UPI recorded, not collected', 'Money stays in GPay, PhonePe or the bank.'],
+                ['Rupees and Indian languages', 'Voice draft and GST amount in words, for the shop you actually run.'],
+              ].map(([dt, dd]) => (
+                <div key={dt} className="py-4">
+                  <dt className="font-semibold">{dt}</dt>
+                  <dd className="mt-1 text-sm leading-6 text-muted">{dd}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
 
-      <section className="mesh-hero py-20 text-white">
+      <section className="border-y border-line bg-white py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-soft">
-            Straight facts
-          </p>
-          <h2 className="mt-3 font-serif text-4xl">Trust is being precise.</h2>
-          <dl className="mt-10 grid gap-px overflow-hidden rounded-3xl bg-white/10 ring-1 ring-white/10 md:grid-cols-2">
-            {facts.map(([dt, dd]) => (
-              <div key={dt} className="bg-ink-soft/90 p-6">
-                <dt className="text-sm font-semibold">{dt}</dt>
-                <dd className="mt-2 text-sm leading-6 text-white/70">{dd}</dd>
-              </div>
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Start in three steps</p>
+          <h2 className="mt-3 font-serif text-4xl">Open the shop. Add the crew. Run the next job.</h2>
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              ['1. Start the trial', 'Sign up at app.nutbold.com. No credit card. Create the shop in the browser.'],
+              ['2. Add executives', 'Invite admin, supervisor and technicians when you are ready. Do not create a second shop.'],
+              ['3. Run the loop', 'Quote, WhatsApp, dispatch, GST invoice, record UPI. Android uses the same account.'],
+            ].map(([t, b]) => (
+              <li key={t} className="surface-card p-6">
+                <p className="font-serif text-2xl">{t}</p>
+                <p className="mt-3 text-sm leading-6 text-muted">{b}</p>
+              </li>
             ))}
-          </dl>
-          <p className="mt-6 text-sm text-white/55">
-            Paid subscription plans are not final. Privacy and terms are public. Account deletion is
-            in the app.
-          </p>
+          </ol>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-5 py-20 lg:px-8">
+      <section className="mx-auto max-w-6xl px-5 py-20 lg:px-8">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Straight facts</p>
+        <h2 className="mt-3 font-serif text-4xl">Trust is being precise.</h2>
+        <dl className="mt-10 grid overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-2">
+          {facts.map(([dt, dd]) => (
+            <div key={dt} className="border-b border-line p-6 last:border-b-0 md:odd:border-r">
+              <dt className="text-sm font-semibold">{dt}</dt>
+              <dd className="mt-2 text-sm leading-6 text-muted">{dd}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-sm text-muted">
+          Paid subscription plans are not final. Privacy and terms are public. Account deletion is in
+          the app.
+        </p>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-5 pb-8 lg:px-8">
         <h2 className="font-serif text-4xl">Straight answers</h2>
         <div className="mt-8 space-y-3">
           {faqs.map((f) => (
-            <details key={f.q} className="group rounded-2xl border border-line bg-white/70 px-4 py-3">
+            <details key={f.q} className="group rounded-2xl border border-line bg-white px-4 py-3">
               <summary className="cursor-pointer list-none font-semibold">
                 <span className="flex items-center justify-between gap-4">
                   {f.q}
@@ -260,17 +371,15 @@ export function Home() {
         </div>
       </section>
 
-      <section className="px-5 pb-24 lg:px-8">
+      <section className="px-5 py-16 lg:px-8">
         <div className="cta-band mx-auto max-w-6xl overflow-hidden rounded-[32px] px-8 py-14 text-white md:px-14">
-          <h2 className="font-serif text-4xl md:text-5xl">
-            Start the 14-day trial. Run the shop from the site.
-          </h2>
-          <p className="mt-4 max-w-xl text-white/85">
+          <h2 className="font-serif text-4xl md:text-5xl">Start the 14-day trial. Run the next job from the site.</h2>
+          <p className="mt-4 max-w-xl text-white/90">
             Create the shop in the browser, or log in if you already have one. No credit card. The
             Android app uses the same account.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <SignupButton kind="light" label="Sign up free" location="home-footer" />
+            <SignupButton kind="light" label="Start free trial" location="home-footer" />
             <LoginButton location="home-footer" />
           </div>
         </div>

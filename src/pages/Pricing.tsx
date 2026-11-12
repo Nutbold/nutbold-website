@@ -6,20 +6,23 @@ export function Pricing() {
   return (
     <>
       <Seo path="/pricing" />
-      <div className="mx-auto max-w-3xl px-5 pb-16 pt-28 lg:px-8">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Pricing</p>
-        <h1 className="mt-3 font-serif text-5xl">Fourteen days to run the shop from the site.</h1>
-        <p className="mt-4 text-lg leading-8 text-muted">
-          Create the shop in the browser, then use the same account on Android. The Upgrade button
-          in Profile is not a checkout yet.
-        </p>
+      <div className="page-hero">
+        <div className="mx-auto max-w-3xl px-5 pb-16 pt-28 lg:px-8">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Pricing</p>
+          <h1 className="mt-3 font-serif text-5xl">Fourteen days to run the shop from the site.</h1>
+          <p className="mt-4 text-lg leading-8 text-muted">
+            Create the shop in the browser, then use the same account on Android. Paid plans will be
+            published here when in-app upgrade is live. We will not invent prices.
+          </p>
+        </div>
       </div>
 
-      <section id="trial" className="scroll-mt-24 border-y border-line bg-paper">
+      <section id="trial" className="scroll-mt-24 border-y border-line bg-white">
         <div className="mx-auto grid max-w-5xl gap-8 px-5 py-14 md:grid-cols-2 lg:px-8">
-          <article className="surface-card p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Now</p>
+          <article className="surface-card p-8 ring-2 ring-brand/20">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Now</p>
             <h2 className="mt-2 font-serif text-3xl">14-day trial</h2>
+            <p className="mt-3 text-4xl font-serif">Free</p>
             <p className="mt-3 text-sm leading-6 text-muted">
               No credit card. Sign up at {site.appUrl.replace('https://', '')}. Jobs, quotes, GST
               invoices, WhatsApp send and team invites are available for the trial window.
@@ -34,7 +37,7 @@ export function Pricing() {
               </li>
             </ol>
             <div className="mt-8 flex flex-wrap gap-3">
-              <SignupButton label="Sign up free" location="pricing-trial" />
+              <SignupButton label="Start free trial" location="pricing-trial" />
               <LoginButton kind="ink" location="pricing-trial" />
             </div>
             {playStoreConfigured() ? (
@@ -47,12 +50,13 @@ export function Pricing() {
               </p>
             )}
           </article>
-          <article className="rounded-3xl border border-line bg-white/70 p-8">
+          <article className="rounded-3xl border border-line bg-paper/60 p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Next</p>
             <h2 className="mt-2 font-serif text-3xl">Paid plans</h2>
             <p className="mt-3 text-sm leading-6 text-muted">
               Coming soon. Shop pricing will be published here when in-app upgrade is live. There is
-              no Razorpay settlement in NutBold today. We will not invent prices on this page.
+              no Razorpay settlement in NutBold today. The Upgrade button in Profile is not a
+              checkout yet.
             </p>
           </article>
         </div>

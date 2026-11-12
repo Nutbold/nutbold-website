@@ -1,6 +1,6 @@
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { Seo } from '@/components/Seo'
-import { JoinButton, TrialButton } from '@/components/ui/Buttons'
+import { JoinButton, SignupButton } from '@/components/ui/Buttons'
 import type { SeoPage } from '@/seo/catalog'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
@@ -28,7 +28,7 @@ export function TradePage({
         <h1 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">{h1}</h1>
         <p className="mt-4 text-lg leading-8 text-muted">{lede}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <TrialButton location={page.path} />
+          <SignupButton label="Start free trial" location={page.path} />
           <JoinButton kind="ink" location={page.path} />
         </div>
         <h2 className="mt-14 font-serif text-3xl">Work this page is written for</h2>

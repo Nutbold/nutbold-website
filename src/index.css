@@ -113,6 +113,19 @@ body {
     linear-gradient(165deg, #1a110e 0%, #2c140e 48%, #1a110e 100%);
 }
 
+.hero-wash {
+  background:
+    radial-gradient(70% 80% at 92% -8%, rgba(254, 94, 32, 0.2), transparent 58%),
+    radial-gradient(50% 45% at 0% 0%, rgba(255, 176, 102, 0.18), transparent 50%),
+    linear-gradient(180deg, #fff8f4 0%, #ffffff 72%);
+}
+
+.page-hero {
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(254, 94, 32, 0.12), transparent 55%),
+    linear-gradient(180deg, #fff1ea 0%, #fff8f4 100%);
+}
+
 .cta-band {
   background: linear-gradient(135deg, #fe5e20 0%, #ff7a3d 48%, #ff9a62 100%);
   box-shadow: 0 32px 80px -40px rgba(254, 94, 32, 0.85);
