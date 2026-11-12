@@ -1,5 +1,5 @@
 import { GstPapers } from '@/components/GstPapers'
-import { HeroCollage } from '@/components/HeroCollage'
+import { DualPhones } from '@/components/DualPhones'
 import { Seo } from '@/components/Seo'
 import { LoginButton, SignupButton } from '@/components/ui/Buttons'
 import { Reveal } from '@/components/ui/Reveal'
@@ -53,7 +53,7 @@ export function Home() {
     <>
       <Seo path="/" />
 
-      <section className="hero-wash">
+      <section className="hero-wash overflow-x-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:px-8 lg:pb-16 lg:pt-28">
           <div>
             <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
@@ -99,7 +99,7 @@ export function Home() {
               )}
             </div>
           </div>
-          <HeroCollage />
+          <DualPhones />
         </div>
       </section>
 
