@@ -1,6 +1,8 @@
 import { GstPapers } from '@/components/GstPapers'
-import { DualPhones } from '@/components/DualPhones'
+import { HeroCollage } from '@/components/HeroCollage'
 import { Seo } from '@/components/Seo'
+import { DeviceStage } from '@/components/device/Phone'
+import { HomeScreen, QuoteScreen } from '@/components/device/screens'
 import { LoginButton, SignupButton } from '@/components/ui/Buttons'
 import { Reveal } from '@/components/ui/Reveal'
 import { routes } from '@/config/site'
@@ -99,7 +101,7 @@ export function Home() {
               )}
             </div>
           </div>
-          <DualPhones />
+          <HeroCollage />
         </div>
       </section>
 
@@ -121,6 +123,35 @@ export function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="bg-cream py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 lg:px-8">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Inside the app</p>
+          <h2 className="mt-3 font-serif text-4xl md:text-5xl">The shop home, and a quote you can send.</h2>
+          <p className="mt-4 max-w-2xl text-[16px] leading-7 text-muted">
+            Run jobs from the home screen. Open WhatsApp with a Namaste message for Verma Properties,
+            then share the PDF from the phone.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-10 md:flex-row md:items-start md:gap-16">
+            <figure className="w-full max-w-[288px]">
+              <DeviceStage>
+                <HomeScreen />
+              </DeviceStage>
+              <figcaption className="mt-4 text-center text-sm font-semibold text-ink">Shop home</figcaption>
+              <p className="mt-1 text-center text-sm text-muted">Jobs, quotes, schedule, team.</p>
+            </figure>
+            <figure className="w-full max-w-[288px]">
+              <DeviceStage>
+                <QuoteScreen />
+              </DeviceStage>
+              <figcaption className="mt-4 text-center text-sm font-semibold text-ink">
+                Verma Properties · QT-0042
+              </figcaption>
+              <p className="mt-1 text-center text-sm text-muted">GST quote and WhatsApp send.</p>
+            </figure>
+          </div>
         </div>
       </section>
 
