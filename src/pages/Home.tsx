@@ -74,7 +74,7 @@ export function Home() {
       <Seo path="/" />
 
       <section className="hero-wash relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pb-10 pt-28 lg:grid-cols-[minmax(0,1fr)_minmax(300px,400px)] lg:gap-14 lg:px-8 lg:pb-14 lg:pt-32">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-24 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10 lg:px-8 lg:pb-16 lg:pt-28">
           <div>
             <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
               Field service for Indian trades
@@ -101,7 +101,7 @@ export function Home() {
               Voice quotations · WhatsApp follow-up · GST invoices · UPI records · Team roles
             </p>
           </div>
-          <DeviceStage caption="NutBold 1.1.0 Android home — sample shop">
+          <DeviceStage className="lg:justify-self-end">
             <HomeScreen />
           </DeviceStage>
         </div>
@@ -140,7 +140,7 @@ export function Home() {
               right is that part of the day.
             </p>
           </Reveal>
-          <div className="mt-12 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:gap-14">
+          <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
             <ol className="space-y-2">
               {journey.map((item) => {
                 const on = item.id === step
@@ -163,8 +163,8 @@ export function Home() {
                 )
               })}
             </ol>
-            <div className="lg:sticky lg:top-24">
-              <DeviceStage caption={active.title} tone="white">
+            <div className="lg:sticky lg:top-24 lg:justify-self-end">
+              <DeviceStage>
                 <ActiveScreen />
               </DeviceStage>
             </div>
@@ -174,7 +174,7 @@ export function Home() {
 
       <section className="bg-paper py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <div className="overflow-hidden rounded-[32px] bg-ink text-white lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)]">
+          <div className="overflow-hidden rounded-[32px] bg-ink text-white lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center">
             <div className="px-6 py-10 sm:px-10 lg:py-14">
               <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-soft">
                 Voice assistant
@@ -190,8 +190,8 @@ export function Home() {
                 business prices.
               </p>
             </div>
-            <div className="px-6 pb-10 lg:px-8 lg:py-10">
-              <DeviceStage tone="ink">
+            <div className="px-6 pb-10 lg:px-4 lg:py-10">
+              <DeviceStage>
                 <VoiceScreen />
               </DeviceStage>
             </div>

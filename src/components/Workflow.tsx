@@ -93,7 +93,7 @@ export function Workflow() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
       <div className="lg:hidden">
-        <DeviceStage caption={steps[active].title} tone="white">
+        <DeviceStage>
           <Screen />
         </DeviceStage>
       </div>
@@ -117,10 +117,7 @@ export function Workflow() {
         ))}
       </ol>
       <div className="hidden lg:sticky lg:top-24 lg:block">
-        <DeviceStage
-          caption="Illustrative reconstruction of the NutBold 1.1.0 Android screens."
-          tone="white"
-        >
+        <DeviceStage>
           <Screen />
         </DeviceStage>
       </div>

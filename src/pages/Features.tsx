@@ -34,13 +34,13 @@ function Feature({
 }) {
   return (
     <section className={invert ? 'bg-paper' : 'bg-cream'}>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10 lg:px-8">
         <Reveal>
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">{kicker}</p>
           <h2 className="mt-3 font-serif text-4xl">{title}</h2>
           <div className="mt-4 space-y-3 text-[15px] leading-7 text-muted">{children}</div>
         </Reveal>
-        <DeviceStage tone={invert ? 'white' : 'sand'}>{screen}</DeviceStage>
+        <DeviceStage className="lg:justify-self-end">{screen}</DeviceStage>
       </div>
     </section>
   )
@@ -126,7 +126,7 @@ export function Features() {
             (for example INV/26-27/0042) are in the current 1.1.0 codebase under Business Settings.
           </p>
           <div className="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(240px,320px)_1fr]">
-            <DeviceStage tone="sand">
+            <DeviceStage>
               <InvoiceScreen />
             </DeviceStage>
             <GstPapers />

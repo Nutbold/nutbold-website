@@ -3,36 +3,12 @@ import { CalendarDays, Home, User, Users, Wrench, Zap } from 'lucide-react'
 
 export function DeviceStage({
   children,
-  caption,
-  tone = 'sand',
   className = '',
 }: {
   children: ReactNode
-  caption?: string
-  tone?: 'sand' | 'ink' | 'white'
   className?: string
 }) {
-  const surface =
-    tone === 'ink'
-      ? 'bg-[#171310] ring-1 ring-white/10'
-      : tone === 'white'
-        ? 'bg-white ring-1 ring-line'
-        : 'bg-[linear-gradient(180deg,#fff1ea_0%,#ffffff_70%)] ring-1 ring-line'
-  return (
-    <figure className={`relative mx-auto w-full max-w-[400px] ${className}`}>
-      <div className={`relative overflow-hidden rounded-[32px] px-6 pb-7 pt-8 sm:px-8 ${surface}`}>
-        <div
-          className={`pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full blur-3xl ${
-            tone === 'ink' ? 'bg-brand/25' : 'bg-brand/20'
-          }`}
-        />
-        <div className="relative mx-auto w-[min(100%,280px)]">{children}</div>
-      </div>
-      {caption ? (
-        <figcaption className="mt-3 text-center text-[11px] leading-4 text-muted">{caption}</figcaption>
-      ) : null}
-    </figure>
-  )
+  return <div className={`mx-auto w-[min(100%,340px)] ${className}`}>{children}</div>
 }
 
 export function Phone({
@@ -46,7 +22,7 @@ export function Phone({
 }) {
   return (
     <div
-      className={`relative mx-auto aspect-[390/844] w-full max-w-[300px] ${className}`}
+      className={`relative mx-auto aspect-[390/844] w-full ${className}`}
       role="img"
       aria-label="NutBold Android app screen"
     >
