@@ -1,6 +1,7 @@
 import { GstPapers } from '@/components/GstPapers'
 import { Seo } from '@/components/Seo'
 import { Workflow } from '@/components/Workflow'
+import { DeviceStage } from '@/components/device/Phone'
 import {
   InvoiceScreen,
   JobsScreen,
@@ -39,7 +40,7 @@ function Feature({
           <h2 className="mt-3 font-serif text-4xl">{title}</h2>
           <div className="mt-4 space-y-3 text-[15px] leading-7 text-muted">{children}</div>
         </Reveal>
-        <div className="flex justify-center">{screen}</div>
+        <DeviceStage tone={invert ? 'white' : 'sand'}>{screen}</DeviceStage>
       </div>
     </section>
   )
@@ -124,8 +125,10 @@ export function Features() {
             and in-app preview. Professional filenames. Shop logo and financial-year numbering
             (for example INV/26-27/0042) are in the current 1.1.0 codebase under Business Settings.
           </p>
-          <div className="mt-8 grid items-center gap-8 lg:grid-cols-[280px_1fr]">
-            <InvoiceScreen />
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(240px,320px)_1fr]">
+            <DeviceStage tone="sand">
+              <InvoiceScreen />
+            </DeviceStage>
             <GstPapers />
           </div>
         </div>

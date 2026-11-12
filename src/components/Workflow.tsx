@@ -1,3 +1,4 @@
+import { DeviceStage } from '@/components/device/Phone'
 import {
   HomeScreen,
   InvoiceScreen,
@@ -92,8 +93,9 @@ export function Workflow() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1fr_340px]">
       <div className="lg:hidden">
-        <Screen />
-        <p className="mt-3 text-center text-xs text-muted">{steps[active].title}</p>
+        <DeviceStage caption={steps[active].title} tone="white">
+          <Screen />
+        </DeviceStage>
       </div>
       <ol className="space-y-0">
         {steps.map((step, i) => (
@@ -115,10 +117,12 @@ export function Workflow() {
         ))}
       </ol>
       <div className="hidden lg:sticky lg:top-24 lg:block">
-        <Screen />
-        <p className="mt-4 text-center text-xs text-muted">
-          Illustrative reconstruction of the NutBold 1.1.0 Android screens.
-        </p>
+        <DeviceStage
+          caption="Illustrative reconstruction of the NutBold 1.1.0 Android screens."
+          tone="white"
+        >
+          <Screen />
+        </DeviceStage>
       </div>
     </div>
   )
