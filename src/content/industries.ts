@@ -108,30 +108,3 @@ export const industryGroups = [
 export function industriesInGroup(group: (typeof industryGroups)[number]) {
   return industries.filter((item) => item.group === group)
 }
-
-export const productNav = [
-  {
-    label: 'Shop loop',
-    items: [
-      { label: 'Quotes', hint: 'Draft, send, convert', to: '/features' },
-      { label: 'Jobs', hint: 'Visits and job cards', to: '/features' },
-      { label: 'GST invoices', hint: 'Tax invoice with GSTIN', to: '/features' },
-    ],
-  },
-  {
-    label: 'On site',
-    items: [
-      { label: 'WhatsApp', hint: 'Send the quote from the shop', to: '/guides/whatsapp-quotations-for-service-shops' },
-      { label: 'Voice', hint: 'Prepare quotations by voice', to: '/features' },
-      { label: 'Sign-off', hint: 'Customer signature on the visit', to: '/features' },
-    ],
-  },
-  {
-    label: 'The books',
-    items: [
-      { label: 'Payments', hint: 'Record UPI and cash', to: '/guides/record-upi-without-collecting-it' },
-      { label: 'Team', hint: 'Owner, staff, technician', to: '/features' },
-      { label: 'Pricing', hint: '14-day trial · ₹0 · no card', to: '/pricing' },
-    ],
-  },
-] as const

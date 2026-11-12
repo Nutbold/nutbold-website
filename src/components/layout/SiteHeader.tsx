@@ -1,116 +1,113 @@
 import { NutBoldMark } from '@/components/brand/NutBoldMark'
 import { SignupButton } from '@/components/ui/Buttons'
 import { appLoginHref, routes } from '@/config/site'
-import { industries, industryGroups, industriesInGroup, productNav } from '@/content/industries'
+import { industries, industryGroups, industriesInGroup } from '@/content/industries'
 import { trackAppAuthCta } from '@/lib/analytics'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 
-type Mega = 'product' | 'industries' | null
+const links = [
+  { to: routes.features, label: 'Features' },
+  { to: routes.guides, label: 'Guides' },
+  { to: routes.pricing, label: 'Pricing' },
+]
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
-  const [mega, setMega] = useState<Mega>(null)
-  const [mobileSection, setMobileSection] = useState<'product' | 'industries' | null>(null)
-  const closeTimer = useRef<number>(0)
+  const [scrolled, setScrolled] = useState(false)
+  const [industriesOpen, setIndustriesOpen] = useState(false)
   const location = useLocation()
 
   useEffect(() => {
     setOpen(false)
-    setMega(null)
+    setIndustriesOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMega(null)
-        setOpen(false)
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  const showMega = (id: Mega) => {
-    window.clearTimeout(closeTimer.current)
-    setMega(id)
-  }
-
-  const hideMega = () => {
-    window.clearTimeout(closeTimer.current)
-    closeTimer.current = window.setTimeout(() => setMega(null), 140)
-  }
 
   return (
     <header
-      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white"
-      onMouseLeave={hideMega}
+      className={`fixed inset-x-0 top-0 z-50 transition ${
+        scrolled || open
+          ? 'border-b border-line/80 bg-white/92 shadow-[0_8px_30px_-24px_rgba(254,94,32,0.45)] backdrop-blur-md'
+          : 'border-b border-transparent bg-transparent'
+      }`}
     >
-      <div className="mx-auto flex h-[64px] max-w-7xl items-center gap-4 px-5 lg:px-8">
-        <Link to={routes.home} className="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight">
-          <NutBoldMark className="h-8 w-8" />
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
+        <Link to={routes.home} className="flex items-center gap-2.5 font-semibold tracking-tight">
+          <NutBoldMark className="h-9 w-9" />
           <span className="text-ink">NutBold</span>
         </Link>
-
-        <nav
-          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 text-[15px] font-medium lg:flex"
-          aria-label="Primary"
-        >
-          <MegaTrigger
-            label="Product"
-            active={mega === 'product'}
-            onEnter={() => showMega('product')}
-            onClick={() => setMega(mega === 'product' ? null : 'product')}
-          />
-          <MegaTrigger
-            label="Industries"
-            active={mega === 'industries'}
-            onEnter={() => showMega('industries')}
-            onClick={() => setMega(mega === 'industries' ? null : 'industries')}
-          />
-          <NavLink
-            to={routes.guides}
-            className={({ isActive }) =>
-              `rounded-full px-3 py-2 text-muted hover:text-ink ${isActive ? 'text-ink' : ''}`
-            }
-            onMouseEnter={hideMega}
-          >
-            Guides
-          </NavLink>
-          <NavLink
-            to={routes.pricing}
-            className={({ isActive }) =>
-              `rounded-full px-3 py-2 text-muted hover:text-ink ${isActive ? 'text-ink' : ''}`
-            }
-            onMouseEnter={hideMega}
-          >
-            Pricing
-          </NavLink>
-        </nav>
-
-        <div className="ml-auto hidden items-center gap-5 lg:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium md:flex" aria-label="Primary">
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              className={({ isActive }) => `text-muted hover:text-ink ${isActive ? 'text-ink' : ''}`}
+            >
+              {l.label}
+            </NavLink>
+          ))}
+          <div className="group relative">
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 text-muted hover:text-ink"
+              aria-haspopup="true"
+              aria-expanded={false}
+            >
+              Industries
+              <ChevronDown className="h-3.5 w-3.5" />
+            </button>
+            <div className="invisible absolute right-0 top-full z-20 w-[min(calc(100vw-2.5rem),34rem)] pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_18px_40px_-28px_rgba(26,17,14,0.45)]">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+                  {industryGroups.map((group) => (
+                    <div key={group}>
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                        {group}
+                      </p>
+                      <ul className="mt-2 space-y-2.5">
+                        {industriesInGroup(group).map((item) => (
+                          <li key={item.id}>
+                            <Link to={item.to} className="group/item block">
+                              <p className="text-[14px] font-semibold text-ink group-hover/item:text-brand-dark">
+                                {item.label}
+                              </p>
+                              <p className="text-[12px] leading-4 text-muted">{item.hint}</p>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <Link
+                  to={routes.industries}
+                  className="mt-4 block border-t border-line pt-3 text-sm font-semibold text-brand-dark"
+                >
+                  See all industries →
+                </Link>
+              </div>
+            </div>
+          </div>
           <a
             href={appLoginHref()}
             className="text-sm font-semibold text-ink hover:text-brand-dark"
             onClick={() => trackAppAuthCta('header', 'login')}
-            onMouseEnter={hideMega}
           >
             Log in
           </a>
           <SignupButton className="!px-4 !py-2 text-sm" label="Start free trial" location="header" />
-        </div>
-
+        </nav>
         <button
           type="button"
-          className="ml-auto text-ink lg:hidden"
+          className="text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -119,200 +116,49 @@ export function SiteHeader() {
           <span className="sr-only">Menu</span>
         </button>
       </div>
-
-      {mega === 'product' ? (
-        <MegaPanel onEnter={() => showMega('product')}>
-          <div className="grid grid-cols-3 gap-0">
-            {productNav.map((col, i) => (
-              <div
-                key={col.label}
-                className={`px-6 py-6 ${i > 0 ? 'border-l border-line' : ''}`}
-              >
-                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {col.label}
-                </p>
-                <ul className="mt-4 space-y-4">
-                  {col.items.map((item) => (
-                    <li key={item.label}>
-                      <Link to={item.to} className="group block">
-                        <p className="text-[15px] font-semibold text-ink group-hover:text-brand-dark">
-                          {item.label}
-                        </p>
-                        <p className="mt-0.5 text-[13px] leading-5 text-muted">{item.hint}</p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <MegaFooter to={routes.features} label="See all features" />
-        </MegaPanel>
-      ) : null}
-
-      {mega === 'industries' ? (
-        <MegaPanel onEnter={() => showMega('industries')}>
-          <div className="grid grid-cols-5 gap-0">
-            {industryGroups.map((group, i) => (
-              <div
-                key={group}
-                className={`px-5 py-6 ${i > 0 ? 'border-l border-line' : ''}`}
-              >
-                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">
-                  {group}
-                </p>
-                <ul className="mt-4 space-y-4">
-                  {industriesInGroup(group).map((item) => (
-                    <li key={item.id}>
-                      <Link to={item.to} className="group block">
-                        <p className="text-[15px] font-semibold text-ink group-hover:text-brand-dark">
-                          {item.label}
-                        </p>
-                        <p className="mt-0.5 text-[13px] leading-5 text-muted">{item.hint}</p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <MegaFooter to={routes.industries} label="See all industries" />
-        </MegaPanel>
-      ) : null}
-
       {open ? (
-        <div
-          id="mobile-nav"
-          className="flex min-h-[calc(100dvh-64px)] max-h-[calc(100dvh-64px)] flex-col overflow-y-auto border-t border-line bg-white lg:hidden"
-        >
-          <nav className="flex flex-col px-5 py-3" aria-label="Mobile">
-            <MobileAccordion
-              label="Product"
-              open={mobileSection === 'product'}
-              onToggle={() => setMobileSection(mobileSection === 'product' ? null : 'product')}
+        <div id="mobile-nav" className="border-t border-line bg-white px-5 py-4 md:hidden">
+          <nav className="flex flex-col gap-1 text-sm font-medium" aria-label="Mobile">
+            {links.map((l) => (
+              <NavLink key={l.to} to={l.to} className="py-2 text-ink">
+                {l.label}
+              </NavLink>
+            ))}
+            <button
+              type="button"
+              className="flex items-center justify-between py-2 text-left text-ink"
+              aria-expanded={industriesOpen}
+              onClick={() => setIndustriesOpen((v) => !v)}
             >
-              {productNav.flatMap((col) =>
-                col.items.map((item) => (
-                  <Link key={item.label} to={item.to} className="block py-2">
-                    <p className="text-[15px] font-semibold text-ink">{item.label}</p>
-                    <p className="text-[13px] text-muted">{item.hint}</p>
-                  </Link>
-                )),
-              )}
-            </MobileAccordion>
-            <MobileAccordion
-              label="Industries"
-              open={mobileSection === 'industries'}
-              onToggle={() =>
-                setMobileSection(mobileSection === 'industries' ? null : 'industries')
-              }
-            >
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1 pb-2">
+              Industries
+              <ChevronDown className={`h-4 w-4 text-muted transition ${industriesOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {industriesOpen ? (
+              <div className="mb-2 grid grid-cols-2 gap-x-3 pb-2">
                 {industries.map((t) => (
-                  <Link key={t.id} to={t.to} className="rounded-lg py-2 text-[14px] font-medium text-ink">
+                  <NavLink key={t.id} to={t.to} className="py-1.5 text-[13px] text-ink">
                     {t.label}
-                  </Link>
+                  </NavLink>
                 ))}
+                <Link
+                  to={routes.industries}
+                  className="col-span-2 py-1.5 text-[13px] font-semibold text-brand-dark"
+                >
+                  See all industries →
+                </Link>
               </div>
-              <Link to={routes.industries} className="block py-2 text-[14px] font-semibold text-brand-dark">
-                See all industries →
-              </Link>
-            </MobileAccordion>
-            <Link to={routes.guides} className="border-b border-line py-3.5 text-[16px] font-medium text-ink">
-              Guides
-            </Link>
-            <Link to={routes.pricing} className="border-b border-line py-3.5 text-[16px] font-medium text-ink">
-              Pricing
-            </Link>
+            ) : null}
             <a
               href={appLoginHref()}
-              className="py-3.5 text-[16px] font-medium text-ink"
+              className="py-2 text-ink"
               onClick={() => trackAppAuthCta('header-mobile', 'login')}
             >
               Log in
             </a>
+            <SignupButton className="mt-2" label="Start free trial" location="header-mobile" />
           </nav>
-          <div className="sticky bottom-0 mt-auto border-t border-line bg-white px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <SignupButton className="w-full" label="Start free trial" location="header-mobile" />
-          </div>
         </div>
       ) : null}
     </header>
-  )
-}
-
-function MegaTrigger({
-  label,
-  active,
-  onEnter,
-  onClick,
-}: {
-  label: string
-  active: boolean
-  onEnter: () => void
-  onClick: () => void
-}) {
-  return (
-    <button
-      type="button"
-      className={`inline-flex items-center gap-1 rounded-full px-3 py-2 ${
-        active ? 'text-ink' : 'text-muted hover:text-ink'
-      }`}
-      aria-expanded={active}
-      onMouseEnter={onEnter}
-      onClick={onClick}
-    >
-      {label}
-      <ChevronDown className={`h-3.5 w-3.5 transition ${active ? 'rotate-180' : ''}`} />
-    </button>
-  )
-}
-
-function MegaPanel({ children, onEnter }: { children: ReactNode; onEnter: () => void }) {
-  return (
-    <div
-      className="absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-[0_24px_48px_-28px_rgba(26,17,14,0.35)] lg:block"
-      onMouseEnter={onEnter}
-    >
-      <div className="mx-auto max-w-7xl">{children}</div>
-    </div>
-  )
-}
-
-function MegaFooter({ to, label }: { to: string; label: string }) {
-  return (
-    <div className="flex items-center justify-between border-t border-line px-6 py-3.5">
-      <Link to={to} className="text-[14px] font-semibold text-brand-dark hover:underline">
-        {label} →
-      </Link>
-      <p className="text-[13px] text-muted">14-day trial · ₹0 · no card</p>
-    </div>
-  )
-}
-
-function MobileAccordion({
-  label,
-  open,
-  onToggle,
-  children,
-}: {
-  label: string
-  open: boolean
-  onToggle: () => void
-  children: ReactNode
-}) {
-  return (
-    <div className="border-b border-line">
-      <button
-        type="button"
-        className="flex w-full items-center justify-between py-3.5 text-left text-[16px] font-medium text-ink"
-        aria-expanded={open}
-        onClick={onToggle}
-      >
-        {label}
-        <ChevronDown className={`h-4 w-4 text-muted transition ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {open ? <div className="pb-3">{children}</div> : null}
-    </div>
   )
 }
