@@ -59,7 +59,7 @@ export function SiteHeader() {
               type="button"
               className="inline-flex items-center gap-1 text-muted hover:text-ink"
               aria-haspopup="true"
-              aria-expanded={false}
+              aria-expanded="false"
             >
               Industries
               <ChevronDown className="h-3.5 w-3.5" />

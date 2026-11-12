@@ -8,11 +8,7 @@ export function DeviceStage({
   children: ReactNode
   className?: string
 }) {
-  return <div className={`mx-auto w-[min(100%,288px)] ${className}`}>{children}</div>
-}
-
-export function HeroDevice({ children }: { children: ReactNode }) {
-  return <div className="hero-device mx-auto lg:mx-0 lg:justify-self-end">{children}</div>
+  return <div className={`mx-auto w-[min(100%,248px)] ${className}`}>{children}</div>
 }
 
 export function Phone({

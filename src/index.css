@@ -126,20 +126,6 @@ body {
     linear-gradient(180deg, #fff1ea 0%, #fff8f4 100%);
 }
 
-.hero-device {
-  width: min(64vw, 230px);
-}
-@media (min-width: 768px) {
-  .hero-device {
-    width: 240px;
-  }
-}
-@media (min-width: 1024px) {
-  .hero-device {
-    width: 248px;
-  }
-}
-
 .cta-band {
   background: linear-gradient(135deg, #fe5e20 0%, #ff7a3d 48%, #ff9a62 100%);
   box-shadow: 0 32px 80px -40px rgba(254, 94, 32, 0.85);
