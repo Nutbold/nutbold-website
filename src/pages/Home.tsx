@@ -125,15 +125,8 @@ export function Home() {
               )}
             </ul>
           </div>
-          <div className="relative">
-            <div className="pointer-events-none absolute -left-4 top-10 hidden opacity-90 lg:block">
-              <div className="origin-top scale-[0.58]">
-                <QuoteScreen />
-              </div>
-            </div>
-            <div className="relative z-10 lg:ml-16">
-              <HomeScreen />
-            </div>
+          <div className="relative mx-auto w-full max-w-[340px] lg:ml-8">
+            <HomeScreen />
           </div>
         </div>
       </section>

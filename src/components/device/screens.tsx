@@ -1,4 +1,17 @@
 import { Phone, StatusBar, TabBar } from '@/components/device/Phone'
+import {
+  Bell,
+  Briefcase,
+  CalendarDays,
+  ChevronRight,
+  CreditCard,
+  FileText,
+  Receipt,
+  Settings,
+  UserPlus,
+  Wallet,
+  Wrench,
+} from 'lucide-react'
 
 export function WelcomeScreen() {
   return (
@@ -47,63 +60,157 @@ export function WelcomeScreen() {
   )
 }
 
+function KpiCard({
+  label,
+  value,
+  hint,
+  bg,
+  iconBg,
+  Icon,
+}: {
+  label: string
+  value: string
+  hint?: string
+  bg: string
+  iconBg: string
+  Icon: typeof Wallet
+}) {
+  return (
+    <div className="rounded-[20px] p-2.5 shadow-[0_8px_20px_-16px_rgba(15,23,42,0.45)]" style={{ background: bg }}>
+      <div className="flex items-start justify-between">
+        <span
+          className="grid h-7 w-7 place-items-center rounded-[9px] text-white"
+          style={{ background: iconBg }}
+        >
+          <Icon className="h-3.5 w-3.5" strokeWidth={2.2} />
+        </span>
+        <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+      </div>
+      <p className="mt-2 text-[9px] font-semibold text-slate-500">{label}</p>
+      <p className="text-[17px] font-bold leading-tight tracking-tight">{value}</p>
+      {hint ? <p className="text-[9px] font-semibold text-[#16a34a]">{hint}</p> : null}
+    </div>
+  )
+}
+
 export function HomeScreen() {
   return (
     <Phone>
-      <div className="relative h-full bg-[#F4F6FB] text-[#0F172A]">
+      <div className="relative h-full bg-[#F4F6FB] text-[#111827]">
         <div
-          className="rounded-b-[28px] px-4 pb-8"
-          style={{ background: 'linear-gradient(145deg,#FE5E20,#ff7a3d 48%,#ffb070)' }}
+          className="rounded-b-[32px] px-3.5 pb-10 pt-1"
+          style={{ background: 'linear-gradient(165deg,#FE5E20 0%,#ff7a3d 52%,#ffb070 100%)' }}
         >
           <StatusBar light />
-          <div className="mt-2 flex items-start justify-between">
-            <div>
-              <p className="text-[15px] font-bold text-white">Hello, Sharma Electricals</p>
-              <p className="mt-0.5 text-[10px] text-white/75">Run the shop from the site</p>
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="relative shrink-0">
+                <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-white/25 text-[13px] font-bold text-white ring-2 ring-white/40">
+                  SE
+                </span>
+                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[#22c55e] ring-2 ring-white" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[14px] font-bold leading-tight text-white">
+                  Good Afternoon, Sharma
+                </p>
+                <p className="truncate text-[9px] text-white/80">Keep going, great things take time</p>
+              </div>
             </div>
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-white/20 text-[10px] text-white">
-              🔔
-            </span>
+            <div className="flex shrink-0 gap-1.5">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-white/20 text-white">
+                <Bell className="h-3.5 w-3.5" />
+              </span>
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-white/20 text-white">
+                <Settings className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </div>
-          <div className="mt-3 inline-flex rounded-full bg-white/16 px-3 py-1 text-[10px] text-white/90">
-            Wed, 4 Nov
+          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/18 px-2.5 py-1 text-[10px] font-medium text-white">
+            <CalendarDays className="h-3 w-3" />
+            Thursday, 12 November 2026
           </div>
         </div>
-        <div className="-mt-5 grid grid-cols-2 gap-2 px-3">
-          {[
-            { l: 'This month', v: '₹47,500', bg: '#E5F8EC' },
-            { l: 'Active jobs', v: '3', bg: '#FFF6E8' },
-            { l: 'Open quotes', v: '2', bg: '#FFE8DC' },
-            { l: 'Outstanding', v: '₹28,143', bg: '#FDE8EE' },
-          ].map((k) => (
-            <div key={k.l} className="rounded-[18px] p-3 shadow-sm" style={{ background: k.bg }}>
-              <p className="text-[9px] text-slate-500">{k.l}</p>
-              <p className="text-[16px] font-bold tracking-tight">{k.v}</p>
-            </div>
-          ))}
+
+        <div className="-mt-6 grid grid-cols-2 gap-2 px-3">
+          <KpiCard
+            label="Revenue"
+            value="₹47,500"
+            hint="This month"
+            bg="#E7F8EE"
+            iconBg="#22c55e"
+            Icon={Wallet}
+          />
+          <KpiCard label="Active Jobs" value="2" bg="#FFF6E4" iconBg="#E8A317" Icon={Briefcase} />
+          <KpiCard label="Quotes" value="1" bg="#FFE8D6" iconBg="#FE5E20" Icon={FileText} />
+          <KpiCard label="Outstanding" value="₹1,770" bg="#FDE8EE" iconBg="#F43F5E" Icon={CreditCard} />
         </div>
+
         <div className="mt-3 px-3">
-          <p className="mb-2 text-[11px] font-bold">Quick Actions</p>
-          <div className="flex justify-between text-center text-[8px] font-semibold text-slate-500">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-[12px] font-bold">Quick Actions</p>
+            <p className="text-[10px] font-semibold text-[#FE5E20]">See All</p>
+          </div>
+          <div className="flex justify-between text-center text-[8px] font-semibold text-slate-600">
             {[
-              { l: 'New Client', bg: '#FE5E20' },
-              { l: 'New Quote', bg: '#FF8A4C' },
-              { l: 'New Job', bg: '#E24B12' },
-              { l: 'New Invoice', bg: '#22C55E' },
+              { l: 'New Client', bg: '#FE5E20', Icon: UserPlus },
+              { l: 'New Quote', bg: '#FF8A4C', Icon: FileText },
+              { l: 'New Job', bg: '#C2410C', Icon: Wrench },
+              { l: 'New Invoice', bg: '#22C55E', Icon: Receipt },
             ].map((a) => (
-              <div key={a.l} className="flex flex-col items-center gap-1">
-                <span className="h-10 w-10 rounded-[14px]" style={{ background: a.bg }} />
+              <div key={a.l} className="flex w-[22%] flex-col items-center gap-1">
+                <span
+                  className="grid h-11 w-11 place-items-center rounded-[16px] text-white shadow-sm"
+                  style={{ background: a.bg }}
+                >
+                  <a.Icon className="h-5 w-5" strokeWidth={2.2} />
+                </span>
                 {a.l}
               </div>
             ))}
           </div>
         </div>
+
         <div className="mt-3 px-3">
-          <p className="mb-1 text-[11px] font-bold">Today's Schedule</p>
-          <div className="rounded-[18px] bg-white p-3 shadow-sm">
-            <p className="text-[10px] font-bold text-[#FE5E20]">10:30 AM</p>
-            <p className="text-[12px] font-semibold">AC split install — Andheri</p>
-            <p className="text-[10px] text-slate-500">Amit Verma · En route</p>
+          <div className="mb-1.5 flex items-center justify-between">
+            <p className="flex items-center gap-1.5 text-[12px] font-bold">
+              <CalendarDays className="h-3.5 w-3.5 text-slate-500" />
+              Today's Schedule
+            </p>
+            <p className="text-[10px] font-semibold text-[#FE5E20]">See All →</p>
+          </div>
+          <div className="rounded-[20px] bg-white px-3 py-3.5 text-center shadow-sm">
+            <span className="mx-auto grid h-9 w-9 place-items-center rounded-2xl bg-slate-100 text-slate-400">
+              <CalendarDays className="h-4 w-4" />
+            </span>
+            <p className="mt-1.5 text-[12px] font-bold">No visits today</p>
+            <p className="text-[9px] text-slate-500">Enjoy your free day or add a new job</p>
+          </div>
+        </div>
+
+        <div className="mt-3 px-3 pb-24">
+          <div className="mb-1.5 flex items-center justify-between">
+            <p className="flex items-center gap-1.5 text-[12px] font-bold">
+              <Briefcase className="h-3.5 w-3.5 text-slate-500" />
+              Active Jobs
+            </p>
+            <p className="text-[10px] font-semibold text-[#FE5E20]">See All →</p>
+          </div>
+          <div className="space-y-1.5">
+            {[
+              ['AC split install', 'Amit Verma · Andheri', 'Today'],
+              ['DB wiring — office', 'Meena · Bandra', 'In progress'],
+            ].map(([t, s, st]) => (
+              <div key={t} className="flex items-center justify-between rounded-[16px] bg-white px-3 py-2 shadow-sm">
+                <div>
+                  <p className="text-[11px] font-semibold">{t}</p>
+                  <p className="text-[9px] text-slate-500">{s}</p>
+                </div>
+                <span className="rounded-full bg-[#FFF1EA] px-2 py-0.5 text-[8px] font-bold text-[#FE5E20]">
+                  {st}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
         <TabBar />
