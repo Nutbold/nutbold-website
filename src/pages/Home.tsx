@@ -1,8 +1,8 @@
 import { GstPapers } from '@/components/GstPapers'
 import { Seo } from '@/components/Seo'
-import { DeviceStage, HeroDevice } from '@/components/device/Phone'
+import { HeroCollage } from '@/components/HeroCollage'
+import { DeviceStage } from '@/components/device/Phone'
 import {
-  HomeScreen,
   InvoiceScreen,
   JobsScreen,
   QuoteScreen,
@@ -73,8 +73,8 @@ export function Home() {
     <>
       <Seo path="/" />
 
-      <section className="hero-wash relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-start gap-8 px-5 pb-12 pt-24 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_248px] lg:items-center lg:gap-12 lg:px-8 lg:pb-16 lg:pt-28">
+      <section className="hero-wash relative overflow-x-hidden">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-24 sm:gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(280px,1.05fr)] lg:gap-8 lg:px-8 lg:pb-16 lg:pt-28">
           <div>
             <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
               Field service for Indian trades
@@ -131,9 +131,7 @@ export function Home() {
               )}
             </div>
           </div>
-          <HeroDevice>
-            <HomeScreen />
-          </HeroDevice>
+          <HeroCollage />
         </div>
       </section>
 
