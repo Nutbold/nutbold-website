@@ -40,7 +40,7 @@ function Feature({
           <h2 className="mt-3 font-serif text-4xl">{title}</h2>
           <div className="mt-4 space-y-3 text-[15px] leading-7 text-muted">{children}</div>
         </Reveal>
-        <DeviceStage className="lg:justify-self-end">{screen}</DeviceStage>
+        <DeviceStage className="hidden lg:block lg:justify-self-end">{screen}</DeviceStage>
       </div>
     </section>
   )
@@ -126,7 +126,7 @@ export function Features() {
             (for example INV/26-27/0042) are in the current 1.1.0 codebase under Business Settings.
           </p>
           <div className="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(240px,320px)_1fr]">
-            <DeviceStage>
+            <DeviceStage className="hidden lg:block">
               <InvoiceScreen />
             </DeviceStage>
             <GstPapers />

@@ -92,11 +92,6 @@ export function Workflow() {
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_288px] lg:gap-12">
-      <div className="lg:hidden">
-        <DeviceStage>
-          <Screen />
-        </DeviceStage>
-      </div>
       <ol className="space-y-0">
         {steps.map((step, i) => (
           <li
