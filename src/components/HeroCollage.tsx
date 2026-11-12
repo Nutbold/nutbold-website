@@ -1,10 +1,10 @@
 export function HeroCollage() {
   return (
-    <div className="relative mx-auto w-full max-w-[440px]">
+    <div className="relative mx-auto w-full max-w-[500px] lg:max-w-none">
       <img
         src="/brand/hero-technician.jpg"
         alt="Illustrated NutBold field technician with a tool bag"
-        className="relative z-10 mx-auto h-auto w-full max-w-[360px] object-contain mix-blend-multiply"
+        className="relative z-10 mx-auto h-auto w-full max-w-[420px] object-contain mix-blend-multiply lg:max-w-[460px]"
       />
       <div className="pointer-events-none absolute left-0 top-[16%] z-20 w-[148px] rounded-2xl bg-white p-3 shadow-[0_16px_40px_-20px_rgba(26,17,14,0.55)] sm:w-[168px]">
         <p className="text-[10px] font-semibold text-brand">Quote QT-0042</p>

@@ -48,20 +48,20 @@ export function Home() {
       <Seo path="/" />
 
       <section className="hero-wash overflow-x-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:px-8 lg:pb-16 lg:pt-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 pb-10 pt-[5.5rem] min-[1200px]:min-h-[100svh] lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:px-8 lg:pb-10 lg:pt-[5.75rem]">
           <div>
             <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
               Field service for Indian trades
             </p>
-            <h1 className="mt-5 font-serif text-[clamp(2.15rem,4.4vw,3.75rem)] leading-[1.08] tracking-tight text-ink">
+            <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.6vw,4.05rem)] leading-[1.06] tracking-tight text-ink">
               From first quote to GST invoice. One shop account.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-[17px] sm:leading-8">
+            <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted sm:text-base sm:leading-7">
               Software for electricians, plumbers, AC shops and on-site crews. Draft a quote by
               voice, send it on WhatsApp, dispatch the visit, invoice with GSTIN, and record UPI or
               cash.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <SignupButton label="Start free trial" location="home-hero" />
               <LoginButton kind="ink" location="home-hero" />
             </div>
@@ -71,13 +71,13 @@ export function Home() {
                 Joining a team?
               </Link>
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-2">
+            <div className="mt-6 flex flex-wrap items-center gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Built for</p>
               {industries.map((item) => (
                 <Link
                   key={item.id}
                   to={item.to}
-                  className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-ink ring-1 ring-line hover:bg-paper"
+                  className="rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-ink ring-1 ring-line hover:bg-paper"
                 >
                   {item.label}
                 </Link>
@@ -109,30 +109,34 @@ export function Home() {
         </div>
       </section>
 
-      <section className="bg-cream py-16 lg:py-20">
+      <section id="inside-the-app" className="bg-cream py-12 lg:py-16">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Inside the app</p>
-          <h2 className="mt-3 font-serif text-4xl md:text-5xl">The shop home, and a quote you can send.</h2>
-          <p className="mt-4 max-w-2xl text-[16px] leading-7 text-muted">
+          <h2 className="mt-3 max-w-3xl font-serif text-3xl md:text-4xl">
+            The shop home, and a quote you can send.
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted">
             Run jobs from the home screen. Open WhatsApp with a Namaste message for Verma Properties,
             then share the PDF from the phone.
           </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-10 md:flex-row md:items-start md:gap-16">
-            <figure className="w-full max-w-[288px]">
-              <DeviceStage>
+          <div className="mx-auto mt-8 grid max-w-[520px] grid-cols-2 items-start gap-3 sm:gap-8">
+            <figure>
+              <DeviceStage className="!max-w-none w-full">
                 <HomeScreen />
               </DeviceStage>
-              <figcaption className="mt-4 text-center text-sm font-semibold text-ink">Shop home</figcaption>
-              <p className="mt-1 text-center text-sm text-muted">Jobs, quotes, schedule, team.</p>
+              <figcaption className="mt-3 text-center text-[13px] font-semibold text-ink">
+                Shop home
+              </figcaption>
+              <p className="mt-0.5 text-center text-[12px] text-muted">Jobs, quotes, schedule.</p>
             </figure>
-            <figure className="w-full max-w-[288px]">
-              <DeviceStage>
+            <figure>
+              <DeviceStage className="!max-w-none w-full">
                 <QuoteScreen />
               </DeviceStage>
-              <figcaption className="mt-4 text-center text-sm font-semibold text-ink">
-                Verma Properties · QT-0042
+              <figcaption className="mt-3 text-center text-[13px] font-semibold text-ink">
+                Quote QT-0042
               </figcaption>
-              <p className="mt-1 text-center text-sm text-muted">GST quote and WhatsApp send.</p>
+              <p className="mt-0.5 text-center text-[12px] text-muted">GST + WhatsApp send.</p>
             </figure>
           </div>
         </div>
