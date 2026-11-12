@@ -1,6 +1,6 @@
 import { GstPapers } from '@/components/GstPapers'
 import { Seo } from '@/components/Seo'
-import { DeviceStage } from '@/components/device/Phone'
+import { DeviceStage, HeroDevice } from '@/components/device/Phone'
 import {
   HomeScreen,
   InvoiceScreen,
@@ -74,59 +74,66 @@ export function Home() {
       <Seo path="/" />
 
       <section className="hero-wash relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-24 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10 lg:px-8 lg:pb-16 lg:pt-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 pb-10 pt-24 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_252px] lg:gap-12 lg:px-8 lg:pb-14 lg:pt-28">
           <div>
             <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
               Field service for Indian trades
             </p>
-            <h1 className="mt-5 font-serif text-[clamp(2.35rem,4.6vw,4.1rem)] leading-[1.06] tracking-tight text-ink">
+            <h1 className="mt-4 font-serif text-[clamp(2.1rem,4.2vw,3.6rem)] leading-[1.08] tracking-tight text-ink">
               From first quote to GST invoice. One shop account.
             </h1>
-            <p className="mt-5 max-w-lg text-[17px] leading-8 text-muted">
+            <p className="mt-4 max-w-xl text-base leading-7 text-muted sm:text-[17px] sm:leading-8">
               Field service software for electricians, plumbers, AC shops and on-site crews. Draft a
               quote by voice, send it on WhatsApp, dispatch the visit, invoice with GSTIN, and record
               UPI or cash.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <SignupButton label="Start free trial" location="home-hero" />
               <LoginButton kind="ink" location="home-hero" />
             </div>
-            <p className="mt-4 text-sm text-muted">
+            <p className="mt-3 text-sm text-muted">
               14 days. No credit card. Same account on the web and Android.{' '}
               <Link to={routes.join} className="font-semibold text-brand-dark underline-offset-4 hover:underline">
                 Joining a team?
               </Link>
             </p>
-            <p className="mt-6 text-[13px] leading-6 text-muted">
-              Voice quotations · WhatsApp follow-up · GST invoices · UPI records · Team roles
-            </p>
+            <dl className="mt-8 grid gap-3 sm:grid-cols-3">
+              {[
+                ['14-day trial', 'No credit card to start'],
+                ['GST invoices', 'WhatsApp quotes on the phone'],
+                ['Web + Android', 'One shop account'],
+              ].map(([dt, dd]) => (
+                <div key={dt} className="rounded-2xl bg-white/80 px-3.5 py-3">
+                  <dt className="text-sm font-semibold text-ink">{dt}</dt>
+                  <dd className="mt-0.5 text-[12px] leading-5 text-muted">{dd}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Built for</p>
+              {industries.map((item) =>
+                item.to ? (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-ink ring-1 ring-line hover:bg-paper"
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <span
+                    key={item.label}
+                    className="rounded-full bg-white px-3 py-1 text-[13px] font-medium text-ink ring-1 ring-line"
+                  >
+                    {item.label}
+                  </span>
+                ),
+              )}
+            </div>
           </div>
-          <DeviceStage className="lg:justify-self-end">
+          <HeroDevice>
             <HomeScreen />
-          </DeviceStage>
-        </div>
-        <div className="border-t border-line/80 bg-white/70">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-5 py-4 lg:px-8">
-            <p className="mr-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Built for</p>
-            {industries.map((item) =>
-              item.to ? (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className="rounded-full bg-paper px-3 py-1 text-[13px] font-medium text-ink hover:bg-paper-2"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <span
-                  key={item.label}
-                  className="rounded-full bg-paper px-3 py-1 text-[13px] font-medium text-ink"
-                >
-                  {item.label}
-                </span>
-              ),
-            )}
-          </div>
+          </HeroDevice>
         </div>
       </section>
 
@@ -140,7 +147,7 @@ export function Home() {
               right is that part of the day.
             </p>
           </Reveal>
-          <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
+          <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_252px] lg:gap-12">
             <ol className="space-y-2">
               {journey.map((item) => {
                 const on = item.id === step
@@ -174,7 +181,7 @@ export function Home() {
 
       <section className="bg-paper py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <div className="overflow-hidden rounded-[32px] bg-ink text-white lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center">
+          <div className="overflow-hidden rounded-[32px] bg-ink text-white lg:grid lg:grid-cols-[minmax(0,1fr)_252px] lg:items-center">
             <div className="px-6 py-10 sm:px-10 lg:py-14">
               <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-soft">
                 Voice assistant
