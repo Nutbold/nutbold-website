@@ -145,7 +145,7 @@ export function Home() {
               right is that part of the day.
             </p>
           </Reveal>
-          <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_252px] lg:gap-12">
+          <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_288px] lg:gap-12">
             <ol className="space-y-2">
               {journey.map((item) => {
                 const on = item.id === step
@@ -179,7 +179,7 @@ export function Home() {
 
       <section className="bg-paper py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <div className="overflow-hidden rounded-[32px] bg-ink text-white lg:grid lg:grid-cols-[minmax(0,1fr)_252px] lg:items-center">
+          <div className="overflow-hidden rounded-[32px] bg-ink text-white lg:grid lg:grid-cols-[minmax(0,1fr)_288px] lg:items-center">
             <div className="px-6 py-10 sm:px-10 lg:py-14">
               <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand-soft">
                 Voice assistant

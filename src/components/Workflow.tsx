@@ -91,7 +91,7 @@ export function Workflow() {
   const Screen = steps[active].Screen
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[1fr_252px] lg:gap-12">
+    <div className="grid items-start gap-8 lg:grid-cols-[1fr_288px] lg:gap-12">
       <div className="lg:hidden">
         <DeviceStage>
           <Screen />

@@ -76,19 +76,19 @@ function KpiCard({
   Icon: typeof Wallet
 }) {
   return (
-    <div className="rounded-[20px] p-2.5 shadow-[0_8px_20px_-16px_rgba(15,23,42,0.45)]" style={{ background: bg }}>
+    <div className="rounded-[22px] p-3.5 shadow-[0_8px_20px_-16px_rgba(15,23,42,0.45)]" style={{ background: bg }}>
       <div className="flex items-start justify-between">
         <span
-          className="grid h-7 w-7 place-items-center rounded-[9px] text-white"
+          className="grid h-8 w-8 place-items-center rounded-[10px] text-white"
           style={{ background: iconBg }}
         >
-          <Icon className="h-3.5 w-3.5" strokeWidth={2.2} />
+          <Icon className="h-4 w-4" strokeWidth={2.2} />
         </span>
-        <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+        <ChevronRight className="h-4 w-4 text-slate-300" />
       </div>
-      <p className="mt-2 text-[9px] font-semibold text-slate-500">{label}</p>
-      <p className="text-[17px] font-bold leading-tight tracking-tight">{value}</p>
-      {hint ? <p className="text-[9px] font-semibold text-[#16a34a]">{hint}</p> : null}
+      <p className="mt-3 text-[10px] font-semibold text-slate-500">{label}</p>
+      <p className="text-[20px] font-bold leading-tight tracking-tight">{value}</p>
+      {hint ? <p className="mt-0.5 text-[10px] font-semibold text-[#16a34a]">{hint}</p> : null}
     </div>
   )
 }
@@ -132,7 +132,7 @@ export function HomeScreen() {
           </div>
         </div>
 
-        <div className="-mt-6 grid grid-cols-2 gap-2 px-3">
+        <div className="-mt-6 grid grid-cols-2 gap-2.5 px-3.5">
           <KpiCard
             label="Revenue"
             value="₹47,500"
@@ -146,21 +146,21 @@ export function HomeScreen() {
           <KpiCard label="Outstanding" value="₹1,770" bg="#FDE8EE" iconBg="#F43F5E" Icon={CreditCard} />
         </div>
 
-        <div className="mt-3 px-3">
-          <div className="mb-2 flex items-center justify-between">
-            <p className="text-[12px] font-bold">Quick Actions</p>
-            <p className="text-[10px] font-semibold text-[#FE5E20]">See All</p>
+        <div className="mt-4 px-3.5">
+          <div className="mb-3 flex items-center justify-between">
+            <p className="text-[13px] font-bold">Quick Actions</p>
+            <p className="text-[11px] font-semibold text-[#FE5E20]">See All</p>
           </div>
-          <div className="flex justify-between text-center text-[8px] font-semibold text-slate-600">
+          <div className="flex justify-between text-center text-[9px] font-semibold text-slate-600">
             {[
               { l: 'New Client', bg: '#FE5E20', Icon: UserPlus },
               { l: 'New Quote', bg: '#FF8A4C', Icon: FileText },
               { l: 'New Job', bg: '#C2410C', Icon: Wrench },
               { l: 'New Invoice', bg: '#22C55E', Icon: Receipt },
             ].map((a) => (
-              <div key={a.l} className="flex w-[22%] flex-col items-center gap-1">
+              <div key={a.l} className="flex w-[22%] flex-col items-center gap-1.5">
                 <span
-                  className="grid h-11 w-11 place-items-center rounded-[16px] text-white shadow-sm"
+                  className="grid h-12 w-12 place-items-center rounded-[18px] text-white shadow-sm"
                   style={{ background: a.bg }}
                 >
                   <a.Icon className="h-5 w-5" strokeWidth={2.2} />
@@ -171,46 +171,20 @@ export function HomeScreen() {
           </div>
         </div>
 
-        <div className="mt-3 px-3">
-          <div className="mb-1.5 flex items-center justify-between">
-            <p className="flex items-center gap-1.5 text-[12px] font-bold">
-              <CalendarDays className="h-3.5 w-3.5 text-slate-500" />
+        <div className="mt-4 px-3.5 pb-20">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="flex items-center gap-1.5 text-[13px] font-bold">
+              <CalendarDays className="h-4 w-4 text-slate-500" />
               Today's Schedule
             </p>
-            <p className="text-[10px] font-semibold text-[#FE5E20]">See All →</p>
+            <p className="text-[11px] font-semibold text-[#FE5E20]">See All →</p>
           </div>
-          <div className="rounded-[20px] bg-white px-3 py-3.5 text-center shadow-sm">
-            <span className="mx-auto grid h-9 w-9 place-items-center rounded-2xl bg-slate-100 text-slate-400">
-              <CalendarDays className="h-4 w-4" />
+          <div className="rounded-[22px] bg-white px-3 py-8 text-center shadow-sm">
+            <span className="mx-auto grid h-10 w-10 place-items-center rounded-2xl bg-slate-100 text-slate-400">
+              <CalendarDays className="h-5 w-5" />
             </span>
-            <p className="mt-1.5 text-[12px] font-bold">No visits today</p>
-            <p className="text-[9px] text-slate-500">Enjoy your free day or add a new job</p>
-          </div>
-        </div>
-
-        <div className="mt-3 px-3 pb-24">
-          <div className="mb-1.5 flex items-center justify-between">
-            <p className="flex items-center gap-1.5 text-[12px] font-bold">
-              <Briefcase className="h-3.5 w-3.5 text-slate-500" />
-              Active Jobs
-            </p>
-            <p className="text-[10px] font-semibold text-[#FE5E20]">See All →</p>
-          </div>
-          <div className="space-y-1.5">
-            {[
-              ['AC split install', 'Amit Verma · Andheri', 'Today'],
-              ['DB wiring — office', 'Meena · Bandra', 'In progress'],
-            ].map(([t, s, st]) => (
-              <div key={t} className="flex items-center justify-between rounded-[16px] bg-white px-3 py-2 shadow-sm">
-                <div>
-                  <p className="text-[11px] font-semibold">{t}</p>
-                  <p className="text-[9px] text-slate-500">{s}</p>
-                </div>
-                <span className="rounded-full bg-[#FFF1EA] px-2 py-0.5 text-[8px] font-bold text-[#FE5E20]">
-                  {st}
-                </span>
-              </div>
-            ))}
+            <p className="mt-2 text-[13px] font-bold">No visits today</p>
+            <p className="mt-0.5 text-[10px] text-slate-500">Enjoy your free day or add a new job</p>
           </div>
         </div>
         <TabBar />

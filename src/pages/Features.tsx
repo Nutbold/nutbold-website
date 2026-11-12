@@ -34,7 +34,7 @@ function Feature({
 }) {
   return (
     <section className={invert ? 'bg-paper' : 'bg-cream'}>
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_252px] lg:gap-12 lg:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 lg:grid-cols-[minmax(0,1fr)_288px] lg:gap-12 lg:px-8">
         <Reveal>
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">{kicker}</p>
           <h2 className="mt-3 font-serif text-4xl">{title}</h2>

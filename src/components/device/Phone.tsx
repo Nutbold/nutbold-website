@@ -8,7 +8,7 @@ export function DeviceStage({
   children: ReactNode
   className?: string
 }) {
-  return <div className={`mx-auto w-[min(100%,252px)] ${className}`}>{children}</div>
+  return <div className={`mx-auto w-[min(100%,288px)] ${className}`}>{children}</div>
 }
 
 export function HeroDevice({ children }: { children: ReactNode }) {
@@ -65,31 +65,29 @@ const tabs = [
 
 export function TabBar({ active = 'Home' }: { active?: (typeof tabs)[number]['id'] }) {
   return (
-    <div className="absolute inset-x-0 bottom-0 z-20 px-2.5 pb-2.5">
-      <div className="relative">
-        <nav
-          className="flex items-center justify-between rounded-[28px] bg-white px-1 py-2 shadow-[0_-10px_40px_rgba(15,23,42,0.12)]"
-          aria-hidden
-        >
-          {tabs.map(({ id, Icon }) => {
-            const on = id === active
-            return (
-              <span
-                key={id}
-                className={`flex w-[18%] flex-col items-center gap-0.5 text-[8px] font-semibold ${
-                  on ? 'text-[#FE5E20]' : 'text-slate-400'
-                }`}
-              >
-                <Icon className="h-4 w-4" strokeWidth={on ? 2.4 : 1.8} />
-                {id}
-              </span>
-            )
-          })}
-        </nav>
-        <span className="absolute -top-5 right-2 grid h-12 w-12 place-items-center rounded-full bg-[#FE5E20] text-white shadow-[0_10px_24px_rgba(254,94,32,0.45)]">
-          <Zap className="h-5 w-5" fill="currentColor" strokeWidth={0} />
-        </span>
-      </div>
+    <div className="absolute inset-x-0 bottom-0 z-20">
+      <span className="absolute right-4 bottom-[58px] grid h-12 w-12 place-items-center rounded-full bg-[#FE5E20] text-white shadow-[0_10px_24px_rgba(254,94,32,0.5)]">
+        <Zap className="h-5 w-5" fill="currentColor" strokeWidth={0} />
+      </span>
+      <nav
+        className="mx-2.5 mb-2.5 flex items-center justify-between rounded-[28px] bg-white px-1 py-2 shadow-[0_-10px_40px_rgba(15,23,42,0.12)]"
+        aria-hidden
+      >
+        {tabs.map(({ id, Icon }) => {
+          const on = id === active
+          return (
+            <span
+              key={id}
+              className={`flex w-[20%] flex-col items-center gap-0.5 text-[8px] font-semibold ${
+                on ? 'text-[#FE5E20]' : 'text-slate-400'
+              }`}
+            >
+              <Icon className="h-4 w-4" strokeWidth={on ? 2.4 : 1.8} />
+              {id}
+            </span>
+          )
+        })}
+      </nav>
     </div>
   )
 }
