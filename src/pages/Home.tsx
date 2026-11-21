@@ -2,6 +2,7 @@ import { GstPapers } from '@/components/GstPapers'
 import { HeroCollage } from '@/components/HeroCollage'
 import { Seo } from '@/components/Seo'
 import { DeviceStage } from '@/components/device/Phone'
+import { AppDownloadButtons } from '@/components/ui/AppDownload'
 import { HomeScreen, QuoteScreen } from '@/components/device/screens'
 import { LoginButton, SignupButton } from '@/components/ui/Buttons'
 import { Reveal } from '@/components/ui/Reveal'
@@ -71,6 +72,10 @@ export function Home() {
                 Joining a team?
               </Link>
             </p>
+            <div className="mt-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Get the Android app</p>
+              <AppDownloadButtons location="home-hero" className="mt-2" />
+            </div>
             <div className="mt-6 flex flex-wrap items-center gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Built for</p>
               {industries.map((item) => (

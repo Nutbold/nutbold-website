@@ -2,6 +2,7 @@ import { NutBoldMark } from '@/components/brand/NutBoldMark'
 import { appLoginHref, appSignupHref, routes, site } from '@/config/site'
 import { industries } from '@/content/industries'
 import { Link } from 'react-router'
+import { AppDownloadButtons } from '@/components/ui/AppDownload'
 
 const linkClass = 'text-white/80 transition hover:text-white'
 
@@ -17,6 +18,8 @@ export function SiteFooter() {
           <p className="mt-3 max-w-xs text-sm leading-6 text-white/70">
             Quotes, jobs and GST invoices for Indian trades.
           </p>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-soft">Get the Android app</p>
+          <AppDownloadButtons location="footer" className="mt-3" />
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-soft">Product</p>
@@ -93,7 +96,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-6xl px-5 py-4 text-xs text-white/50 lg:px-8">
-          <p>© {site.name}</p>
+          <p>© {new Date().getFullYear()} {site.name} · {site.operator.replace(/ \(NutBold\)$/, '')}. All rights reserved.</p>
         </div>
       </div>
     </footer>

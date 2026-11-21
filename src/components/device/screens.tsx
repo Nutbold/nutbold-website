@@ -112,9 +112,9 @@ export function HomeScreen() {
               </span>
               <div className="min-w-0">
                 <p className="truncate text-[14px] font-bold leading-tight text-white">
-                  Good Afternoon, Sharma
+                  Namaste, Sharma
                 </p>
-                <p className="truncate text-[9px] text-white/80">Keep going, great things take time</p>
+                <p className="truncate text-[9px] text-white/80">Sharma Electricals · Pune</p>
               </div>
             </div>
             <div className="flex shrink-0 gap-1.5">
@@ -171,41 +171,6 @@ export function HomeScreen() {
           </div>
         </div>
 
-        <div className="mt-4 px-3.5">
-          <div className="mb-2 flex items-center justify-between">
-            <p className="flex items-center gap-1.5 text-[13px] font-bold">
-              <CalendarDays className="h-4 w-4 text-slate-500" />
-              Today's Schedule
-            </p>
-            <p className="text-[11px] font-semibold text-[#FE5E20]">See All →</p>
-          </div>
-          <div className="rounded-[22px] bg-white px-3 py-6 text-center shadow-sm">
-            <span className="mx-auto grid h-10 w-10 place-items-center rounded-2xl bg-slate-100 text-slate-400">
-              <CalendarDays className="h-5 w-5" />
-            </span>
-            <p className="mt-2 text-[13px] font-bold">No visits today</p>
-            <p className="mt-0.5 text-[10px] text-slate-500">Enjoy your free day or add a new job</p>
-          </div>
-        </div>
-
-        <div className="mt-4 px-3.5 pb-20">
-          <div className="mb-2 flex items-center justify-between">
-            <p className="flex items-center gap-1.5 text-[13px] font-bold">
-              <Briefcase className="h-4 w-4 text-slate-500" />
-              Active Jobs
-            </p>
-            <p className="text-[11px] font-semibold text-[#FE5E20]">See All →</p>
-          </div>
-          <div className="flex items-center justify-between rounded-[16px] bg-white px-3 py-2.5 shadow-sm">
-            <div>
-              <p className="text-[12px] font-semibold">AC split install</p>
-              <p className="text-[10px] text-slate-500">Amit Verma · Andheri</p>
-            </div>
-            <span className="rounded-full bg-[#FFF1EA] px-2 py-0.5 text-[9px] font-bold text-[#FE5E20]">
-              Today
-            </span>
-          </div>
-        </div>
         <TabBar />
       </div>
     </Phone>
