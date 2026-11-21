@@ -72,7 +72,7 @@ export function Home() {
                 Joining a team?
               </Link>
             </p>
-            <div className="mt-5">
+            <div id="get-the-app" className="mt-5 scroll-mt-24">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Get the Android app</p>
               <AppDownloadButtons location="home-hero" className="mt-2" />
             </div>
