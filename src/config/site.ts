@@ -8,7 +8,8 @@ export const PLAY_STORE_URL = env('VITE_PLAY_STORE_URL')
 /** Direct APK download (e.g. an R2 / CDN URL). Empty = button shows "APK coming soon". */
 export const APK_URL = env('VITE_APK_URL')
 export const APK_VERSION = env('VITE_APK_VERSION')
-export const CONTACT_EMAIL = env('VITE_CONTACT_EMAIL')
+/** Public contact address. Override with VITE_CONTACT_EMAIL. */
+export const CONTACT_EMAIL = env('VITE_CONTACT_EMAIL') || 'nutboldhq@gmail.com'
 export const FORMSPREE_ID = env('VITE_FORMSPREE_ID')
 
 export const ANDROID_PACKAGE = 'com.nutbold.app'
