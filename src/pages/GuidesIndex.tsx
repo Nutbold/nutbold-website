@@ -3,6 +3,15 @@ import { Seo } from '@/components/Seo'
 import { pageByPath, pages } from '@/seo/catalog'
 import { Link } from 'react-router'
 
+const clusterLabel: Record<string, string> = {
+  'fsm-india': 'Choosing software',
+  gst: 'GST',
+  whatsapp: 'WhatsApp',
+  jobs: 'Jobs and visits',
+  payments: 'Payments',
+  amc: 'AMC',
+}
+
 export function GuidesIndex() {
   const page = pageByPath('/guides')!
   const articles = pages.filter((p) => p.path.startsWith('/guides/') && p.ogType === 'article')
@@ -19,9 +28,9 @@ export function GuidesIndex() {
         <ul className="mt-10 space-y-3">
           {articles.map((a) => (
             <li key={a.path} className="surface-card p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{a.cluster}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{clusterLabel[a.cluster] || 'Guide'}</p>
               <h2 className="mt-1 font-serif text-2xl">
-                <Link to={a.path}>{a.title}</Link>
+                <Link to={a.path}>{a.title.replace(/ — NutBold$/, '')}</Link>
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted">{a.description}</p>
             </li>

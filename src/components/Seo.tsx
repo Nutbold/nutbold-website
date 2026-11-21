@@ -1,4 +1,5 @@
 import { absoluteUrl, site } from '@/config/site'
+import { OG_IMAGE, OG_IMAGE_ALT } from '@/seo/head'
 import { graphFor } from '@/seo/schema'
 import { pageByPath, type SeoPage } from '@/seo/catalog'
 import { useEffect } from 'react'
@@ -44,7 +45,7 @@ function applyPage(page: SeoPage, overrides?: Props) {
   const description = overrides?.description || page.description
   const ogTitle = overrides?.ogTitle || page.ogTitle || title
   const url = absoluteUrl(page.path)
-  const image = absoluteUrl('/brand/og.svg')
+  const image = absoluteUrl(OG_IMAGE)
   const indexable = page.index && !overrides?.noIndex
 
   document.title = title
@@ -53,8 +54,7 @@ function applyPage(page: SeoPage, overrides?: Props) {
   upsertMeta('name', 'description', description)
   const gsc = (import.meta.env.VITE_GSC_VERIFICATION || '').trim()
   if (gsc) upsertMeta('name', 'google-site-verification', gsc)
-  upsertMeta('name', 'robots', indexable ? 'index, follow, max-image-preview:large' : 'noindex, follow')
-  upsertMeta('name', 'googlebot', indexable ? 'index, follow' : 'noindex, follow')
+  upsertMeta('name', 'robots', indexable ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow')
   upsertMeta('property', 'og:type', page.ogType || 'website')
   upsertMeta('property', 'og:site_name', site.name)
   upsertMeta('property', 'og:locale', 'en_IN')
@@ -62,7 +62,7 @@ function applyPage(page: SeoPage, overrides?: Props) {
   upsertMeta('property', 'og:description', description)
   upsertMeta('property', 'og:url', url)
   upsertMeta('property', 'og:image', image)
-  upsertMeta('property', 'og:image:alt', 'NutBold — field service management for Indian trades')
+  upsertMeta('property', 'og:image:alt', OG_IMAGE_ALT)
   upsertMeta('name', 'twitter:card', 'summary_large_image')
   upsertMeta('name', 'twitter:title', ogTitle)
   upsertMeta('name', 'twitter:description', description)
@@ -70,9 +70,9 @@ function applyPage(page: SeoPage, overrides?: Props) {
   upsertLink('canonical', url)
   upsertLink('alternate', url, { hreflang: 'en-IN' })
   upsertLink('alternate', url, { hreflang: 'x-default' })
-  upsertLink('sitemap', absoluteUrl('/sitemap.xml'))
 
-  let json = document.getElementById('nutbold-jsonld')
+  // Prerendered pages ship their JSON-LD inline; reuse that block instead of adding a second one.
+  let json = document.getElementById('nutbold-jsonld') || document.head.querySelector('script[type="application/ld+json"]')
   if (!json) {
     json = document.createElement('script')
     json.id = 'nutbold-jsonld'

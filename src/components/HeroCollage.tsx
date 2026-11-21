@@ -2,7 +2,11 @@ export function HeroCollage() {
   return (
     <div className="relative mx-auto w-full max-w-[500px] lg:max-w-none">
       <img
-        src="/brand/hero-technician.jpg"
+        src="/brand/hero-technician.webp"
+        width={720}
+        height={960}
+        fetchPriority="high"
+        decoding="async"
         alt="Illustrated NutBold field technician with a tool bag"
         className="relative z-10 mx-auto h-auto w-full max-w-[420px] object-contain mix-blend-multiply lg:max-w-[460px]"
       />
