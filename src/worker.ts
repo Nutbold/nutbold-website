@@ -19,13 +19,17 @@ export default {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 })
       return handleWebhook(request, env, (p) => ctx?.waitUntil(p))
     }
+    if (url.pathname === '/index.html') {
+      url.pathname = '/'
+      return Response.redirect(url.toString(), 301)
+    }
     if (url.pathname === '/download/android.json') return handleInfo(env)
     if (APK_PATHS.has(url.pathname)) return handleDownload(request, env)
 
     const asset = await env.ASSETS.fetch(request)
     if (url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt') {
       const headers = new Headers(asset.headers)
-      headers.set('Cache-Control', 'no-store, must-revalidate')
+      headers.set('Cache-Control', 'public, max-age=3600')
       return new Response(asset.body, { status: asset.status, headers })
     }
     return asset

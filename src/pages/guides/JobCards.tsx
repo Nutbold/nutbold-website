@@ -49,7 +49,7 @@ export function JobCards() {
       </p>
       <p>
         NutBold includes technician assignment, calendar, visit completion, photographs and
-        recurring AMC visits in version 1.1.0. See{' '}
+        recurring AMC visits. See{' '}
         <Link to={routes.features}>jobs and visits</Link>.
       </p>
     </ArticleLayout>

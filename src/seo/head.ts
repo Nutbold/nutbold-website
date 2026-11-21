@@ -38,7 +38,7 @@ export function documentFor(template: string, page: SeoPage, body: string) {
   const url = absoluteUrl(page.path)
   const og = page.ogTitle || page.title
   const image = absoluteUrl(OG_IMAGE)
-  const robots = page.index ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'
+  const robots = page.index ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, nofollow'
   let html = template
   html = html.replace(/<html lang="[^"]*">/, '<html lang="en-IN">')
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`)

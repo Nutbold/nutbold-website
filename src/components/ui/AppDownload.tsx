@@ -58,7 +58,7 @@ export function GooglePlayBadge({ location, tone = 'dark' }: { location: string;
     <>
       <PlayLogo />
       <span className="leading-none">
-        <span className="block text-[10px] font-medium uppercase tracking-[0.08em] opacity-80">Get it on</span>
+        <span className="block text-[10px] font-medium uppercase tracking-[0.08em] opacity-80">{live ? 'Get it on' : 'Coming soon on'}</span>
         <span className="mt-1 block text-[19px] font-semibold tracking-tight">Google Play</span>
       </span>
     </>

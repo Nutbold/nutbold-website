@@ -13,8 +13,9 @@ export function organizationGraph() {
   return {
     '@type': 'Organization',
     '@id': `${site.url}/#organization`,
-    name: site.operator,
-    alternateName: ['NutBold', 'Nextgen Datalabs'],
+    name: site.name,
+    legalName: 'Nextgen Datalabs',
+    alternateName: ['Nextgen Datalabs', 'NutBold field service software'],
     url: `${site.url}/`,
     logo: {
       '@type': 'ImageObject',
@@ -74,7 +75,6 @@ export function softwareGraph() {
     description: site.oneLiner,
     url: `${site.url}/`,
     image: OG_IMAGE,
-    screenshot: OG_IMAGE,
     featureList: [
       'Voice quotations in Indian languages',
       'GST quotations and tax invoices with GSTIN, HSN/SAC, CGST/SGST and IGST',
@@ -90,9 +90,9 @@ export function softwareGraph() {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'INR',
-      description: '14-day free trial. No credit card required.',
+      description: '14-day free trial, no credit card required. Paid plans are announced before any billing starts.',
       url: absoluteUrl('/pricing'),
-      availability: 'https://schema.org/InStock',
+      availability: 'https://schema.org/OnlineOnly',
     },
     ...(PLAY_STORE_URL ? { installUrl: PLAY_STORE_URL, downloadUrl: PLAY_STORE_URL } : { installUrl: `${APP_URL}/register` }),
   }

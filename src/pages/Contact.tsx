@@ -1,5 +1,5 @@
 import { Seo } from '@/components/Seo'
-import { CONTACT_EMAIL, FORMSPREE_ID, contactConfigured, routes } from '@/config/site'
+import { APK_URL, APP_URL, CONTACT_EMAIL, FORMSPREE_ID, contactConfigured, routes } from '@/config/site'
 import { trackContact } from '@/lib/analytics'
 import { Link } from 'react-router'
 import { useState, type FormEvent } from 'react'
@@ -70,6 +70,17 @@ export function Contact() {
                 <>Write to the contact email on the Google Play listing once the app is published.</>
               )}
             </li>
+            <li>
+              Get the app:{' '}
+              <a className="font-semibold text-electric-dark" href={APK_URL}>
+                Download the Android APK
+              </a>{' '}
+              or{' '}
+              <a className="font-semibold text-electric-dark" href={`${APP_URL}/register`}>
+                open the web app
+              </a>
+              .
+            </li>
           </ul>
         </div>
         <div className="surface-card p-6 md:p-8">
@@ -88,15 +99,15 @@ export function Contact() {
             <form className="mt-5 space-y-4" action={formspree || undefined} method={formspree ? 'POST' : undefined} onSubmit={onSubmit}>
               <label className="block text-sm">
                 Name
-                <input required name="name" className="mt-1 w-full rounded-lg border border-line bg-cream px-3 py-2" />
+                <input required name="name" id="contact-name" autoComplete="name" className="mt-1 w-full rounded-lg border border-line bg-cream px-3 py-2" />
               </label>
               <label className="block text-sm">
                 Email
-                <input required type="email" name="email" className="mt-1 w-full rounded-lg border border-line bg-cream px-3 py-2" />
+                <input required type="email" name="email" id="contact-email" autoComplete="email" className="mt-1 w-full rounded-lg border border-line bg-cream px-3 py-2" />
               </label>
               <label className="block text-sm">
                 Message
-                <textarea required name="message" rows={5} className="mt-1 w-full rounded-lg border border-line bg-cream px-3 py-2" />
+                <textarea required name="message" id="contact-message" rows={5} className="mt-1 w-full rounded-lg border border-line bg-cream px-3 py-2" />
               </label>
               <button type="submit" className="rounded-full bg-gradient-to-br from-brand to-brand-dark px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-12px_rgba(254,94,32,0.85)]">
                 {formspree ? 'Send' : contactConfigured() ? 'Open email' : 'Unavailable'}

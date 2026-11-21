@@ -5,6 +5,13 @@ import type { SeoPage } from '@/seo/catalog'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
+const GUIDES = [
+  { to: '/guides/gst-quotation-format', label: 'GST quotation format, line by line' },
+  { to: '/guides/amc-contracts-for-service-businesses', label: 'AMC contracts for service businesses' },
+  { to: '/guides/billing-app-vs-field-service-app', label: 'Billing app or field service app?' },
+  { to: '/guides/field-service-software-india', label: 'What a shop needs from field service software' },
+]
+
 export function TradePage({
   page,
   h1,
@@ -57,6 +64,20 @@ export function TradePage({
           NutBold does not collect UPI, file GSTR or ITR, or attach PDFs through WhatsApp links.
           Android first.
         </p>
+        <section className="mt-12" aria-labelledby="trade-guides">
+          <h2 id="trade-guides" className="font-serif text-2xl">
+            Guides for running the shop
+          </h2>
+          <ul className="mt-3 space-y-1 text-[15px]">
+            {GUIDES.map((g) => (
+              <li key={g.to}>
+                <Link className="inline-block py-1.5 text-electric-dark underline-offset-4 hover:underline" to={g.to}>
+                  {g.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <ul className="mt-6 space-y-2 text-sm">
           {more.map((m) => (
             <li key={m.to}>
