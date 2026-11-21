@@ -10,7 +10,7 @@ export const industries = [
   {
     id: 'solar',
     label: 'Solar installers',
-    to: '/industries#solar',
+    to: '/for/solar-installers',
     hint: 'Roof surveys and installs',
     blurb: 'Roof surveys, install jobs and tax invoices for the shop.',
     group: 'Electrical & power',
@@ -34,7 +34,7 @@ export const industries = [
   {
     id: 'ro',
     label: 'RO & water',
-    to: '/industries#ro',
+    to: '/for/ro-water-purifier',
     hint: 'Purifier install and AMC',
     blurb: 'Purifier install, service and AMC on the same shop account.',
     group: 'Plumbing & water',
@@ -50,7 +50,7 @@ export const industries = [
   {
     id: 'appliance-repair',
     label: 'Appliance repair',
-    to: '/industries#appliance-repair',
+    to: '/for/appliance-repair',
     hint: 'Fridge, washer, kitchen',
     blurb: 'Fridge, washer, RO and kitchen appliances on customer sites.',
     group: 'Cooling & repair',
@@ -82,9 +82,17 @@ export const industries = [
   {
     id: 'cctv',
     label: 'CCTV & security',
-    to: '/industries#cctv',
+    to: '/for/cctv-installers',
     hint: 'Cameras, alarm, access',
     blurb: 'Camera, alarm and access jobs with a visit record.',
+    group: 'Site & contracts',
+  },
+  {
+    id: 'pest-control',
+    label: 'Pest control',
+    to: '/for/pest-control',
+    hint: 'Treatments and AMC rounds',
+    blurb: 'Treatment quotes, job sheets and recurring AMC visits with sign-off.',
     group: 'Site & contracts',
   },
   {

@@ -37,7 +37,22 @@ export function TradePage({
             <li key={j}>{j}</li>
           ))}
         </ul>
-        <div className="mt-10 space-y-5 text-[17px] leading-8">{children}</div>
+        <div className="article-prose mt-10 space-y-5 text-[17px] leading-8">{children}</div>
+        {page.faqs?.length ? (
+          <section className="mt-12" aria-labelledby="trade-faq">
+            <h2 id="trade-faq" className="font-serif text-3xl">
+              Questions shops ask
+            </h2>
+            <dl className="mt-4 space-y-5">
+              {page.faqs.map((f) => (
+                <div key={f.q}>
+                  <dt className="font-semibold">{f.q}</dt>
+                  <dd className="mt-1 leading-7 text-muted">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : null}
         <p className="mt-10 text-sm text-muted">
           NutBold does not collect UPI, file GSTR or ITR, or attach PDFs through WhatsApp links.
           Android first.

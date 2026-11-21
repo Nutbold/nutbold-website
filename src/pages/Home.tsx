@@ -51,12 +51,12 @@ export function Home() {
       <section className="hero-wash overflow-x-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 pb-10 pt-[5.5rem] min-[1200px]:min-h-[100svh] lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:px-8 lg:pb-10 lg:pt-[5.75rem]">
           <div>
-            <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
-              Field service for Indian trades
-            </p>
-            <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.6vw,4.05rem)] leading-[1.06] tracking-tight text-ink">
-              From first quote to GST invoice. One shop account.
+            <h1 className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-brand ring-1 ring-brand/20 sm:text-[11px] sm:tracking-[0.18em]">
+              Field service software for Indian trades
             </h1>
+            <p className="mt-4 font-serif text-[clamp(2.35rem,4.6vw,4.05rem)] leading-[1.06] tracking-tight text-ink">
+              From first quote to GST invoice. One shop account.
+            </p>
             <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted sm:text-base sm:leading-7">
               Software for electricians, plumbers, AC shops and on-site crews. Draft a quote by
               voice, send it on WhatsApp, dispatch the visit, invoice with GSTIN, and record UPI or
