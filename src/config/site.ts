@@ -5,6 +5,9 @@ const env = (key: keyof ImportMetaEnv) => (import.meta.env[key] || '').trim()
 export const SITE_URL = trimSlash(env('VITE_SITE_URL') || 'https://nutbold.com')
 export const APP_URL = trimSlash(env('VITE_APP_URL') || 'https://app.nutbold.com')
 export const PLAY_STORE_URL = env('VITE_PLAY_STORE_URL')
+/** Direct APK download (e.g. an R2 / CDN URL). Empty = button shows "APK coming soon". */
+export const APK_URL = env('VITE_APK_URL')
+export const APK_VERSION = env('VITE_APK_VERSION')
 export const CONTACT_EMAIL = env('VITE_CONTACT_EMAIL')
 export const FORMSPREE_ID = env('VITE_FORMSPREE_ID')
 

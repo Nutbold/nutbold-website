@@ -18,3 +18,16 @@ custom_domain = true
 [[routes]]
 pattern = "www.nutbold.com"
 custom_domain = true
+
+# Android APK releases: the latest EAS release build (written by /api/eas-build-webhook).
+# EAS_WEBHOOK_SECRET is a Worker secret (wrangler secret put EAS_WEBHOOK_SECRET).
+# To serve NutBold.apk from nutbold.com forever, enable R2 and add:
+#   [[r2_buckets]]
+#   binding = "APK_BUCKET"
+#   bucket_name = "nutbold-downloads"
+[[kv_namespaces]]
+binding = "APK_KV"
+id = "80546676ed4e4e42b7a9958d5f90b292"
+
+[vars]
+APK_PROFILES = "apk"

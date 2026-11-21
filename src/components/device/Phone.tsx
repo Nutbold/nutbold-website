@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { CalendarDays, Home, User, Users, Wrench, Zap } from 'lucide-react'
 
 export function DeviceStage({
@@ -11,6 +11,11 @@ export function DeviceStage({
   return <div className={`mx-auto w-[min(100%,248px)] ${className}`}>{children}</div>
 }
 
+/** Phone mockups are designed on a fixed 300×649 screen and scaled to fit, so they never reflow. */
+const DESIGN_W = 300
+const DESIGN_H = 649
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 export function Phone({
   children,
   className = '',
@@ -20,19 +25,38 @@ export function Phone({
   className?: string
   dark?: boolean
 }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(248 / DESIGN_W)
+  useIsoLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const update = () => setScale(el.clientWidth / DESIGN_W || 1)
+    update()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   return (
     <div
-      className={`relative mx-auto aspect-[390/844] w-full ${className}`}
+      ref={box}
+      className={`relative mx-auto w-full ${className}`}
+      style={{ aspectRatio: `${DESIGN_W} / ${DESIGN_H}` }}
       role="img"
       aria-label="NutBold Android app screen"
     >
       <div
-        className={`absolute inset-0 overflow-hidden rounded-[34px] border-[8px] shadow-[var(--shadow-phone)] ${
-          dark ? 'border-zinc-800 bg-black' : 'border-[#22262e] bg-[#f6f7fb]'
-        }`}
+        className="absolute left-0 top-0 origin-top-left"
+        style={{ width: DESIGN_W, height: DESIGN_H, transform: `scale(${scale})` }}
       >
-        <div className="pointer-events-none absolute left-1/2 top-[7px] z-30 h-[9px] w-[9px] -translate-x-1/2 rounded-full bg-black ring-[3px] ring-[#2a2f38]" />
-        <div className="h-full overflow-hidden">{children}</div>
+        <div
+          className={`absolute inset-0 overflow-hidden rounded-[34px] border-[8px] shadow-[var(--shadow-phone)] ${
+            dark ? 'border-zinc-800 bg-black' : 'border-[#22262e] bg-[#f6f7fb]'
+          }`}
+        >
+          <div className="pointer-events-none absolute left-1/2 top-[7px] z-30 h-[9px] w-[9px] -translate-x-1/2 rounded-full bg-black ring-[3px] ring-[#2a2f38]" />
+          <div className="h-full overflow-hidden">{children}</div>
+        </div>
       </div>
     </div>
   )
