@@ -186,8 +186,19 @@ export async function handleDownload(request: Request, env: ApkEnv) {
   // Stream Expo's copy through nutbold.com so the phone saves NutBold_v<version>.apk,
   // not Expo's "application-<build id>.apk".
   if (usable(rel)) {
+    if (request.method === 'HEAD') {
+      // Expo's artifact host does not answer HEAD; ask for one byte to learn the size.
+      const probe = await fetch(rel.url, { redirect: 'follow', headers: { range: 'bytes=0-0' } })
+      const total = /\/(\d+)$/.exec(probe.headers.get('content-range') || '')?.[1]
+      probe.body?.cancel()
+      if (probe.ok && total) {
+        return new Response(null, {
+          headers: { ...fileHeaders(apkFileName(rel.version)), 'Content-Length': total, 'Accept-Ranges': 'bytes' },
+        })
+      }
+    }
     const range = request.headers.get('range')
-    const upstream = await fetch(rel.url, { method: request.method === 'HEAD' ? 'HEAD' : 'GET', redirect: 'follow', headers: range ? { range } : undefined })
+    const upstream = await fetch(rel.url, { redirect: 'follow', headers: range ? { range } : undefined })
     if (upstream.ok && upstream.body) {
       const headers: Record<string, string> = fileHeaders(apkFileName(rel.version))
       for (const h of ['content-length', 'content-range', 'accept-ranges', 'last-modified', 'etag']) {
