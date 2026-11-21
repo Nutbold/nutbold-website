@@ -54,7 +54,7 @@ function applyPage(page: SeoPage, overrides?: Props) {
   upsertMeta('name', 'description', description)
   const gsc = (import.meta.env.VITE_GSC_VERIFICATION || '').trim()
   if (gsc) upsertMeta('name', 'google-site-verification', gsc)
-  upsertMeta('name', 'robots', indexable ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow')
+  upsertMeta('name', 'robots', indexable ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, nofollow')
   upsertMeta('property', 'og:type', page.ogType || 'website')
   upsertMeta('property', 'og:site_name', site.name)
   upsertMeta('property', 'og:locale', 'en_IN')

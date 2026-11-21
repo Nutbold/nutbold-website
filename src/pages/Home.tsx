@@ -51,12 +51,15 @@ export function Home() {
       <section className="hero-wash overflow-x-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-5 pb-10 pt-[5.5rem] min-[1200px]:min-h-[100svh] lg:grid-cols-[1.08fr_0.92fr] lg:gap-8 lg:px-8 lg:pb-10 lg:pt-[5.75rem]">
           <div>
-            <h1 className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-brand ring-1 ring-brand/20 sm:text-[11px] sm:tracking-[0.18em]">
-              Field service software for Indian trades
+            <h1>
+              <span className="inline-flex items-center rounded-full bg-white px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-brand ring-1 ring-brand/20 sm:text-[11px] sm:tracking-[0.18em]">
+                Field service software for Indian trades
+              </span>
+              <span className="sr-only">: </span>
+              <span className="mt-4 block font-serif text-[clamp(2.35rem,4.6vw,4.05rem)] font-normal leading-[1.06] tracking-tight text-ink">
+                From first quote to GST invoice. One shop account.
+              </span>
             </h1>
-            <p className="mt-4 font-serif text-[clamp(2.35rem,4.6vw,4.05rem)] leading-[1.06] tracking-tight text-ink">
-              From first quote to GST invoice. One shop account.
-            </p>
             <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted sm:text-base sm:leading-7">
               Software for electricians, plumbers, AC shops and on-site crews. Draft a quote by
               voice, send it on WhatsApp, dispatch the visit, invoice with GSTIN, and record UPI or
@@ -68,7 +71,7 @@ export function Home() {
             </div>
             <p className="mt-3 text-sm text-muted">
               14 days. No credit card. Same account on the web and Android.{' '}
-              <Link to={routes.join} className="font-semibold text-brand-dark underline-offset-4 hover:underline">
+              <Link to={routes.join} className="inline-block py-2 font-semibold text-brand-dark underline-offset-4 hover:underline">
                 Joining a team?
               </Link>
             </p>
@@ -82,7 +85,7 @@ export function Home() {
                 <Link
                   key={item.id}
                   to={item.to}
-                  className="rounded-full bg-white px-2.5 py-1 text-[12px] font-medium text-ink ring-1 ring-line hover:bg-paper"
+                  className="inline-flex min-h-[36px] items-center rounded-full bg-white px-3 py-1.5 text-[13px] font-medium text-ink ring-1 ring-line hover:bg-paper"
                 >
                   {item.label}
                 </Link>

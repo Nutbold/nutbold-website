@@ -107,7 +107,7 @@ export function SiteHeader() {
         </nav>
         <button
           type="button"
-          className="text-ink md:hidden"
+          className="-mr-2.5 inline-flex h-11 w-11 items-center justify-center text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}

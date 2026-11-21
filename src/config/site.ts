@@ -5,8 +5,8 @@ const env = (key: keyof ImportMetaEnv) => (import.meta.env[key] || '').trim()
 export const SITE_URL = trimSlash(env('VITE_SITE_URL') || 'https://nutbold.com')
 export const APP_URL = trimSlash(env('VITE_APP_URL') || 'https://app.nutbold.com')
 export const PLAY_STORE_URL = env('VITE_PLAY_STORE_URL')
-/** Direct APK download (e.g. an R2 / CDN URL). Empty = button shows "APK coming soon". */
-export const APK_URL = env('VITE_APK_URL')
+/** Direct APK download. The Worker serves the latest EAS release at /download/NutBold.apk. */
+export const APK_URL = env('VITE_APK_URL') || '/download/NutBold.apk'
 export const APK_VERSION = env('VITE_APK_VERSION')
 /** Public contact address. Override with VITE_CONTACT_EMAIL. */
 export const CONTACT_EMAIL = env('VITE_CONTACT_EMAIL') || 'nutboldhq@gmail.com'

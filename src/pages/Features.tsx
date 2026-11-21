@@ -53,7 +53,7 @@ export function Features() {
       <header className="page-hero border-b border-line px-5 pb-16 pt-28 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">
-            Product · NutBold 1.1.0
+            Product · NutBold
           </p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
             Nine connected tools. One shop loop.
@@ -102,7 +102,7 @@ export function Features() {
       <Feature kicker="03 · Jobs" title="See who is on which site." screen={<JobsScreen />}>
         <p>
           Assign a technician, schedule on the calendar, complete visits, keep photographs.
-          Recurring AMC visits are supported in the 1.1.0 app.
+          Recurring AMC visits are built in.
         </p>
         <p>The owner keeps visibility without standing in the office all day.</p>
       </Feature>
@@ -123,7 +123,7 @@ export function Features() {
           <p className="mt-4 max-w-2xl leading-7 text-muted">
             Tax invoice and quotation PDFs with GSTIN, PAN, HSN, CGST/SGST or IGST, amount in words,
             and in-app preview. Professional filenames. Shop logo and financial-year numbering
-            (for example INV/26-27/0042) are in the current 1.1.0 codebase under Business Settings.
+            (for example INV/26-27/0042) are set under Business Settings.
           </p>
           <div className="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(240px,320px)_1fr]">
             <DeviceStage className="hidden lg:block">

@@ -13,7 +13,7 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
                 {item.name}
               </span>
             ) : (
-              <Link className="hover:text-ink" to={item.path}>
+              <Link className="inline-block py-2.5 hover:text-ink" to={item.path}>
                 {item.name}
               </Link>
             )}
