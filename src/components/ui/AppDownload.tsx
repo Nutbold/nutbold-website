@@ -1,5 +1,33 @@
+import { useEffect, useState } from 'react'
 import { APK_URL, APK_VERSION, PLAY_STORE_URL } from '@/config/site'
 import { track } from '@/lib/analytics'
+
+type ApkInfo = { available: boolean; version?: string | null; sizeMb?: number | null; href?: string }
+
+let apkInfoPromise: Promise<ApkInfo> | null = null
+/** Latest published APK, as recorded by the Worker when EAS finishes a release build. */
+function loadApkInfo(): Promise<ApkInfo> {
+  if (typeof window === 'undefined') return Promise.resolve({ available: false })
+  apkInfoPromise ??= fetch('/download/android.json', { headers: { accept: 'application/json' } })
+    .then((r) => (r.ok && (r.headers.get('content-type') || '').includes('json') ? r.json() : { available: false }))
+    .catch(() => ({ available: false }))
+  return apkInfoPromise
+}
+
+function useApkInfo(): ApkInfo {
+  const fallback: ApkInfo = APK_URL ? { available: true, version: APK_VERSION || null, href: APK_URL } : { available: false }
+  const [info, setInfo] = useState<ApkInfo>(fallback)
+  useEffect(() => {
+    let live = true
+    loadApkInfo().then((i) => {
+      if (live && i.available) setInfo(i)
+    })
+    return () => {
+      live = false
+    }
+  }, [])
+  return info
+}
 
 function PlayLogo() {
   return (
@@ -58,7 +86,9 @@ export function GooglePlayBadge({ location, tone = 'dark' }: { location: string;
 
 /** Direct APK download for Android phones (install from your browser). */
 export function ApkButton({ location, tone = 'dark' }: { location: string; tone?: 'dark' | 'light' }) {
-  const live = Boolean(APK_URL)
+  const info = useApkInfo()
+  const live = info.available && Boolean(info.href)
+  const meta = [info.version ? `v${info.version}` : '', info.sizeMb ? `${info.sizeMb} MB` : ''].filter(Boolean).join(' · ')
   const cls = `inline-flex h-[52px] items-center gap-2.5 rounded-[12px] px-4 text-left transition ${
     tone === 'dark'
       ? 'bg-[#3DDC84] text-[#062814] hover:bg-[#35c977]'
@@ -69,7 +99,7 @@ export function ApkButton({ location, tone = 'dark' }: { location: string; tone?
       <AndroidLogo />
       <span className="leading-none">
         <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] opacity-80">
-          {live ? `Android APK${APK_VERSION ? ` · v${APK_VERSION}` : ''}` : 'Android APK'}
+          {live ? `Android APK${meta ? ` · ${meta}` : ''}` : 'Android APK'}
         </span>
         <span className="mt-1 block text-[17px] font-bold tracking-tight">{live ? 'Download APK' : 'APK coming soon'}</span>
       </span>
@@ -84,8 +114,8 @@ export function ApkButton({ location, tone = 'dark' }: { location: string; tone?
   }
   return (
     <a
-      href={APK_URL}
-      download
+      href={info.href}
+      download="NutBold.apk"
       className={cls}
       aria-label="Download the NutBold Android APK"
       onClick={() => track('app_download_click', { store: 'apk', location })}

@@ -1,27 +1,27 @@
-export interface Env {
+import { handleDownload, handleInfo, handleWebhook, type ApkEnv } from './apkRelease'
+
+export interface Env extends ApkEnv {
   ASSETS: Fetcher
-  /**
-   * Current Android APK (e.g. an EAS build artifact or R2 URL). A Worker secret, so it
-   * survives deploys: `npx wrangler secret put APK_DOWNLOAD_URL`.
-   */
-  APK_DOWNLOAD_URL?: string
 }
 
-const APK_PATHS = new Set(['/download/android', '/download/android.apk', '/apk'])
+const APK_PATHS = new Set(['/download/NutBold.apk', '/download/android', '/download/android.apk', '/apk'])
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url)
     if (url.hostname === 'www.nutbold.com') {
       url.hostname = 'nutbold.com'
       return Response.redirect(url.toString(), 301)
     }
-    // Stable download link for the website button, QR codes and WhatsApp shares.
-    if (APK_PATHS.has(url.pathname)) {
-      const target = (env.APK_DOWNLOAD_URL || '').trim()
-      const to = /^https:\/\//i.test(target) ? target : new URL('/#get-the-app', url).toString()
-      return new Response(null, { status: 302, headers: { Location: to, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } })
+
+    // Android releases: EAS calls the webhook; the site button reads android.json.
+    if (url.pathname === '/api/eas-build-webhook') {
+      if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 })
+      return handleWebhook(request, env, (p) => ctx?.waitUntil(p))
     }
+    if (url.pathname === '/download/android.json') return handleInfo(env)
+    if (APK_PATHS.has(url.pathname)) return handleDownload(request, env)
+
     const asset = await env.ASSETS.fetch(request)
     if (url.pathname === '/sitemap.xml' || url.pathname === '/robots.txt') {
       const headers = new Headers(asset.headers)
