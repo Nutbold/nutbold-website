@@ -46,6 +46,12 @@ export type ApkRelease = {
 
 export const LATEST_KEY = 'android:latest'
 export const APK_FILENAME = 'NutBold.apk'
+
+/** File name people get on their phone, e.g. NutBold_v1.2.5.apk. */
+export function apkFileName(version?: string | null) {
+  const v = String(version || '').replace(/[^0-9A-Za-z.-]/g, '')
+  return v ? `NutBold_v${v}.apk` : APK_FILENAME
+}
 const APK_TYPE = 'application/vnd.android.package-archive'
 
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
@@ -151,6 +157,7 @@ export async function handleInfo(env: ApkEnv) {
       publishedAt: rel.publishedAt,
       sizeMb: rel.size ? Math.round((rel.size / 1048576) * 10) / 10 : null,
       href: `/download/${APK_FILENAME}`,
+      fileName: apkFileName(rel.version),
     })
   }
   if (/^https:\/\//i.test((env.APK_DOWNLOAD_URL || '').trim())) {
@@ -163,20 +170,36 @@ export async function handleDownload(request: Request, env: ApkEnv) {
   const url = new URL(request.url)
   const rel = await readLatest(env)
   const noStore = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }
+  const fileHeaders = (name: string) => ({
+    ...noStore,
+    'Content-Type': APK_TYPE,
+    'Content-Disposition': `attachment; filename="${name}"`,
+  })
+
   if (rel?.r2Key && env.APK_BUCKET) {
     const obj = await env.APK_BUCKET.get(rel.r2Key)
     if (obj) {
-      return new Response(obj.body, {
-        headers: {
-          ...noStore,
-          'Content-Type': APK_TYPE,
-          'Content-Length': String(obj.size),
-          'Content-Disposition': `attachment; filename="${APK_FILENAME}"`,
-        },
-      })
+      return new Response(obj.body, { headers: { ...fileHeaders(apkFileName(rel.version)), 'Content-Length': String(obj.size) } })
     }
   }
-  if (usable(rel)) return new Response(null, { status: 302, headers: { ...noStore, Location: rel.url } })
+
+  // Stream Expo's copy through nutbold.com so the phone saves NutBold_v<version>.apk,
+  // not Expo's "application-<build id>.apk".
+  if (usable(rel)) {
+    const range = request.headers.get('range')
+    const upstream = await fetch(rel.url, { method: request.method === 'HEAD' ? 'HEAD' : 'GET', redirect: 'follow', headers: range ? { range } : undefined })
+    if (upstream.ok && upstream.body) {
+      const headers: Record<string, string> = fileHeaders(apkFileName(rel.version))
+      for (const h of ['content-length', 'content-range', 'accept-ranges', 'last-modified', 'etag']) {
+        const v = upstream.headers.get(h)
+        if (v) headers[h] = v
+      }
+      return new Response(request.method === 'HEAD' ? null : upstream.body, { status: upstream.status, headers })
+    }
+    // Expo hiccup: fall back to sending people straight to Expo's file.
+    return new Response(null, { status: 302, headers: { ...noStore, Location: rel.url } })
+  }
+
   const manual = (env.APK_DOWNLOAD_URL || '').trim()
   const to = /^https:\/\//i.test(manual) ? manual : new URL('/#get-the-app', url).toString()
   return new Response(null, { status: 302, headers: { ...noStore, Location: to } })

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { APK_URL, APK_VERSION, PLAY_STORE_URL } from '@/config/site'
 import { track } from '@/lib/analytics'
 
-type ApkInfo = { available: boolean; version?: string | null; sizeMb?: number | null; href?: string }
+type ApkInfo = { available: boolean; version?: string | null; sizeMb?: number | null; href?: string; fileName?: string }
 
 let apkInfoPromise: Promise<ApkInfo> | null = null
 /** Latest published APK, as recorded by the Worker when EAS finishes a release build. */
@@ -115,7 +115,7 @@ export function ApkButton({ location, tone = 'dark' }: { location: string; tone?
   return (
     <a
       href={info.href}
-      download="NutBold.apk"
+      download={info.fileName || (info.version ? `NutBold_v${info.version}.apk` : 'NutBold.apk')}
       className={cls}
       aria-label="Download the NutBold Android APK"
       onClick={() => track('app_download_click', { store: 'apk', location })}
