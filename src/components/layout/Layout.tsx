@@ -1,9 +1,11 @@
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { Outlet } from 'react-router'
+import { AuthPopupProvider } from '@/components/auth/AuthPopupProvider'
 
 export function Layout() {
   return (
+    <AuthPopupProvider>
     <div className="min-h-dvh">
       <a
         href="#content"
@@ -17,5 +19,6 @@ export function Layout() {
       </main>
       <SiteFooter />
     </div>
+    </AuthPopupProvider>
   )
 }
