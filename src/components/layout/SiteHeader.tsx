@@ -1,5 +1,5 @@
 import { NutBoldMark } from '@/components/brand/NutBoldMark'
-import { SignupButton } from '@/components/ui/Buttons'
+import { SignupButton, useAuthClick } from '@/components/ui/Buttons'
 import { appLoginHref, routes } from '@/config/site'
 import { industries, industryGroups, industriesInGroup } from '@/content/industries'
 import { trackAppAuthCta } from '@/lib/analytics'
@@ -18,6 +18,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
   const [industriesOpen, setIndustriesOpen] = useState(false)
   const location = useLocation()
+  const headerLogin = useAuthClick('login', () => trackAppAuthCta('header', 'login'))
+  const mobileLogin = useAuthClick('login', () => trackAppAuthCta('header-mobile', 'login'))
 
   useEffect(() => {
     setOpen(false)
@@ -99,7 +101,7 @@ export function SiteHeader() {
           <a
             href={appLoginHref()}
             className="text-sm font-semibold text-ink hover:text-brand-dark"
-            onClick={() => trackAppAuthCta('header', 'login')}
+            onClick={headerLogin}
           >
             Log in
           </a>
@@ -151,7 +153,7 @@ export function SiteHeader() {
             <a
               href={appLoginHref()}
               className="py-2 text-ink"
-              onClick={() => trackAppAuthCta('header-mobile', 'login')}
+              onClick={mobileLogin}
             >
               Log in
             </a>

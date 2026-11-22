@@ -1,6 +1,8 @@
 import { appLoginHref, appSignupHref, joinHref, trialHref, trialIsExternal } from '@/config/site'
 import { trackAppAuthCta, trackJoinCta, trackTrialCta } from '@/lib/analytics'
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
+import { useAuthPopup, type AuthMode } from '@/components/auth/AuthPopupProvider'
+import { popupWanted } from '@/lib/appAuth'
 import { Link } from 'react-router'
 
 type Kind = 'primary' | 'light' | 'ghost' | 'ink'
@@ -26,7 +28,7 @@ export function ButtonLink({
   children: ReactNode
   className?: string
   external?: boolean
-  onClick?: () => void
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void
 }) {
   const cls = `inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold tracking-tight transition ${styles[kind]} ${className}`
   if (external || to.startsWith('http') || to.startsWith('mailto:')) {
@@ -48,6 +50,18 @@ export function ButtonLink({
   )
 }
 
+/** Desktop and tablet: open the sign-in popup instead of leaving the site. Phones follow the link. */
+export function useAuthClick(mode: AuthMode, track: () => void) {
+  const { openAuth } = useAuthPopup()
+  return (e: MouseEvent<HTMLAnchorElement>) => {
+    track()
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return
+    if (!popupWanted()) return
+    e.preventDefault()
+    openAuth(mode)
+  }
+}
+
 export function TrialButton({
   kind = 'primary',
   className,
@@ -59,13 +73,15 @@ export function TrialButton({
   label?: string
   location?: string
 }) {
+  const external = trialIsExternal()
+  const openSignup = useAuthClick('signup', () => trackTrialCta(location))
   return (
     <ButtonLink
-      to={trialHref()}
+      to={external ? trialHref() : appSignupHref()}
       kind={kind}
       className={className}
-      external={trialIsExternal()}
-      onClick={() => trackTrialCta(location)}
+      external
+      onClick={external ? () => trackTrialCta(location) : openSignup}
     >
       {label}
     </ButtonLink>
@@ -83,14 +99,9 @@ export function LoginButton({
   label?: string
   location?: string
 }) {
+  const open = useAuthClick('login', () => trackAppAuthCta(location, 'login'))
   return (
-    <ButtonLink
-      to={appLoginHref()}
-      kind={kind}
-      className={className}
-      external
-      onClick={() => trackAppAuthCta(location, 'login')}
-    >
+    <ButtonLink to={appLoginHref()} kind={kind} className={className} external onClick={open}>
       {label}
     </ButtonLink>
   )
@@ -107,14 +118,9 @@ export function SignupButton({
   label?: string
   location?: string
 }) {
+  const open = useAuthClick('signup', () => trackAppAuthCta(location, 'signup'))
   return (
-    <ButtonLink
-      to={appSignupHref()}
-      kind={kind}
-      className={className}
-      external
-      onClick={() => trackAppAuthCta(location, 'signup')}
-    >
+    <ButtonLink to={appSignupHref()} kind={kind} className={className} external onClick={open}>
       {label}
     </ButtonLink>
   )
