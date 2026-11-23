@@ -53,7 +53,7 @@ function Field({
   )
 }
 
-const inputCls = 'h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted/60'
+const inputCls = 'auth-input h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted/60'
 
 /** Story side: the same account-book quotation as the app's sign-in screen. */
 function StoryPanel() {

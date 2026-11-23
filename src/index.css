@@ -55,6 +55,17 @@ body {
   outline-offset: 3px;
 }
 
+/* Sign-in popup fields: the field wrapper shows focus (border + soft ring), so the input itself draws none. */
+.auth-input:focus,
+.auth-input:focus-visible {
+  outline: none;
+}
+/* Keep browser autofill from painting a yellow/blue box inside the field. */
+.auth-input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px #fff inset;
+  -webkit-text-fill-color: var(--color-ink);
+}
+
 .article-prose h2 {
   font-family: var(--font-serif);
   font-size: 1.7rem;
