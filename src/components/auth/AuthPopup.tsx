@@ -63,9 +63,9 @@ function StoryPanel() {
     ['Site visit', 'SAC 9987, 1 × 350', '350'],
   ]
   return (
-    <div className="hidden flex-col justify-center gap-6 rounded-[22px] border border-[#F6DED0] bg-[#FFF3EB] p-9 lg:flex" aria-hidden>
+    <div className="hidden min-h-0 min-w-0 flex-[1.05] flex-col justify-center gap-6 overflow-hidden rounded-[22px] border border-[#F6DED0] bg-[#FFF3EB] p-9 lg:flex [@media(max-height:760px)]:gap-4 [@media(max-height:760px)]:p-7" aria-hidden>
       <div>
-        <p className="text-[30px] font-bold leading-[1.15] tracking-tight text-ink">Quotes, jobs and GST invoices, right from the site.</p>
+        <p className="text-[30px] font-bold leading-[1.15] tracking-tight text-ink [@media(max-height:760px)]:text-[26px]">Quotes, jobs and GST invoices, right from the site.</p>
         <p className="mt-3 text-[15px] leading-6 text-muted">Field service software for Indian trades. Run the shop from your phone or the web.</p>
       </div>
       <div className="relative w-full max-w-[380px] -rotate-[1.5deg] rounded-[10px] border border-[#EFE4DB] bg-[#FFFEFB] px-5 py-4 text-[#27346B] shadow-[0_20px_36px_-20px_rgba(39,52,107,0.35)]">
@@ -107,7 +107,7 @@ function StoryPanel() {
           Paid by UPI
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 [@media(max-height:820px)]:hidden">
         {[
           [Mic, 'Speak the quote', 'Say the job in Hindi or English. NutBold drafts the GST quotation.'],
           [Send, 'Send it, get paid', 'Share on WhatsApp, invoice with your GSTIN, record UPI or cash.'],
@@ -284,11 +284,11 @@ export default function AuthPopup({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative grid max-h-[calc(100dvh-32px)] w-full max-w-[440px] gap-3 overflow-hidden rounded-[28px] bg-white p-3 shadow-[0_40px_80px_-30px_rgba(26,17,14,0.45)] motion-safe:animate-[authPop_220ms_ease-out] lg:max-w-[980px] lg:grid-cols-[1.05fr_1fr]"
+        className="relative flex max-h-[calc(100dvh-32px)] w-full max-w-[440px] gap-3 overflow-hidden rounded-[28px] bg-white p-3 shadow-[0_40px_80px_-30px_rgba(26,17,14,0.45)] motion-safe:animate-[authPop_220ms_ease-out] lg:max-w-[980px]"
       >
         <StoryPanel />
 
-        <div className="overflow-y-auto px-5 pb-5 pt-10 sm:px-8 lg:px-10">
+        <div className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-10 sm:px-8 lg:px-10">
           <button
             type="button"
             onClick={onClose}
