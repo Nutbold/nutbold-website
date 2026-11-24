@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: 'Does the voice assistant stay on the phone?',
-    a: 'Voice and text you send to the assistant leave the device and are processed by Groq to draft quotations. Catalog rates fill the lines. The assistant does not set your business prices on its own. We do not sell your data or use client lists for ads.',
+    a: 'Voice and text you send to the assistant leave the device and are processed securely by our AI provider to draft quotations. Catalog rates fill the lines. The assistant does not set your business prices on its own. We do not sell your data or use client lists for ads.',
   },
   {
     q: 'Can WhatsApp send the PDF automatically?',

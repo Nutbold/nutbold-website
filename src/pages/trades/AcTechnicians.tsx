@@ -23,7 +23,7 @@ export function AcTechnicians() {
       <h2>Voice on the site</h2>
       <p>
         At a first visit you can speak “two 1.5-ton splits, piping, outdoor stand, one-year AMC”.
-        Groq drafts a structured quotation off-device. Catalog rates fill the lines. The assistant
+        AI drafts a structured quotation off-device. Catalog rates fill the lines. The assistant
         does not invent your prices.
       </p>
       <h2>AMC is a series of visits</h2>
