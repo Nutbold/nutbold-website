@@ -1,5 +1,5 @@
 // Plans as sold. Keep in step with the app (artifacts/mobile/lib/billing.ts) and
-// public.billing_plans (app/SUPABASE_BILLING.sql).
+// the billing_plans table (app/SUPABASE_BILLING.sql in the app repo).
 export type Cycle = 'monthly' | 'yearly'
 
 export const PRICING_PLANS = [

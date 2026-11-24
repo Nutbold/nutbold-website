@@ -7,7 +7,7 @@ const AuthPopup = lazy(() => import('./AuthPopup'))
 type Ctx = { openAuth: (mode: AuthMode) => void }
 const AuthPopupContext = createContext<Ctx>({ openAuth: () => {} })
 
-/** Holds the Log in / Start free trial popup. The popup code (and Supabase) load on first open. */
+/** Holds the Log in / Start free trial popup. The popup code loads on first open. */
 export function AuthPopupProvider({ children }: { children: ReactNode }) {
   const [mode, setMode] = useState<AuthMode | null>(null)
   const openAuth = useCallback((m: AuthMode) => setMode(m), [])
