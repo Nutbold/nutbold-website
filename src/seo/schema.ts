@@ -92,7 +92,7 @@ export function softwareGraph() {
       highPrice: '1999',
       priceCurrency: 'INR',
       offerCount: 3,
-      description: 'Solo ₹299, Crew ₹799 and Team ₹1,999 per month plus 18% GST. 14-day free trial, no card required.',
+      description: 'Standard ₹299, Professional ₹799 and Premium ₹1,999 per month plus 18% GST. 14-day free trial, no card required.',
       url: absoluteUrl('/pricing'),
       availability: 'https://schema.org/OnlineOnly',
     },

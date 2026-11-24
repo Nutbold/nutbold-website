@@ -4,8 +4,8 @@ export type Cycle = 'monthly' | 'yearly'
 
 export const PRICING_PLANS = [
   {
-    code: 'SOLO',
-    name: 'Solo',
+    code: 'STANDARD',
+    name: 'Standard',
     blurb: 'For one person doing it all.',
     monthly: 299,
     yearly: 2990,
@@ -13,22 +13,22 @@ export const PRICING_PLANS = [
     features: ['1 user', 'GST quotations and tax invoices', 'WhatsApp send and follow-up', 'Voice assistant in Hindi and English', 'Record UPI, cash and bank payments'],
   },
   {
-    code: 'CREW',
-    name: 'Crew',
+    code: 'PROFESSIONAL',
+    name: 'Professional',
     blurb: 'For an owner with a small team.',
     monthly: 799,
     yearly: 7990,
     featured: true,
-    features: ['Up to 5 users', 'Everything in Solo', 'Jobs, site visits and job photos', 'Assign technicians, track visits', 'AMC visits and reminders'],
+    features: ['Up to 5 users', 'Everything in Standard', 'Jobs, site visits and job photos', 'Assign technicians, track visits', 'AMC visits and reminders'],
   },
   {
-    code: 'TEAM',
-    name: 'Team',
+    code: 'PREMIUM',
+    name: 'Premium',
     blurb: 'For a growing service business.',
     monthly: 1999,
     yearly: 19990,
     featured: false,
-    features: ['Up to 15 users', 'Everything in Crew', 'Reports and ITR working papers', 'Admin and supervisor roles', 'Priority support'],
+    features: ['Up to 15 users', 'Everything in Professional', 'Reports and ITR working papers', 'Admin and supervisor roles', 'Priority support'],
   },
 ] as const
 
@@ -39,7 +39,7 @@ export const pricingFaqs = [
   },
   {
     q: 'Do prices include GST?',
-    a: 'No. Prices are shown before 18% GST, which is added at checkout. For example, Crew is ₹799 a month plus ₹143.82 GST, ₹942.82 in all.',
+    a: 'No. Prices are shown before 18% GST, which is added at checkout. For example, Professional is ₹799 a month plus ₹143.82 GST, ₹942.82 in all.',
   },
   {
     q: 'What happens when the free trial ends?',
@@ -51,7 +51,7 @@ export const pricingFaqs = [
   },
   {
     q: 'Do my technicians pay separately?',
-    a: 'No. The owner pays one plan, and it covers every team member up to the plan limit: 1 user on Solo, 5 on Crew, 15 on Team.',
+    a: 'No. The owner pays one plan, and it covers every team member up to the plan limit: 1 user on Standard, 5 on Professional, 15 on Premium.',
   },
   {
     q: 'What if a payment fails?',

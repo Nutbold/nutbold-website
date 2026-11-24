@@ -75,7 +75,7 @@ export function appSignupHref() {
 }
 
 /** Buy a plan: the app remembers it through log in or sign up, then opens Razorpay checkout. */
-export function buyHref(plan: 'SOLO' | 'CREW' | 'TEAM', cycle: 'monthly' | 'yearly') {
+export function buyHref(plan: 'STANDARD' | 'PROFESSIONAL' | 'PREMIUM', cycle: 'monthly' | 'yearly') {
   return `${APP_URL}/login?buy=${plan}&cycle=${cycle}`
 }
 

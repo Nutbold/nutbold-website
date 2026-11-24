@@ -59,7 +59,7 @@ export const pages: SeoPage[] = [
     path: '/pricing',
     title: 'NutBold Pricing — Plans from ₹299/month, 14-Day Free Trial',
     description:
-      'Field service software pricing for Indian trades: Solo ₹299, Crew ₹799, Team ₹1,999 a month + GST. 14 days free, no card. Pay by UPI AutoPay or card.',
+      'Field service software pricing for Indian trades: Standard ₹299, Professional ₹799, Premium ₹1,999 a month + GST. 14 days free, no card. Pay by UPI AutoPay or card.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Pricing', path: '/pricing' },
