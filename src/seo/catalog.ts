@@ -111,7 +111,7 @@ export const pages: SeoPage[] = [
     path: '/privacy',
     title: 'Privacy Policy — NutBold',
     description:
-      'How Nextgen Datalabs (NutBold) handles business data. We do not sell data or use client lists for ads. Groq processes assistant drafts off-device.',
+      'How Nextgen Datalabs (NutBold) handles business data. We do not sell data or use client lists for ads. Assistant drafts are processed off-device.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Privacy', path: '/privacy' },

@@ -108,7 +108,7 @@ export function llmsTxt() {
     '- Job cards, technician scheduling, site visits with photos and customer signature, recurring AMC visits.',
     '- Opens WhatsApp with the quote message; the PDF is shared from the phone.',
     '- Records UPI, cash and bank payments. It does not collect or settle money and is not a payment gateway.',
-    '- Does not file GSTR or ITR, generate IRN or e-invoices. Voice assistant drafts are processed by Groq.',
+    '- Does not file GSTR or ITR, generate IRN or e-invoices. Voice assistant drafts are processed off-device by AI.',
     `- Web app at ${site.appUrl}; Android app for the field. Operated by ${site.operator}.`,
     '',
     section('Product', (p) => p.cluster === 'product' || p.path === '/' || p.path === '/industries'),

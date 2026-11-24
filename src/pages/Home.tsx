@@ -16,7 +16,7 @@ const facts = [
   ['GST', 'You remain responsible for GST compliance. No GSTR filing, IRN or e-invoicing.'],
   ['ITR', 'Working-paper PDF for your CA. Not electronic filing.'],
   ['WhatsApp', 'Opens on the device. PDFs are shared separately.'],
-  ['Voice', 'Assistant information leaves the device and is processed by Groq.'],
+  ['Voice', 'Assistant information leaves the device and is processed securely by AI.'],
   ['Platform', 'Sign up at app.nutbold.com. Android is the field app. iOS is not the launch store.'],
 ]
 
@@ -159,7 +159,7 @@ export function Home() {
               </p>
               <h2 className="mt-3 font-serif text-4xl leading-tight">Talk through the job. Get a quotation back.</h2>
               <p className="mt-4 max-w-xl leading-7 text-white/75">
-                Speak in Indian languages. Groq processes the information off-device and NutBold
+                Speak in Indian languages. AI processes the information off-device and NutBold
                 drafts a structured quotation. Catalog rates populate the lines so they are not ₹0.
               </p>
               <p className="mt-4 max-w-xl text-sm leading-6 text-white/55">

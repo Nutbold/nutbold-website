@@ -64,7 +64,7 @@ export function FieldServiceIndia() {
         NutBold is field service software for Indian trades. Sign up and log in at app.nutbold.com,
         and use the same account on Android. It is not a marketplace and not a payment gateway. The
         loop is client → quote → WhatsApp → job → visit → sign-off → GST invoice → payment record.
-        Voice drafts are processed off-device by Groq. Plans start at ₹299 a month plus GST after the
+        Voice drafts are processed off-device by AI. Plans start at ₹299 a month plus GST after the
         14-day trial, which starts when you sign up.
       </p>
       <p>

@@ -205,7 +205,7 @@ export function VoiceScreen() {
             ●
           </div>
         </div>
-        <p className="mt-4 text-center text-[10px] text-white/50">Processed off-device by Groq</p>
+        <p className="mt-4 text-center text-[10px] text-white/50">Processed securely off-device</p>
       </div>
     </Phone>
   )

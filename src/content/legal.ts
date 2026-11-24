@@ -18,7 +18,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   },
   {
     heading: 'Processors',
-    body: 'Supabase hosts authentication, database, file storage, and edge functions. Groq may process assistant voice/text you submit, off-device, to draft quotes. Expo / Google may deliver push notifications. WhatsApp is opened on your device; we do not operate WhatsApp.',
+    body: 'We use trusted service providers under contract: a cloud hosting provider for sign-in, the database, file storage and server functions; an AI language-model provider that processes voice or text you send to the assistant, off-device, to draft quotes; and Google and Apple push services to deliver notifications. Payments are handled by our payment gateway. They process data only to provide these services to us. WhatsApp is opened on your device; we do not operate WhatsApp.',
   },
   {
     heading: 'Retention',

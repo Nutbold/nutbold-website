@@ -22,7 +22,7 @@ const steps = [
     id: 'voice',
     kicker: '02',
     title: 'Speak the work',
-    body: 'Dictate in Indian languages. Groq drafts a structured quotation off-device. Catalog rates fill the lines so they are not ₹0.',
+    body: 'Dictate in Indian languages. AI drafts a structured quotation off-device. Catalog rates fill the lines so they are not ₹0.',
     Screen: VoiceScreen,
   },
   {
