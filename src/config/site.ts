@@ -74,6 +74,11 @@ export function appSignupHref() {
   return `${APP_URL}/register`
 }
 
+/** Buy a plan: the app remembers it through log in or sign up, then opens Razorpay checkout. */
+export function buyHref(plan: 'STANDARD' | 'PROFESSIONAL' | 'PREMIUM', cycle: 'monthly' | 'yearly') {
+  return `${APP_URL}/login?buy=${plan}&cycle=${cycle}`
+}
+
 export function absoluteUrl(pathname: string) {
   if (pathname.startsWith('http')) return pathname
   return `${SITE_URL}${pathname.startsWith('/') ? pathname : `/${pathname}`}`
