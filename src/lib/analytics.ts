@@ -28,6 +28,10 @@ export function trackAppAuthCta(location: string, action: 'login' | 'signup') {
   track(action === 'signup' ? 'sign_up' : 'login', { method: 'app_web', location })
 }
 
+export function trackBuyCta(plan: string, cycle: string) {
+  track('begin_checkout', { currency: 'INR', plan, cycle })
+}
+
 export function trackContact(method: string) {
   track('contact', { method })
 }

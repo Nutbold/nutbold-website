@@ -66,7 +66,7 @@ function StoryPanel() {
     <div className="hidden min-h-0 min-w-0 flex-[1.05] flex-col justify-center gap-6 overflow-hidden rounded-[22px] border border-[#F6DED0] bg-[#FFF3EB] p-9 lg:flex [@media(max-height:760px)]:gap-4 [@media(max-height:760px)]:p-7" aria-hidden>
       <div>
         <p className="text-[30px] font-bold leading-[1.15] tracking-tight text-ink [@media(max-height:760px)]:text-[26px]">Quotes, jobs and GST invoices, right from the site.</p>
-        <p className="mt-3 text-[15px] leading-6 text-muted">Field service software for Indian trades. Run the shop from your phone or the web.</p>
+        <p className="mt-3 text-[15px] leading-6 text-muted">Field service software for Indian trades. Run your business from your phone or the web.</p>
       </div>
       <div className="relative w-full max-w-[380px] -rotate-[1.5deg] rounded-[10px] border border-[#EFE4DB] bg-[#FFFEFB] px-5 py-4 text-[#27346B] shadow-[0_20px_36px_-20px_rgba(39,52,107,0.35)]">
         <div className="flex justify-between gap-3 border-b border-dashed border-[#E6E8EF] pb-2.5">
@@ -263,9 +263,9 @@ export default function AuthPopup({
     }
   }
 
-  const title = sentTo ? 'Check your email' : !signup ? 'Welcome back' : shopStep ? 'Tell us about your shop' : 'Create your account'
+  const title = sentTo ? 'Check your email' : !signup ? 'Welcome back' : shopStep ? 'Tell us about your business' : 'Create your account'
   const sub = sentTo
-    ? `We sent a confirmation link to ${sentTo}. Open it on this device and you will land in your new shop.`
+    ? `We sent a confirmation link to ${sentTo}. Open it on this device and you will land in your new account.`
     : !signup
       ? 'Log in to pick up your quotes, jobs and invoices.'
       : shopStep
@@ -336,7 +336,7 @@ export default function AuthPopup({
                       <GoogleG /> {busy === 'google' ? 'Opening Google…' : signup ? 'Sign up with Google' : 'Continue with Google'}
                     </button>
                     {signup ? (
-                      <p className="mt-2 text-center text-[12.5px] leading-[18px] text-muted/80">Your shop is named after your Google account. Rename it any time in Settings.</p>
+                      <p className="mt-2 text-center text-[12.5px] leading-[18px] text-muted/80">Your business is named after your Google account. Rename it any time in Settings.</p>
                     ) : null}
                     <div className="my-5 flex items-center gap-3 text-[13px] font-medium text-muted/70" aria-hidden>
                       <span className="h-px flex-1 bg-line" /> or use your email <span className="h-px flex-1 bg-line" />
@@ -433,12 +433,12 @@ export default function AuthPopup({
                 >
                   {busy === 'email'
                     ? signup
-                      ? 'Creating your shop…'
+                      ? 'Creating your account…'
                       : 'Logging in…'
                     : !signup
                       ? 'Log in'
                       : shopStep
-                        ? 'Create my shop'
+                        ? 'Create my account'
                         : 'Continue'}
                 </button>
 

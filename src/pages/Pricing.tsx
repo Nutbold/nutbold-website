@@ -2,11 +2,12 @@ import { Check } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { Seo } from '@/components/Seo'
-import { LoginButton, SignupButton } from '@/components/ui/Buttons'
-import { routes, site } from '@/config/site'
+import { ButtonLink, LoginButton, SignupButton } from '@/components/ui/Buttons'
+import { buyHref, routes, site } from '@/config/site'
 import { pricingFaqs, PRICING_PLANS, type Cycle } from '@/content/pricing'
+import { trackBuyCta } from '@/lib/analytics'
 
-const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
+const inr = (n: number) => `₹${n.toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`
 const withGst = (n: number) => Math.round(n * 1.18 * 100) / 100
 
 export function Pricing() {
@@ -17,7 +18,7 @@ export function Pricing() {
       <Seo path="/pricing" />
       <div className="page-hero">
         <div className="mx-auto max-w-3xl px-5 pb-10 pt-28 text-center lg:px-8">
-          <h1 className="font-serif text-5xl leading-tight">Simple pricing for Indian trade shops</h1>
+          <h1 className="font-serif text-5xl leading-tight">Simple pricing for Indian trades businesses</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-muted">
             Start with 14 days free, no card needed. Then pick a plan by the size of your team. Pay monthly or yearly by UPI
             AutoPay or card through Razorpay.
@@ -53,7 +54,7 @@ export function Pricing() {
                 }`}
               >
                 {p.featured ? (
-                  <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">Most shops pick this</span>
+                  <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">Most popular</span>
                 ) : null}
                 <h2 className="text-2xl font-semibold text-ink">{p.name}</h2>
                 <p className="mt-1 text-sm text-muted">{p.blurb}</p>
@@ -73,19 +74,22 @@ export function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <SignupButton
+                <ButtonLink
+                  to={buyHref(p.code, cycle)}
+                  external
                   className="mt-8 w-full"
                   kind={p.featured ? 'primary' : 'ink'}
-                  label="Start 14-day free trial"
-                  location={`pricing-${p.code.toLowerCase()}`}
-                />
+                  onClick={() => trackBuyCta(p.code, cycle)}
+                >
+                  Buy {p.name}
+                </ButtonLink>
               </article>
             )
           })}
         </div>
         <p className="mx-auto max-w-3xl px-5 pb-12 text-center text-sm leading-6 text-muted">
-          Prices are per shop and exclude 18% GST. Every plan includes GST quotations and tax invoices, WhatsApp send, the voice
-          assistant, and the same account on Android and the web. Pick your plan inside the app any time during the trial.
+          Prices are per business and exclude 18% GST. Every plan includes GST quotations and tax invoices, WhatsApp send, the voice
+          assistant, and the same account on Android and the web. Buy now, or pick your plan inside the app any time during the trial.
         </p>
       </section>
 
@@ -94,12 +98,12 @@ export function Pricing() {
           <div>
             <h2 className="font-serif text-4xl">How the free trial works</h2>
             <ol className="mt-5 list-decimal space-y-3 pl-5 leading-7 text-ink">
-              <li>Create your shop. Everything is unlocked for 14 days, with no card.</li>
+              <li>Create your account. Everything is unlocked for 14 days, with no card.</li>
               <li>Invite your team and send real quotes and invoices.</li>
               <li>Choose a plan in Settings, Plan &amp; billing, before day 14. Billing starts the day you choose.</li>
             </ol>
             <p className="mt-5 leading-7 text-muted">
-              If the trial ends without a plan, your shop becomes read-only. You can still open and download every quote,
+              If the trial ends without a plan, your account becomes read-only. You can still open and download every quote,
               invoice and report. Nothing is deleted, and choosing a plan unlocks it straight away.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -110,8 +114,8 @@ export function Pricing() {
           <div id="join" className="scroll-mt-24 rounded-3xl bg-white p-7">
             <h3 className="text-xl font-semibold">Joining a team?</h3>
             <p className="mt-2 leading-7 text-muted">
-              If your shop owner invited you, do not start a new shop. Open the invite, or log in with the invited email. Team
-              members do not pay separately; the shop's plan covers them.
+              If your owner invited you, do not start a new account. Open the invite, or log in with the invited email. Team
+              members do not pay separately; the owner's plan covers them.
             </p>
             <p className="mt-3 text-sm leading-6 text-muted">
               On a phone, invites can also open with <code className="rounded bg-paper px-1">{site.joinDeepLink}</code>.
