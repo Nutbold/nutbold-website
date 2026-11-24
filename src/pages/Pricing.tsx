@@ -1,104 +1,140 @@
+import { Check } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router'
 import { Seo } from '@/components/Seo'
 import { LoginButton, SignupButton } from '@/components/ui/Buttons'
-import { playStoreConfigured, routes, site } from '@/config/site'
-import { Link } from 'react-router'
+import { routes, site } from '@/config/site'
+import { pricingFaqs, PRICING_PLANS, type Cycle } from '@/content/pricing'
+
+const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`
+const withGst = (n: number) => Math.round(n * 1.18 * 100) / 100
 
 export function Pricing() {
+  const [cycle, setCycle] = useState<Cycle>('monthly')
+
   return (
     <>
       <Seo path="/pricing" />
       <div className="page-hero">
-        <div className="mx-auto max-w-3xl px-5 pb-12 pt-28 lg:px-8">
-          <p className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand ring-1 ring-brand/20">
-            Launch offer
+        <div className="mx-auto max-w-3xl px-5 pb-10 pt-28 text-center lg:px-8">
+          <h1 className="font-serif text-5xl leading-tight">Simple pricing for Indian trade shops</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-muted">
+            Start with 14 days free, no card needed. Then pick a plan by the size of your team. Pay monthly or yearly by UPI
+            AutoPay or card through Razorpay.
           </p>
-          <h1 className="mt-4 font-serif text-5xl">14 days free. No credit card.</h1>
-          <p className="mt-4 text-lg leading-8 text-muted">
-            Use the full shop loop — quotes, jobs, GST invoices, WhatsApp send and team invites —
-            for fourteen days. You will not be charged in the app today. Paid rupee prices will be
-            published here before anyone is billed.
-          </p>
+          <div className="mt-8 inline-flex rounded-full bg-paper p-1" role="radiogroup" aria-label="Billing period">
+            {(['monthly', 'yearly'] as Cycle[]).map((c) => (
+              <button
+                key={c}
+                type="button"
+                role="radio"
+                aria-checked={cycle === c}
+                onClick={() => setCycle(c)}
+                className={`cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition ${
+                  cycle === c ? 'bg-white text-ink shadow-[0_4px_14px_-6px_rgba(26,17,14,0.25)]' : 'text-muted hover:text-ink'
+                }`}
+              >
+                {c === 'monthly' ? 'Monthly' : 'Yearly: 2 months free'}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <section id="offer" className="scroll-mt-24 border-y border-line bg-brand text-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-6 lg:px-8">
-          <p className="font-serif text-2xl">Launch offer: 14-day trial · ₹0 · no card</p>
-          <SignupButton kind="light" label="Claim the trial" location="pricing-offer" />
+      <section id="plans" className="scroll-mt-24 bg-white">
+        <div className="mx-auto grid max-w-6xl gap-5 px-5 py-12 md:grid-cols-3 lg:px-8">
+          {PRICING_PLANS.map((p) => {
+            const price = cycle === 'yearly' ? p.yearly : p.monthly
+            return (
+              <article
+                key={p.code}
+                className={`relative flex flex-col rounded-3xl border bg-white p-7 ${
+                  p.featured ? 'border-2 border-brand shadow-[0_24px_48px_-28px_rgba(254,94,32,0.55)]' : 'border-line'
+                }`}
+              >
+                {p.featured ? (
+                  <span className="absolute -top-3 left-7 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">Most shops pick this</span>
+                ) : null}
+                <h2 className="text-2xl font-semibold text-ink">{p.name}</h2>
+                <p className="mt-1 text-sm text-muted">{p.blurb}</p>
+                <p className="mt-6 flex items-baseline gap-1.5">
+                  <span className="font-serif text-5xl text-ink">{inr(price)}</span>
+                  <span className="text-sm text-muted">/{cycle === 'yearly' ? 'year' : 'month'}</span>
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  + 18% GST ({inr(withGst(price))} in all)
+                  {cycle === 'yearly' ? `, that is ${inr(Math.round(p.yearly / 12))} a month` : ''}
+                </p>
+                <ul className="mt-6 flex-1 space-y-2.5 text-[15px]">
+                  {p.features.map((f) => (
+                    <li key={f} className="flex gap-2.5">
+                      <Check size={18} className="mt-0.5 shrink-0 text-success" aria-hidden />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <SignupButton
+                  className="mt-8 w-full"
+                  kind={p.featured ? 'primary' : 'ink'}
+                  label="Start 14-day free trial"
+                  location={`pricing-${p.code.toLowerCase()}`}
+                />
+              </article>
+            )
+          })}
         </div>
+        <p className="mx-auto max-w-3xl px-5 pb-12 text-center text-sm leading-6 text-muted">
+          Prices are per shop and exclude 18% GST. Every plan includes GST quotations and tax invoices, WhatsApp send, the voice
+          assistant, and the same account on Android and the web. Pick your plan inside the app any time during the trial.
+        </p>
       </section>
 
-      <section id="trial" className="scroll-mt-24 bg-white">
-        <div className="mx-auto grid max-w-5xl gap-6 px-5 py-14 md:grid-cols-2 lg:px-8">
-          <article className="surface-card p-8 ring-2 ring-brand/25">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Launch offer</p>
-            <h2 className="mt-2 font-serif text-3xl">14-day trial</h2>
-            <p className="mt-3 font-serif text-5xl">₹0</p>
-            <p className="mt-1 text-sm text-muted">Fourteen days. No credit card.</p>
-            <ul className="mt-6 space-y-2 text-sm leading-6">
-              <li>Quotes, jobs, visits and GST invoices</li>
-              <li>WhatsApp send from the phone</li>
-              <li>Team invites — owner, admin, supervisor, technician</li>
-              <li>Same account on the web and Android</li>
-            </ul>
-            <ol className="mt-6 list-decimal space-y-2 pl-5 text-sm leading-6 text-muted">
-              <li>Sign up and create the shop in the browser.</li>
-              <li>Invite the team when you are ready.</li>
-              <li>
-                {playStoreConfigured()
-                  ? 'Install the Android app from Google Play and log in with the same email.'
-                  : 'On Android, log in with the same email when the Play listing is published.'}
-              </li>
+      <section id="trial" className="scroll-mt-24 border-y border-line bg-cream">
+        <div className="mx-auto grid max-w-5xl gap-8 px-5 py-14 md:grid-cols-[1.2fr_1fr] lg:px-8">
+          <div>
+            <h2 className="font-serif text-4xl">How the free trial works</h2>
+            <ol className="mt-5 list-decimal space-y-3 pl-5 leading-7 text-ink">
+              <li>Create your shop. Everything is unlocked for 14 days, with no card.</li>
+              <li>Invite your team and send real quotes and invoices.</li>
+              <li>Choose a plan in Settings, Plan &amp; billing, before day 14. Billing starts the day you choose.</li>
             </ol>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="mt-5 leading-7 text-muted">
+              If the trial ends without a plan, your shop becomes read-only. You can still open and download every quote,
+              invoice and report. Nothing is deleted, and choosing a plan unlocks it straight away.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <SignupButton label="Start free trial" location="pricing-trial" />
               <LoginButton kind="ink" location="pricing-trial" />
             </div>
-            {playStoreConfigured() ? (
-              <p className="mt-3 text-xs text-muted">
-                Sign up opens the NutBold app. Android package {site.androidPackage} is on Google Play.
-              </p>
-            ) : (
-              <p className="mt-3 text-xs leading-5 text-muted">
-                Sign up opens the NutBold app. The Play Store listing is not public yet.
-              </p>
-            )}
-          </article>
-          <article className="rounded-3xl bg-cream p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">After the trial</p>
-            <h2 className="mt-2 font-serif text-3xl">Shop plan</h2>
-            <p className="mt-3 font-serif text-5xl">Soon</p>
+          </div>
+          <div id="join" className="scroll-mt-24 rounded-3xl bg-white p-7">
+            <h3 className="text-xl font-semibold">Joining a team?</h3>
+            <p className="mt-2 leading-7 text-muted">
+              If your shop owner invited you, do not start a new shop. Open the invite, or log in with the invited email. Team
+              members do not pay separately; the shop's plan covers them.
+            </p>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Paid shop pricing will be listed here in rupees when in-app upgrade is live. There is
-              no Razorpay settlement in NutBold today. The Upgrade button in Profile is not a
-              checkout yet.
+              On a phone, invites can also open with <code className="rounded bg-paper px-1">{site.joinDeepLink}</code>.
             </p>
-            <p className="mt-4 text-sm leading-6 text-muted">
-              We will not invent a monthly price. When the plan is ready, this card will show it.
-            </p>
-            <p className="mt-8 text-sm">
-              Questions? <Link className="font-semibold text-brand-dark" to={routes.contact}>Contact</Link>
-            </p>
-          </article>
+            <div className="mt-5">
+              <LoginButton kind="ink" label="Log in to your team" location="pricing-join" />
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="join" className="scroll-mt-24 mx-auto max-w-3xl px-5 py-16 lg:px-8">
-        <h2 className="font-serif text-4xl">Join a team</h2>
-        <p className="mt-4 leading-7 text-muted">
-          If the shop owner invited you, do not create a second shop. Open the invite they sent, or
-          log in at the app with that email.
-        </p>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          On a phone, invites can also open with{' '}
-          <code className="rounded bg-paper px-1">{site.joinDeepLink}</code>.
-        </p>
-        <div className="mt-6">
-          <LoginButton kind="ink" label="Log in to your team" location="pricing-join" />
-        </div>
+      <section className="mx-auto max-w-3xl px-5 py-16 lg:px-8">
+        <h2 className="font-serif text-4xl">Pricing questions</h2>
+        <dl className="mt-8 space-y-6">
+          {pricingFaqs.map((f) => (
+            <div key={f.q}>
+              <dt className="font-semibold text-ink">{f.q}</dt>
+              <dd className="mt-1.5 leading-7 text-muted">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
         <p className="mt-10 text-sm text-muted">
-          Distribution: Google Play (coming soon unless a listing URL is configured). Android first.
-          iOS is not the launch store.
+          More questions? <Link className="font-semibold text-brand-dark" to={routes.contact}>Contact us</Link>.
         </p>
       </section>
     </>
