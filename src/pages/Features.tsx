@@ -79,7 +79,7 @@ export function Features() {
 
       <Feature kicker="01 · Voice" title="Prepare quotations by voice." screen={<VoiceScreen />}>
         <p>
-          Speak in Indian languages. Groq drafts a quotation off-device. Catalog rates fill line
+          Speak in Indian languages. AI drafts a quotation off-device. Catalog rates fill line
           items so they are not ₹0.
         </p>
         <p>
