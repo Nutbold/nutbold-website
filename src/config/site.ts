@@ -4,9 +4,9 @@ const env = (key: keyof ImportMetaEnv) => (import.meta.env[key] || '').trim()
 
 export const SITE_URL = trimSlash(env('VITE_SITE_URL') || 'https://nutbold.com')
 export const APP_URL = trimSlash(env('VITE_APP_URL') || 'https://app.nutbold.com')
-/** Public backend values (the same ones shipped in the app). Used only by the sign-in popup. */
-export const SUPABASE_URL = env('VITE_SUPABASE_URL') || 'https://ftfvyzydhjvjjkbvfxwh.supabase.co'
-export const SUPABASE_PUBLISHABLE_KEY = env('VITE_SUPABASE_PUBLISHABLE_KEY') || 'sb_publishable_X8IhRSrZm3fscFA0u85v5w_ZlxWhLHV'
+/** NutBold's API (the api.nutbold.com relay) and its public key. Used only by the sign-in popup. */
+export const API_URL = trimSlash(env('VITE_API_URL') || 'https://api.nutbold.com')
+export const API_PUBLIC_KEY = env('VITE_API_PUBLIC_KEY') || 'nutbold-web'
 export const PLAY_STORE_URL = env('VITE_PLAY_STORE_URL')
 /** Direct APK download. The Worker serves the latest EAS release at /download/NutBold.apk. */
 export const APK_URL = env('VITE_APK_URL') || '/download/NutBold.apk'

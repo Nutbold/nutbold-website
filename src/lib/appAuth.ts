@@ -1,26 +1,38 @@
-// Sign-in for the nutbold.com popup. It never keeps a session on nutbold.com:
-// it signs in with Supabase, then hands the session to app.nutbold.com in the URL fragment,
+// Sign-in for the nutbold.com popup. It never keeps a session on nutbold.com: it signs in through
+// NutBold's API (api.nutbold.com), then hands the session to app.nutbold.com in the URL fragment,
 // which the app reads, stores, and clears from the address bar (app/_layout.tsx).
-import type { SupabaseClient } from '@supabase/supabase-js'
-import { APP_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '@/config/site'
+// Plain requests, no client library: three calls are all the popup needs.
+import { API_PUBLIC_KEY, API_URL, APP_URL } from '@/config/site'
 
-let client: Promise<SupabaseClient> | null = null
+type AuthError = { message?: string; code?: string; status?: number }
+type Session = { access_token: string; refresh_token: string }
 
-function supabase() {
-  client ??= import('@supabase/supabase-js').then(({ createClient }) =>
-    createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-        detectSessionInUrl: false,
-        // Implicit flow: Google returns tokens to app.nutbold.com directly (PKCE would leave
-        // the code verifier behind on nutbold.com).
-        flowType: 'implicit',
-      },
-    }),
-  )
-  return client
+async function authCall(path: string, body: unknown): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: AuthError }> {
+  try {
+    const res = await fetch(`${API_URL}/auth/v1/${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: API_PUBLIC_KEY, Authorization: `Bearer ${API_PUBLIC_KEY}` },
+      body: JSON.stringify(body),
+    })
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>
+    if (!res.ok) {
+      return {
+        ok: false,
+        error: {
+          status: res.status,
+          code: String(data.error_code || (typeof data.code === 'string' ? data.code : '') || ''),
+          message: String(data.msg || data.message || data.error_description || data.error || ''),
+        },
+      }
+    }
+    return { ok: true, data }
+  } catch {
+    return { ok: false, error: { message: 'network error' } }
+  }
 }
+
+const asSession = (d: Record<string, unknown>): Session | null =>
+  typeof d.access_token === 'string' && typeof d.refresh_token === 'string' ? { access_token: d.access_token, refresh_token: d.refresh_token } : null
 
 export const APP_LOGIN_URL = `${APP_URL}/login`
 
@@ -45,10 +57,11 @@ export function authErrorMessage(error: { message?: string; code?: string; statu
 }
 
 export async function logIn(email: string, password: string): Promise<{ ok: true; url: string } | { ok: false; message: string }> {
-  const sb = await supabase()
-  const { data, error } = await sb.auth.signInWithPassword({ email: email.trim(), password })
-  if (error || !data.session) return { ok: false, message: authErrorMessage(error) }
-  return { ok: true, url: handoffUrl(data.session.access_token, data.session.refresh_token) }
+  const r = await authCall('token?grant_type=password', { email: email.trim(), password })
+  if (!r.ok) return { ok: false, message: authErrorMessage(r.error) }
+  const session = asSession(r.data)
+  if (!session) return { ok: false, message: authErrorMessage(null) }
+  return { ok: true, url: handoffUrl(session.access_token, session.refresh_token) }
 }
 
 export type SignupShop = { ownerName: string; bizName: string; industry: string; city: string; phone: string }
@@ -69,26 +82,25 @@ export async function signUp(
   password: string,
   shop: SignupShop,
 ): Promise<{ ok: true; url: string } | { ok: true; confirmEmail: true } | { ok: false; message: string }> {
-  const sb = await supabase()
-  const { data, error } = await sb.auth.signUp({
+  const r = await authCall(`signup?redirect_to=${encodeURIComponent(APP_LOGIN_URL)}`, {
     email: email.trim(),
     password,
-    options: { data: signupMetadata(shop), emailRedirectTo: APP_LOGIN_URL },
+    data: signupMetadata(shop),
   })
-  if (error) return { ok: false, message: authErrorMessage(error) }
-  if (data.session) return { ok: true, url: handoffUrl(data.session.access_token, data.session.refresh_token) }
-  if (data.user && (data.user.identities?.length ?? 1) === 0) return { ok: false, message: 'This email already has an account. Log in instead.' }
+  if (!r.ok) return { ok: false, message: authErrorMessage(r.error) }
+  const session = asSession(r.data)
+  if (session) return { ok: true, url: handoffUrl(session.access_token, session.refresh_token) }
+  // Email confirmation on: the reply is the user. An existing address comes back with no identities.
+  const user = (r.data.user as Record<string, unknown> | undefined) ?? r.data
+  const identities = user.identities as unknown[] | undefined
+  if (Array.isArray(identities) && identities.length === 0) return { ok: false, message: 'This email already has an account. Log in instead.' }
   return { ok: true, confirmEmail: true }
 }
 
-/** Google: Supabase takes the whole tab to Google, then back to app.nutbold.com/login signed in. */
+/** Google: the whole tab goes to Google through NutBold's API, then back to app.nutbold.com/login signed in. */
 export async function continueWithGoogle(): Promise<{ ok: false; message: string } | { ok: true }> {
-  const sb = await supabase()
-  const { error } = await sb.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: APP_LOGIN_URL, queryParams: { prompt: 'select_account' } },
-  })
-  if (error) return { ok: false, message: authErrorMessage(error) }
+  const q = new URLSearchParams({ provider: 'google', redirect_to: APP_LOGIN_URL, prompt: 'select_account' })
+  window.location.assign(`${API_URL}/auth/v1/authorize?${q.toString()}`)
   return { ok: true }
 }
 
