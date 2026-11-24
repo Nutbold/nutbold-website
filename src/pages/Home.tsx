@@ -57,11 +57,11 @@ export function Home() {
               </span>
               <span className="sr-only">: </span>
               <span className="mt-4 block font-serif text-[clamp(2.35rem,4.6vw,4.05rem)] font-normal leading-[1.06] tracking-tight text-ink">
-                From first quote to GST invoice. One shop account.
+                From first quote to GST invoice. One business account.
               </span>
             </h1>
             <p className="mt-4 max-w-xl text-[15px] leading-7 text-muted sm:text-base sm:leading-7">
-              Software for electricians, plumbers, AC shops and on-site crews. Draft a quote by
+              Software for electricians, plumbers, AC businesses and on-site crews. Draft a quote by
               voice, send it on WhatsApp, dispatch the visit, invoice with GSTIN, and record UPI or
               cash.
             </p>
@@ -99,10 +99,10 @@ export function Home() {
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <Reveal>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">The shop loop</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">The business loop</p>
             <h2 className="mt-3 max-w-3xl font-serif text-4xl md:text-5xl">How a job moves through NutBold</h2>
             <p className="mt-4 max-w-2xl text-[16px] leading-7 text-muted">
-              Indian shops still live in WhatsApp, GST and UPI. NutBold is built around that day.
+              Indian businesses still live in WhatsApp, GST and UPI. NutBold is built around that day.
             </p>
           </Reveal>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -121,7 +121,7 @@ export function Home() {
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Inside the app</p>
           <h2 className="mt-3 max-w-3xl font-serif text-3xl md:text-4xl">
-            The shop home, and a quote you can send.
+            The business home, and a quote you can send.
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-7 text-muted">
             Run jobs from the home screen. Open WhatsApp with a Namaste message for Verma Properties,
@@ -133,7 +133,7 @@ export function Home() {
                 <HomeScreen />
               </DeviceStage>
               <figcaption className="mt-3 text-center text-[13px] font-semibold text-ink">
-                Shop home
+                Business home
               </figcaption>
               <p className="mt-0.5 text-center text-[12px] text-muted">Jobs, quotes, schedule.</p>
             </figure>
@@ -212,10 +212,10 @@ export function Home() {
         <div className="mx-auto grid max-w-6xl gap-6 px-5 lg:grid-cols-2 lg:px-8">
           <div className="rounded-[28px] bg-white p-8 ring-1 ring-line">
             <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Roles</p>
-            <h2 className="mt-3 font-serif text-3xl">One shop. Four ways of working.</h2>
+            <h2 className="mt-3 font-serif text-3xl">One business. Four ways of working.</h2>
             <ul className="mt-6 divide-y divide-line">
               {[
-                ['Owner', 'GST, PAN, ITR working papers, team, invoices and the whole shop.'],
+                ['Owner', 'GST, PAN, ITR working papers, team, invoices and the whole business.'],
                 ['Admin', 'Office staff. Collections, quotations and technician invitations.'],
                 ['Supervisor', 'Quotations and field work. No invoice access.'],
                 ['Technician', 'Assigned jobs, visits and customer sign-off.'],
@@ -232,10 +232,10 @@ export function Home() {
             <h2 className="mt-3 font-serif text-3xl">What imported FSM software skips.</h2>
             <dl className="mt-6 divide-y divide-line">
               {[
-                ['WhatsApp, not email-first', 'Quotes leave the shop the way Indian customers already talk.'],
+                ['WhatsApp, not email-first', 'Quotes go out the way Indian customers already talk.'],
                 ['GSTIN and HSN on the document', 'Not a US-style invoice with a tax line added later.'],
                 ['UPI recorded, not collected', 'Money stays in GPay, PhonePe or the bank.'],
-                ['Rupees and Indian languages', 'Voice draft and GST amount in words, for the shop you actually run.'],
+                ['Rupees and Indian languages', 'Voice draft and GST amount in words, for the business you actually run.'],
               ].map(([dt, dd]) => (
                 <div key={dt} className="py-3.5">
                   <dt className="font-semibold">{dt}</dt>
@@ -250,11 +250,11 @@ export function Home() {
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-6xl px-5 lg:px-8">
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Start in three steps</p>
-          <h2 className="mt-3 font-serif text-4xl">Open the shop. Add the crew. Run the next job.</h2>
+          <h2 className="mt-3 font-serif text-4xl">Set up your account. Add the crew. Run the next job.</h2>
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              ['1', 'Start the trial', 'Sign up at app.nutbold.com. No credit card. Create the shop in the browser.'],
-              ['2', 'Add the crew', 'Invite admin, supervisor and technicians when you are ready. Do not create a second shop.'],
+              ['1', 'Start the trial', 'Sign up at app.nutbold.com. No credit card. Create your account in the browser.'],
+              ['2', 'Add the crew', 'Invite admin, supervisor and technicians when you are ready. Do not create a second account.'],
               ['3', 'Run the loop', 'Quote, WhatsApp, dispatch, GST invoice, record UPI. Android uses the same account.'],
             ].map(([n, t, b]) => (
               <li key={n} className="rounded-[24px] bg-cream p-6">
@@ -304,7 +304,7 @@ export function Home() {
         <div className="cta-band mx-auto max-w-6xl overflow-hidden rounded-[32px] px-8 py-14 text-white md:px-14">
           <h2 className="font-serif text-4xl md:text-5xl">Start the 14-day trial. Run the next job from the site.</h2>
           <p className="mt-4 max-w-xl text-white/90">
-            Create the shop in the browser, or log in if you already have one. No credit card. The
+            Create your account in the browser, or log in if you already have one. No credit card. The
             Android app uses the same account.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

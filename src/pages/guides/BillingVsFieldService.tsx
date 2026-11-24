@@ -8,7 +8,7 @@ export function BillingVsFieldService() {
   return (
     <ArticleLayout
       page={page}
-      lede="Indian service shops often start with a GST billing app, then find the hard part is not the bill — it is the quote, the technician and the visit before it."
+      lede="Indian service businesses often start with a GST billing app, then find the hard part is not the bill — it is the quote, the technician and the visit before it."
       related={[
         { to: '/guides/field-service-software-india', label: 'What field service software should do' },
         { to: routes.industries, label: 'Trades NutBold is built for' },
@@ -48,7 +48,7 @@ export function BillingVsFieldService() {
         NutBold is field service software made for Indian trades: voice-drafted GST quotations,
         WhatsApp follow-up, job cards and technician visits with sign-off, recurring AMC visits, GST
         tax invoices and UPI or cash payment records, with owner, admin, supervisor and technician
-        roles. It does not run inventory, file GSTR or collect payments, so some shops use it next
+        roles. It does not run inventory, file GSTR or collect payments, so some businesses use it next
         to their accounting software.
       </p>
       <p>

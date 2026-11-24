@@ -6,15 +6,15 @@ export type LegalSection = { heading: string; body: string }
 export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: 'Who we are',
-    body: `${LEGAL_OPERATOR} operates the NutBold field-service app. This notice is for shop owners and team members who create a NutBold account. Last updated ${LEGAL_UPDATED}.`,
+    body: `${LEGAL_OPERATOR} operates the NutBold field-service app. This notice is for business owners and team members who create a NutBold account. Last updated ${LEGAL_UPDATED}.`,
   },
   {
     heading: 'What we collect',
-    body: 'Account details (name, email, phone, role). Shop details (business name, address, GSTIN, UPI). Client, job, visit, quote, invoice, payment, photo, and note records you enter. Device push tokens if you allow notifications. Voice drafts you send to the in-app assistant.',
+    body: 'Account details (name, email, phone, role). Business details (business name, address, GSTIN, UPI). Client, job, visit, quote, invoice, payment, photo, and note records you enter. Device push tokens if you allow notifications. Voice drafts you send to the in-app assistant.',
   },
   {
     heading: 'Why we use it',
-    body: 'To run your shop in the app: jobs, visits, GST invoices, payment receipts, team invites, and reports. We do not sell your data. We do not use client lists for advertising.',
+    body: 'To run your business in the app: jobs, visits, GST invoices, payment receipts, team invites, and reports. We do not sell your data. We do not use client lists for advertising.',
   },
   {
     heading: 'Processors',
@@ -22,11 +22,11 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   },
   {
     heading: 'Retention',
-    body: 'We keep your shop data while the account is open. If you delete your account in the app, we delete the shop records we hold for that account. Backups may take a short period to expire.',
+    body: 'We keep your business data while the account is open. If you delete your account in the app, we delete the business records we hold for that account. Backups may take a short period to expire.',
   },
   {
     heading: 'Your rights (including DPDP)',
-    body: 'You can access and correct shop data in the app. You can delete your account from Profile → Delete account. You may also write to the contact email on your Google Play listing.',
+    body: 'You can access and correct business data in the app. You can delete your account from Profile → Delete account. You may also write to the contact email on your Google Play listing.',
   },
   {
     heading: 'Children',
@@ -37,15 +37,15 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
 export const TERMS_SECTIONS: LegalSection[] = [
   {
     heading: 'The service',
-    body: 'NutBold is field-service software for Indian shops (jobs, visits, quotes, GST invoices, receipts, team). It is provided as-is. You are responsible for GST, invoices, and books you issue to customers.',
+    body: 'NutBold is field-service software for Indian businesses (jobs, visits, quotes, GST invoices, receipts, team). It is provided as-is. You are responsible for GST, invoices, and books you issue to customers.',
   },
   {
     heading: 'Your account',
-    body: 'Keep login details safe. Shop owners control who is invited. You must have the right to store client and job data you enter.',
+    body: 'Keep login details safe. Business owners control who is invited. You must have the right to store client and job data you enter.',
   },
   {
     heading: 'Acceptable use',
-    body: 'Do not misuse the service, probe other shops, or upload unlawful content. We may suspend accounts that harm the service or other users.',
+    body: 'Do not misuse the service, probe other accounts, or upload unlawful content. We may suspend accounts that harm the service or other users.',
   },
   {
     heading: 'Payments in the app',

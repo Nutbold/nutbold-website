@@ -9,7 +9,7 @@ const GUIDES = [
   { to: '/guides/gst-quotation-format', label: 'GST quotation format, line by line' },
   { to: '/guides/amc-contracts-for-service-businesses', label: 'AMC contracts for service businesses' },
   { to: '/guides/billing-app-vs-field-service-app', label: 'Billing app or field service app?' },
-  { to: '/guides/field-service-software-india', label: 'What a shop needs from field service software' },
+  { to: '/guides/field-service-software-india', label: 'What a business needs from field service software' },
 ]
 
 export function TradePage({
@@ -48,7 +48,7 @@ export function TradePage({
         {page.faqs?.length ? (
           <section className="mt-12" aria-labelledby="trade-faq">
             <h2 id="trade-faq" className="font-serif text-3xl">
-              Questions shops ask
+              Questions owners ask
             </h2>
             <dl className="mt-4 space-y-5">
               {page.faqs.map((f) => (
@@ -66,7 +66,7 @@ export function TradePage({
         </p>
         <section className="mt-12" aria-labelledby="trade-guides">
           <h2 id="trade-guides" className="font-serif text-2xl">
-            Guides for running the shop
+            Guides for running the business
           </h2>
           <ul className="mt-3 space-y-1 text-[15px]">
             {GUIDES.map((g) => (

@@ -1,7 +1,7 @@
 export const faqs = [
   {
     q: 'Does NutBold collect UPI into its own account?',
-    a: 'No. Money still moves in GPay, PhonePe, or your bank. NutBold only records the payment so the shop books stay clear.',
+    a: 'No. Money still moves in GPay, PhonePe, or your bank. NutBold only records the payment so your books stay clear.',
   },
   {
     q: 'Does it file GST or ITR?',
@@ -21,14 +21,14 @@ export const faqs = [
   },
   {
     q: 'Can I log in on the web?',
-    a: 'Yes. Sign up or log in at app.nutbold.com. This website is the public home. The app is where the shop, quotes, jobs and invoices live. Android uses the same account.',
+    a: 'Yes. Sign up or log in at app.nutbold.com. This website is the public home. The app is where your business, quotes, jobs and invoices live. Android uses the same account.',
   },
   {
     q: 'How do I start the 14-day trial?',
     a: 'Sign up at app.nutbold.com. The trial is 14 days free with no credit card. After that, plans start at ₹299 a month plus GST (Standard), ₹799 (Professional, up to 5 users) and ₹1,999 (Premium, up to 15 users).',
   },
   {
-    q: 'How do I join a shop as a technician?',
-    a: 'Do not create a second shop. Open NutBold → Join a team and use the invite the owner sent (magic link or code).',
+    q: 'How do I join my team as a technician?',
+    a: 'Do not create a second account. Open NutBold → Join a team and use the invite the owner sent (magic link or code).',
   },
 ]

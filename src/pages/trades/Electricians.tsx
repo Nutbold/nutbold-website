@@ -6,7 +6,7 @@ export function Electricians() {
   return (
     <TradePage
       page={pageByPath('/for/electricians')!}
-      h1="A job card and GST invoice app for electrical shops"
+      h1="A job card and GST invoice app for electrical businesses"
       lede="Wiring, DBs, fault-finding and fit-out are site work. NutBold keeps the quote, the technician, the signature and the tax invoice on one Android phone."
       jobs={[
         'New point and DB work in flats',
@@ -20,7 +20,7 @@ export function Electricians() {
         { to: routes.forPlumbers, label: 'For plumbers' },
       ]}
     >
-      <h2>The electrical shop loop</h2>
+      <h2>The electrical job loop</h2>
       <p>
         A builder asks for a quotation on WhatsApp. You speak the points and DB lines, or type them.
         Catalog rates fill amounts so lines are not ₹0. You send a Namaste message, share the PDF
@@ -29,7 +29,7 @@ export function Electricians() {
       </p>
       <h2>Why this is not a generic GST billing app</h2>
       <p>
-        Billing-only apps stop at the PDF. Electrical shops also need technician assignment and a
+        Billing-only apps stop at the PDF. Electrical businesses also need technician assignment and a
         visit record. A GST invoice without a signed job is how arguments start after the false
         ceiling is closed.
       </p>

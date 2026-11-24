@@ -8,7 +8,7 @@ export function WhatsappQuotes() {
   return (
     <ArticleLayout
       page={page}
-      lede="WhatsApp is how Indian customers approve work. The quotation still needs a number, a total, a validity date and a PDF the shop can find later."
+      lede="WhatsApp is how Indian customers approve work. The quotation still needs a number, a total, a validity date and a PDF the business can find later."
       related={[
         { to: routes.features, label: 'NutBold quotations and WhatsApp' },
         { to: '/guides/job-cards-and-site-visits', label: 'Job cards after the quote' },
@@ -16,14 +16,14 @@ export function WhatsappQuotes() {
       ]}
     >
       <p>
-        A typical message is still “bhai, estimate bhejo”. The shop replies with a photo of a
+        A typical message is still “bhai, estimate bhejo”. The business replies with a photo of a
         notebook or a loosely typed list. When the customer says haan two weeks later, nobody is
         sure which total was agreed.
       </p>
       <h2>What a usable WhatsApp quotation contains</h2>
       <ul className="list-disc space-y-2 pl-5">
-        <li>The shop name</li>
-        <li>A quotation number the shop can search</li>
+        <li>The business name</li>
+        <li>A quotation number the business can search</li>
         <li>The amount, including how GST is shown</li>
         <li>A validity date</li>
         <li>A request to confirm</li>
@@ -43,7 +43,7 @@ export function WhatsappQuotes() {
       <p>
         Unanswered quotes should surface again. A follow-up message can be polite and specific —
         quote number, amount, ask for a yes so the visit can be scheduled. Declined and expired
-        statuses stop the shop from chasing dead work.
+        statuses stop the business from chasing dead work.
       </p>
       <h2>After “haan”</h2>
       <p>

@@ -56,7 +56,7 @@ export function Features() {
             Product · NutBold
           </p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
-            Nine connected tools. One shop loop.
+            Nine connected tools. One workflow.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
             Features are not a menu of apps. They are the path from a customer enquiry to a signed
@@ -84,7 +84,7 @@ export function Features() {
         </p>
         <p>
           Use it when you are still at the site and do not want to type every particular. It helps
-          you draft. It does not set your shop’s prices.
+          you draft. It does not set your prices.
         </p>
       </Feature>
 
@@ -122,7 +122,7 @@ export function Features() {
           <h2 className="mt-3 font-serif text-4xl">Classic GST, Navy and Saffron.</h2>
           <p className="mt-4 max-w-2xl leading-7 text-muted">
             Tax invoice and quotation PDFs with GSTIN, PAN, HSN, CGST/SGST or IGST, amount in words,
-            and in-app preview. Professional filenames. Shop logo and financial-year numbering
+            and in-app preview. Professional filenames. Business logo and financial-year numbering
             (for example INV/26-27/0042) are set under Business Settings.
           </p>
           <div className="mt-8 grid items-center gap-8 lg:grid-cols-[minmax(240px,320px)_1fr]">
@@ -144,7 +144,7 @@ export function Features() {
         </p>
       </Feature>
 
-      <Feature kicker="07 · Team" title="The owner decides who is in the shop." screen={<TeamScreen />}>
+      <Feature kicker="07 · Team" title="The owner decides who is on the team." screen={<TeamScreen />}>
         <p>
           Owner-controlled invitations for Admin, Supervisor / Manager, and Technician / Worker.
           Password reset. Roles limit invoice and GST access.
@@ -153,7 +153,7 @@ export function Features() {
 
       <Feature kicker="08 · Reports" title="A working paper for the CA." screen={<ReportsScreen />} invert>
         <p>
-          ITR working-paper PDF from the shop books. It is not an e-filed ITR, not a government
+          ITR working-paper PDF from your books. It is not an e-filed ITR, not a government
           form, and not GSTR.
         </p>
       </Feature>
@@ -171,7 +171,7 @@ export function Features() {
       <section className="px-5 py-16 lg:px-8">
         <div className="cta-band mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 rounded-[28px] px-8 py-10 text-white">
           <div>
-            <h2 className="font-serif text-3xl">Open the shop in the browser.</h2>
+            <h2 className="font-serif text-3xl">Run your business in the browser.</h2>
             <p className="mt-2 text-sm text-white/70">Start the 14-day trial, or log in. No credit card.</p>
           </div>
           <div className="flex flex-wrap gap-3">

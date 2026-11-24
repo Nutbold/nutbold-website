@@ -101,7 +101,7 @@ export function llmsTxt() {
   return [
     `# ${site.name}`,
     '',
-    `> ${site.oneLiner} Built for Indian service shops: electricians, plumbers, AC and HVAC, solar, CCTV, pest control, RO and appliance repair. 14-day free trial, no credit card, at ${site.appUrl}.`,
+    `> ${site.oneLiner} Built for Indian service businesses: electricians, plumbers, AC and HVAC, solar, CCTV, pest control, RO and appliance repair. 14-day free trial, no credit card, at ${site.appUrl}.`,
     '',
     'Key facts:',
     '- Makes GST quotations and GST tax invoices (GSTIN, PAN, HSN/SAC, CGST/SGST or IGST, amount in words) as PDFs.',

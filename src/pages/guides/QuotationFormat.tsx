@@ -8,7 +8,7 @@ export function QuotationFormat() {
   return (
     <ArticleLayout
       page={page}
-      lede="A quotation is the first document a customer sees from your shop. In India it usually travels on WhatsApp and is compared line by line with two other shops."
+      lede="A quotation is the first document a customer sees from your business. In India it usually travels on WhatsApp and is compared line by line with two other quotes."
       related={[
         { to: '/guides/whatsapp-quotations-for-service-shops', label: 'Sending quotations on WhatsApp' },
         { to: '/guides/gst-invoice-for-electricians', label: 'GST invoice checklist' },
@@ -24,7 +24,7 @@ export function QuotationFormat() {
       <ul className="list-disc space-y-2 pl-5">
         <li>The word “Quotation” and a quotation number, for example QT-0042</li>
         <li>Date and how long the price is valid, for example 15 days</li>
-        <li>Your shop name, address, phone, GSTIN and PAN</li>
+        <li>Your business name, address, phone, GSTIN and PAN</li>
         <li>Customer name, site address and GSTIN if they are registered</li>
         <li>Line items: description, quantity, unit, rate and amount</li>
         <li>HSN for goods or SAC for services on each line</li>
@@ -36,7 +36,7 @@ export function QuotationFormat() {
       <p>
         Split materials and labour. “Split AC install × 2” and “Copper piping 5 m” are easier to
         accept than one lump sum, and they move cleanly to the job card and the tax invoice later.
-        Use the same rates every time from a catalog, so two people in the shop do not quote two
+        Use the same rates every time from a catalog, so two people on your team do not quote two
         prices.
       </p>
       <h2>Quotation versus tax invoice</h2>

@@ -12,10 +12,10 @@ export function Industries() {
         <div className="mx-auto max-w-6xl px-5 pb-14 pt-28 lg:px-8">
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-brand">Industries</p>
           <h1 className="mt-3 max-w-3xl font-serif text-4xl md:text-5xl">
-            Built for shops that send people to the site.
+            Built for businesses that send people to the site.
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
-            NutBold is the same shop loop for every trade: quote, WhatsApp, job, GST invoice, UPI
+            NutBold is the same workflow for every trade: quote, WhatsApp, job, GST invoice, UPI
             record. These are the crews it is written for.
           </p>
         </div>

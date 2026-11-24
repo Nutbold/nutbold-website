@@ -12,7 +12,7 @@ export const industries = [
     label: 'Solar installers',
     to: '/for/solar-installers',
     hint: 'Roof surveys and installs',
-    blurb: 'Roof surveys, install jobs and tax invoices for the shop.',
+    blurb: 'Roof surveys, install jobs and tax invoices for the business.',
     group: 'Electrical & power',
   },
   {
@@ -36,7 +36,7 @@ export const industries = [
     label: 'RO & water',
     to: '/for/ro-water-purifier',
     hint: 'Purifier install and AMC',
-    blurb: 'Purifier install, service and AMC on the same shop account.',
+    blurb: 'Purifier install, service and AMC on the same business account.',
     group: 'Plumbing & water',
   },
   {

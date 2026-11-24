@@ -8,7 +8,7 @@ export function FieldServiceIndia() {
   return (
     <ArticleLayout
       page={page}
-      lede="Indian field-service shops do not need an ERP. They need a clear path from a customer enquiry to a signed visit and a GST document — usually from a phone."
+      lede="Indian field-service businesses do not need an ERP. They need a clear path from a customer enquiry to a signed visit and a GST document — usually from a phone."
       related={[
         { to: routes.features, label: 'NutBold features' },
         { to: routes.forElectricians, label: 'For electricians' },
@@ -16,13 +16,13 @@ export function FieldServiceIndia() {
       ]}
     >
       <p>
-        Field service management software is a system for shops that send technicians to customer
+        Field service management software is a system for businesses that send technicians to customer
         locations. The work happens on site. The record of that work — who was sent, what was quoted,
         what was signed, and what was invoiced — has to survive after the van leaves.
       </p>
-      <h2>What Indian shops usually run today</h2>
+      <h2>What Indian businesses usually run today</h2>
       <p>
-        Most electrical, plumbing, AC and appliance shops still keep customers in a phone book or
+        Most electrical, plumbing, AC and appliance businesses still keep customers in a phone book or
         WhatsApp, write quotations in a notebook or Word, assign jobs by calling a technician, and
         raise GST invoices later in the office. AMC visits sit in someone&apos;s memory.
       </p>
@@ -36,7 +36,7 @@ export function FieldServiceIndia() {
         whole company. Field service software for small businesses is narrower: client, quotation,
         job card, visit, invoice, payment record. If a product needs a desktop dashboard before a
         technician can finish a visit, it is usually the wrong shape for a two-to-fifteen-person
-        shop.
+        business.
       </p>
       <h2>A practical checklist before you buy</h2>
       <ul className="list-disc space-y-2 pl-5">
@@ -56,7 +56,7 @@ export function FieldServiceIndia() {
       <h2>AMC is a calendar problem, not a slogan</h2>
       <p>
         Annual maintenance contracts only work if the next visit is scheduled. Software that only
-        stores an AMC expiry date without a visit still leaves the shop guessing. If you evaluate
+        stores an AMC expiry date without a visit still leaves the business guessing. If you evaluate
         AMC management, ask whether recurring visits actually appear on the technician calendar.
       </p>
       <h2>Where NutBold sits</h2>
