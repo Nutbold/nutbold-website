@@ -57,15 +57,15 @@ export const pages: SeoPage[] = [
   },
   {
     path: '/pricing',
-    title: 'NutBold Pricing — Launch Offer: 14-Day Free Trial',
+    title: 'NutBold Pricing — Plans from ₹299/month, 14-Day Free Trial',
     description:
-      '14 days free, no credit card. Quotes, jobs, GST invoices and WhatsApp during the trial. Paid rupee prices are published here before anyone is billed.',
+      'Field service software pricing for Indian shops: Solo ₹299, Shop ₹799, Team ₹1,999 a month + GST. 14 days free, no card. Pay by UPI AutoPay or card.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Pricing', path: '/pricing' },
     ],
-    primaryKeyword: 'field service software free trial India',
-    secondaryKeywords: ['job card app trial', 'GST invoice app Android'],
+    primaryKeyword: 'field service software price India',
+    secondaryKeywords: ['GST invoice app price', 'job card app free trial', 'field service management software cost'],
     intent: 'transactional',
     cluster: 'product',
     index: true,

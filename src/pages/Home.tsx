@@ -280,8 +280,8 @@ export function Home() {
             ))}
           </dl>
           <p className="mt-6 text-sm text-muted">
-            Paid subscription plans are not final. Privacy and terms are public. Account deletion is in
-            the app.
+            Plans from ₹299 a month plus GST after the 14-day trial. Privacy and terms are public.
+            Account deletion is in the app.
           </p>
           <h2 className="mt-16 font-serif text-4xl">Straight answers</h2>
           <div className="mt-8 space-y-3">
