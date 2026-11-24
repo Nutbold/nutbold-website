@@ -8,7 +8,7 @@ export function AmcContracts() {
   return (
     <ArticleLayout
       page={page}
-      lede="An annual maintenance contract is a promise of future visits. Most AMC trouble in Indian service shops is not the price — it is a missed visit nobody can prove happened."
+      lede="An annual maintenance contract is a promise of future visits. Most AMC trouble in Indian service businesses is not the price — it is a missed visit nobody can prove happened."
       related={[
         { to: routes.forAc, label: 'AC AMC visits in NutBold' },
         { to: '/for/pest-control', label: 'Pest control AMC' },

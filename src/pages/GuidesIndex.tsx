@@ -20,9 +20,9 @@ export function GuidesIndex() {
       <Seo path="/guides" />
       <div className="mx-auto max-w-3xl px-5 pb-20 pt-28 lg:px-8">
         <Breadcrumbs items={page.breadcrumbs} />
-        <h1 className="mt-4 font-serif text-4xl md:text-5xl">Guides for Indian service shops</h1>
+        <h1 className="mt-4 font-serif text-4xl md:text-5xl">Guides for Indian service businesses</h1>
         <p className="mt-4 text-lg leading-8 text-muted">
-          Original, practical writing for shop owners — not recycled feature cards. Nothing here is
+          Original, practical writing for business owners — not recycled feature cards. Nothing here is
           tax, legal or filing advice.
         </p>
         <ul className="mt-10 space-y-3">

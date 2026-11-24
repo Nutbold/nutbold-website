@@ -15,7 +15,7 @@ const steps = [
     id: 'client',
     kicker: '01',
     title: 'Client enquiry',
-    body: 'A shop owner captures the customer, site and requirement instead of leaving it in a WhatsApp chat.',
+    body: 'The owner captures the customer, site and requirement instead of leaving it in a WhatsApp chat.',
     Screen: HomeScreen,
   },
   {
@@ -50,7 +50,7 @@ const steps = [
     id: 'sign',
     kicker: '06',
     title: 'Customer sign-off',
-    body: 'The visit is not finished until the customer signs. The shop keeps a record of who accepted the work and when.',
+    body: 'The visit is not finished until the customer signs. The business keeps a record of who accepted the work and when.',
     Screen: SignOffScreen,
   },
   {

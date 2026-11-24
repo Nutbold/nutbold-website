@@ -55,7 +55,7 @@ export function Privacy() {
       title="Privacy Policy"
       seoTitle="Privacy Policy — NutBold"
       path="/privacy"
-      description="How Nextgen Datalabs (NutBold) handles shop data in the NutBold app."
+      description="How Nextgen Datalabs (NutBold) handles business data in the NutBold app."
       sections={PRIVACY_SECTIONS}
       extra={
         <p className="mt-8 leading-7 text-muted">
@@ -106,8 +106,8 @@ export function DeleteAccount() {
             ))}
           </ol>
           <p className="mt-6 leading-7 text-muted">
-            The shop owner’s deletion removes that shop’s NutBold data. A team member’s deletion
-            removes their login from the shop.
+            The owner’s deletion removes that business’s NutBold data. A team member’s deletion
+            removes their login from the team.
           </p>
         </>
       }

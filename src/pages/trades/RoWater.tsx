@@ -6,8 +6,8 @@ export function RoWater() {
   return (
     <TradePage
       page={pageByPath('/for/ro-water-purifier')!}
-      h1="Service calls and filter-change AMC for RO and water purifier shops"
-      lede="An RO customer is worth more over three years of filter changes than on the day of the install. NutBold keeps installs, service calls and AMC visits on one shop account."
+      h1="Service calls and filter-change AMC for RO and water purifier businesses"
+      lede="An RO customer is worth more over three years of filter changes than on the day of the install. NutBold keeps installs, service calls and AMC visits on one business account."
       jobs={[
         'RO and UV purifier installation',
         'Filter and membrane replacement',

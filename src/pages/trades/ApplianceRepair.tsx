@@ -6,7 +6,7 @@ export function ApplianceRepair() {
   return (
     <TradePage
       page={pageByPath('/for/appliance-repair')!}
-      h1="Service-call software for home appliance repair shops"
+      h1="Service-call software for home appliance repair businesses"
       lede="Fridge, washing machine, microwave and chimney repairs happen at the customer’s home. NutBold turns each call into a job card with a technician, a visit, a signature and a GST bill."
       jobs={[
         'Refrigerator and deep-freezer repair',

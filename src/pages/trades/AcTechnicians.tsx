@@ -6,8 +6,8 @@ export function AcTechnicians() {
   return (
     <TradePage
       page={pageByPath('/for/ac-technicians')!}
-      h1="GST invoices and AMC visits for AC installation shops"
-      lede="Summer installs and yearly service are a calendar problem. NutBold lets an AC shop quote a split, schedule the visit, collect sign-off and record UPI against a GST invoice."
+      h1="GST invoices and AMC visits for AC installation businesses"
+      lede="Summer installs and yearly service are a calendar problem. NutBold lets an AC business quote a split, schedule the visit, collect sign-off and record UPI against a GST invoice."
       jobs={[
         'Split AC installation with copper piping',
         'Gas leak and PCB repair',
@@ -24,7 +24,7 @@ export function AcTechnicians() {
       <p>
         At a first visit you can speak “two 1.5-ton splits, piping, outdoor stand, one-year AMC”.
         Groq drafts a structured quotation off-device. Catalog rates fill the lines. The assistant
-        does not invent your shop prices.
+        does not invent your prices.
       </p>
       <h2>AMC is a series of visits</h2>
       <p>

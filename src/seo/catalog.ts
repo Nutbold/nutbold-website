@@ -75,7 +75,7 @@ export const pages: SeoPage[] = [
     path: '/industries',
     title: 'Industries — Field Service Software for Indian Trades | NutBold',
     description:
-      'Field service software for electricians, plumbers, AC, solar, CCTV, pest control, RO and appliance repair shops in India. Quotes, jobs, GST invoices, AMC.',
+      'Field service software for electricians, plumbers, AC, solar, CCTV, pest control, RO and appliance repair businesses in India. Quotes, jobs, GST invoices, AMC.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Industries', path: '/industries' },
@@ -111,7 +111,7 @@ export const pages: SeoPage[] = [
     path: '/privacy',
     title: 'Privacy Policy — NutBold',
     description:
-      'How Nextgen Datalabs (NutBold) handles shop data. We do not sell data or use client lists for ads. Groq processes assistant drafts off-device.',
+      'How Nextgen Datalabs (NutBold) handles business data. We do not sell data or use client lists for ads. Groq processes assistant drafts off-device.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Privacy', path: '/privacy' },
@@ -157,9 +157,9 @@ export const pages: SeoPage[] = [
   },
   {
     path: '/guides',
-    title: 'Guides for Indian Service Shops — GST, Quotes, Job Cards, AMC',
+    title: 'Guides for Indian Service Businesses — GST, Quotes, Job Cards, AMC',
     description:
-      'Practical guides for electricians, plumbers, AC shops and field-service owners: GST invoices, WhatsApp quotations, job cards and choosing software in India.',
+      'Practical guides for electricians, plumbers, AC businesses and field-service owners: GST invoices, WhatsApp quotations, job cards and choosing software in India.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Guides', path: '/guides' },
@@ -173,7 +173,7 @@ export const pages: SeoPage[] = [
   },
   {
     path: '/guides/field-service-software-india',
-    title: 'Field Service Software in India: What a Shop Actually Needs',
+    title: 'Field Service Software in India: What a Business Actually Needs',
     description:
       'A plain-language guide to field service management software for Indian trades. How it differs from ERP and CRM, and what to check before you buy.',
     ogType: 'article',
@@ -211,9 +211,9 @@ export const pages: SeoPage[] = [
   },
   {
     path: '/guides/whatsapp-quotations-for-service-shops',
-    title: 'WhatsApp Quotations for Service Shops: Keep the Paper Trail',
+    title: 'WhatsApp Quotations for Service Businesses: Keep the Paper Trail',
     description:
-      'How Indian service shops send quotations on WhatsApp, why PDFs cannot attach through a chat link, and how to keep follow-up and GST documents in one place.',
+      'How Indian service businesses send quotations on WhatsApp, why PDFs cannot attach through a chat link, and how to keep follow-up and GST documents in one place.',
     ogType: 'article',
     published: DAY,
     modified: DAY,
@@ -232,7 +232,7 @@ export const pages: SeoPage[] = [
     path: '/guides/job-cards-and-site-visits',
     title: 'Job Cards and Site Visits: From Assignment to Customer Sign-Off',
     description:
-      'How a job card, calendar visit and customer signature keep an Indian field-service shop honest — and what belongs on the record after the technician leaves.',
+      'How a job card, calendar visit and customer signature keep an Indian field-service business honest — and what belongs on the record after the technician leaves.',
     ogType: 'article',
     published: DAY,
     modified: DAY,
@@ -251,7 +251,7 @@ export const pages: SeoPage[] = [
     path: '/guides/record-upi-without-collecting-it',
     title: 'Record UPI and Cash Without Becoming a Payment Gateway',
     description:
-      'Why most Indian shops should record UPI, cash and bank in the books while money still moves in GPay, PhonePe or the bank — and how overdue invoices work.',
+      'Why most Indian businesses should record UPI, cash and bank in the books while money still moves in GPay, PhonePe or the bank — and how overdue invoices work.',
     ogType: 'article',
     published: DAY,
     modified: DAY,
@@ -270,7 +270,7 @@ export const pages: SeoPage[] = [
     path: '/for/electricians',
     title: 'GST Invoice and Job Card App for Electricians — NutBold',
     description:
-      'NutBold helps electrical shops quote wiring and DB work, assign technicians, collect site sign-off and issue GST invoices. Android first. 14-day trial.',
+      'NutBold helps electrical businesses quote wiring and DB work, assign technicians, collect site sign-off and issue GST invoices. Android first. 14-day trial.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Industries', path: '/industries' },
@@ -324,7 +324,7 @@ export const pages: SeoPage[] = [
     path: '/for/ac-technicians',
     title: 'GST Invoice App for AC Technicians — Install, Repair and AMC',
     description:
-      'AC shops can draft a split-install quote by voice, schedule AMC visits, collect sign-off and raise a GST invoice. NutBold records UPI; it does not collect it.',
+      'AC businesses can draft a split-install quote by voice, schedule AMC visits, collect sign-off and raise a GST invoice. NutBold records UPI; it does not collect it.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Industries', path: '/industries' },
@@ -351,7 +351,7 @@ export const pages: SeoPage[] = [
     path: '/for/solar-installers',
     title: 'Solar Installer Software India — Survey, Quote, GST Invoice',
     description:
-      'For rooftop solar installers and EPC shops: site survey, GST quotation, install job card, customer sign-off, cleaning AMC visits and UPI records.',
+      'For rooftop solar installers and EPC businesses: site survey, GST quotation, install job card, customer sign-off, cleaning AMC visits and UPI records.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Industries', path: '/industries' },
@@ -375,7 +375,7 @@ export const pages: SeoPage[] = [
       },
       {
         q: 'Does NutBold apply for subsidy or net-metering on my behalf?',
-        a: 'No. NutBold runs quotes, jobs, visits and GST invoices for the shop. Subsidy portals, DISCOM approvals and net-metering paperwork stay with your team.',
+        a: 'No. NutBold runs quotes, jobs, visits and GST invoices for the business. Subsidy portals, DISCOM approvals and net-metering paperwork stay with your team.',
       },
     ],
   },
@@ -407,7 +407,7 @@ export const pages: SeoPage[] = [
       },
       {
         q: 'Does NutBold monitor cameras?',
-        a: 'No. NutBold is shop software for quotes, jobs, visits and GST invoices. It does not connect to cameras or recorders.',
+        a: 'No. NutBold is software for quotes, jobs, visits and GST invoices. It does not connect to cameras or recorders.',
       },
     ],
   },
@@ -447,7 +447,7 @@ export const pages: SeoPage[] = [
     path: '/for/ro-water-purifier',
     title: 'RO Service Software — Water Purifier Install, Repair and AMC',
     description:
-      'For RO and water purifier dealers and service shops: install quotations, service calls, filter-change AMC visits, technician scheduling and GST invoices.',
+      'For RO and water purifier dealers and service businesses: install quotations, service calls, filter-change AMC visits, technician scheduling and GST invoices.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Industries', path: '/industries' },
@@ -475,7 +475,7 @@ export const pages: SeoPage[] = [
     path: '/for/appliance-repair',
     title: 'Appliance Repair Software — Service Calls, Job Cards, GST Bills',
     description:
-      'For fridge, washing machine and kitchen appliance repair shops: service-call job cards, technician scheduling, sign-off, GST invoices and UPI records.',
+      'For fridge, washing machine and kitchen appliance repair businesses: service-call job cards, technician scheduling, sign-off, GST invoices and UPI records.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Industries', path: '/industries' },
@@ -503,7 +503,7 @@ export const pages: SeoPage[] = [
     path: '/guides/amc-contracts-for-service-businesses',
     title: 'AMC Contracts for Service Businesses: Visits, Renewals, GST',
     description:
-      'How Indian service shops run annual maintenance contracts: what an AMC should list, scheduling recurring visits, proof of service, renewals and GST invoicing.',
+      'How Indian service businesses run annual maintenance contracts: what an AMC should list, scheduling recurring visits, proof of service, renewals and GST invoicing.',
     ogType: 'article',
     published: SEO_PASS,
     modified: SEO_PASS,
@@ -541,7 +541,7 @@ export const pages: SeoPage[] = [
     path: '/guides/billing-app-vs-field-service-app',
     title: 'Billing App vs Field Service App: Vyapar, myBillBook, Zoho FSM',
     description:
-      'GST billing apps and field service software solve different problems. How Vyapar, myBillBook, Zoho FSM, Jobber and NutBold fit an Indian service shop.',
+      'GST billing apps and field service software solve different problems. How Vyapar, myBillBook, Zoho FSM, Jobber and NutBold fit an Indian service business.',
     ogType: 'article',
     published: SEO_PASS,
     modified: SEO_PASS,

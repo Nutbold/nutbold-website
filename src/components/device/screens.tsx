@@ -439,7 +439,7 @@ export function ReportsScreen() {
         <div className="mt-3 rounded-2xl bg-white p-4 shadow-sm">
           <p className="text-[11px] font-bold">ITR working paper</p>
           <p className="mt-1 text-[10px] leading-4 text-slate-500">
-            A shop summary PDF for CA preparation. This is not electronic ITR filing and not a government form.
+            A business summary PDF for CA preparation. This is not electronic ITR filing and not a government form.
           </p>
           <div className="mt-3 rounded-xl bg-[#0B1220] py-2.5 text-center text-[11px] font-bold text-white">
             Download PDF

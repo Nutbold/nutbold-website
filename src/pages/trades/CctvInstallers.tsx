@@ -7,7 +7,7 @@ export function CctvInstallers() {
     <TradePage
       page={pageByPath('/for/cctv-installers')!}
       h1="Quotes, job cards and AMC for CCTV and security installers"
-      lede="Camera jobs are won on a quick, clear quotation and kept on service. NutBold lets a CCTV shop quote from the site, send it on WhatsApp, install with sign-off and run AMC visits."
+      lede="Camera jobs are won on a quick, clear quotation and kept on service. NutBold lets a CCTV business quote from the site, send it on WhatsApp, install with sign-off and run AMC visits."
       jobs={[
         'Home and shop CCTV installs',
         'Office and society camera systems',

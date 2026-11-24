@@ -8,7 +8,7 @@ export function JobCards() {
   return (
     <ArticleLayout
       page={page}
-      lede="A job card is the shop’s memory of a site visit. If it only exists in a WhatsApp thread, the owner cannot answer “who went, who signed, and is it invoiced?”"
+      lede="A job card is the business’s memory of a site visit. If it only exists in a WhatsApp thread, the owner cannot answer “who went, who signed, and is it invoiced?”"
       related={[
         { to: routes.forAc, label: 'AC visits and AMC' },
         { to: '/guides/whatsapp-quotations-for-service-shops', label: 'WhatsApp quotations' },
@@ -32,13 +32,13 @@ export function JobCards() {
       <h2>Sign-off is the end of the visit</h2>
       <p>
         A thumbs-up on WhatsApp is easy to dispute. A signature with a timestamp on the visit is
-        harder to argue with — for the shop and for the customer. The visit is not finished until
+        harder to argue with — for the business and for the customer. The visit is not finished until
         that record exists.
       </p>
       <h2>Roles keep the office and the site from colliding</h2>
       <p>
         Owners see invoices and GST. Supervisors can run quotations and field work without invoice
-        access. Technicians see assigned jobs, visits and sign-off. That split is how a shop scales
+        access. Technicians see assigned jobs, visits and sign-off. That split is how a business scales
         past one person without giving every helper the books.
       </p>
       <h2>AMC visits</h2>

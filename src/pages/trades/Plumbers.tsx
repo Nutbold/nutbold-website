@@ -7,7 +7,7 @@ export function Plumbers() {
     <TradePage
       page={pageByPath('/for/plumbers')!}
       h1="Quotations, visits and GST invoices for plumbing contractors"
-      lede="Leak calls and bathroom renovations do not wait for a desktop. NutBold is field service software for plumbing shops that quote, send people and invoice from the site."
+      lede="Leak calls and bathroom renovations do not wait for a desktop. NutBold is field service software for plumbing businesses that quote, send people and invoice from the site."
       jobs={[
         'Leak detection and emergency calls',
         'Bathroom and kitchen plumbing',
