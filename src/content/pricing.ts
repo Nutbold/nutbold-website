@@ -2,6 +2,12 @@
 // the billing_plans table (app/SUPABASE_BILLING.sql in the app repo).
 export type Cycle = 'monthly' | 'yearly'
 
+/**
+ * Is NutBold registered for GST? Until it has a GSTIN it must not charge GST, so prices are flat.
+ * Keep in step with GST_REGISTERED in the app (artifacts/mobile/lib/billing.ts).
+ */
+export const GST_REGISTERED = false
+
 export const PRICING_PLANS = [
   {
     code: 'STANDARD',
@@ -38,8 +44,8 @@ export const pricingFaqs = [
     a: 'Click Buy on a plan above, or in the app go to Settings, Plan & billing. Log in or create your account, then pay through Razorpay by UPI AutoPay, debit card or credit card. The plan renews automatically each month or year until you cancel.',
   },
   {
-    q: 'Do prices include GST?',
-    a: 'No. Prices are shown before 18% GST, which is added at checkout. For example, Professional is ₹799 a month plus ₹143.82 GST, ₹942.82 in all.',
+    q: 'Is GST added at checkout?',
+    a: 'No. You pay the price shown: ₹299, ₹799 or ₹1,999 a month, or the yearly price. Nothing is added at checkout.',
   },
   {
     q: 'What happens when the free trial ends?',

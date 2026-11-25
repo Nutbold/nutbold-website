@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 import { Seo } from '@/components/Seo'
 import { ButtonLink, LoginButton, SignupButton } from '@/components/ui/Buttons'
 import { buyHref, routes, site } from '@/config/site'
-import { pricingFaqs, PRICING_PLANS, type Cycle } from '@/content/pricing'
+import { GST_REGISTERED, pricingFaqs, PRICING_PLANS, type Cycle } from '@/content/pricing'
 import { trackBuyCta } from '@/lib/analytics'
 
 const inr = (n: number) => `₹${n.toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`
@@ -63,8 +63,11 @@ export function Pricing() {
                   <span className="text-sm text-muted">/{cycle === 'yearly' ? 'year' : 'month'}</span>
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  + 18% GST ({inr(withGst(price))} in all)
-                  {cycle === 'yearly' ? `, that is ${inr(Math.round(p.yearly / 12))} a month` : ''}
+                  {GST_REGISTERED
+                    ? `+ 18% GST (${inr(withGst(price))} in all)${cycle === 'yearly' ? `, that is ${inr(Math.round(p.yearly / 12))} a month` : ''}`
+                    : cycle === 'yearly'
+                      ? `That is ${inr(Math.round(p.yearly / 12))} a month, billed once a year`
+                      : 'Billed monthly. Cancel any time.'}
                 </p>
                 <ul className="mt-6 flex-1 space-y-2.5 text-[15px]">
                   {p.features.map((f) => (
@@ -88,7 +91,7 @@ export function Pricing() {
           })}
         </div>
         <p className="mx-auto max-w-3xl px-5 pb-12 text-center text-sm leading-6 text-muted">
-          Prices are per business and exclude 18% GST. Every plan includes GST quotations and tax invoices, WhatsApp send, the voice
+          Prices are per business{GST_REGISTERED ? ' and exclude 18% GST' : ', with nothing added at checkout'}. Every plan includes GST quotations and tax invoices, WhatsApp send, the voice
           assistant, and the same account on Android and the web. Buy now, or pick your plan inside the app any time during the trial.
         </p>
       </section>
