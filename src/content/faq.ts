@@ -25,7 +25,7 @@ export const faqs = [
   },
   {
     q: 'How do I start the 14-day trial?',
-    a: 'Sign up at app.nutbold.com. The trial is 14 days free with no credit card. After that, plans start at ₹299 a month plus GST (Standard), ₹799 (Professional, up to 5 users) and ₹1,999 (Premium, up to 15 users).',
+    a: 'Sign up at app.nutbold.com. The trial is 14 days free with no credit card. After that, plans start at ₹299 a month (Standard), ₹799 (Professional, up to 5 users) and ₹1,999 (Premium, up to 15 users).',
   },
   {
     q: 'How do I join my team as a technician?',
